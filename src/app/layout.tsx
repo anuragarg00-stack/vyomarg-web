@@ -1,0 +1,102 @@
+import type { Metadata, Viewport } from "next";
+import { Caveat, Mona_Sans, Outfit } from "next/font/google";
+
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { shareImage } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
+
+import "./globals.css";
+
+// One family for the whole site: wide and bold for headings, normal for
+// reading. Its italic carries the emphasised words in headings.
+const mona = Mona_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  style: ["normal", "italic"],
+  variable: "--font-mona",
+  display: "swap",
+});
+
+// The handwritten notes beside headings.
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
+
+// Only the demos and product previews use Outfit (it is the console's own
+// face), and they sit below the fold, so it is not preloaded.
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", preload: false });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [shareImage],
+  },
+  icons: {
+    icon: [
+      { url: "/brand/vyomarg-mark.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  // Sample numbers in the demos must not turn into call links.
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#050a30",
+  colorScheme: "light",
+};
+
+/**
+ * Lets content start hidden so it can appear on scroll, unless the visitor asked
+ * for less motion. It must run before the first paint. If the page's JavaScript
+ * hasn't started after 4 seconds (see useShown.ts), everything is shown.
+ */
+const MOTION_SCRIPT = `(function(d){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.dataset.motion="";setTimeout(function(){if(!("ready" in d.dataset))delete d.dataset.motion},4000)})(document.documentElement)`;
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: `${siteConfig.url}/icons/icon-512.png`,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    // The script below adds an attribute to <html> before React starts, which is expected.
+    <html lang="en-IN" className={`${mona.variable} ${caveat.variable} ${outfit.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
+      </head>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-[100] rounded-full bg-prussian-950 px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+      </body>
+    </html>
+  );
+}

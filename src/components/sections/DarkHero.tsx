@@ -1,0 +1,74 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+
+import { Horizon, Starfield } from "@/components/illustrations/Sky";
+import type { SpotIcon } from "@/components/illustrations/spots";
+import { Rise } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+import { Eyebrow, EyebrowSpot } from "./primitives";
+
+/**
+ * The night-sky hero for the main product pages. Add its route to
+ * DARK_HERO_ROUTES in lib/site.ts so the header starts in its light colours.
+ */
+export function DarkHero({
+  eyebrow,
+  eyebrowIcon,
+  title,
+  lead,
+  primary = { label: "Start free", href: "/signup" },
+  secondary,
+  children,
+  className,
+}: {
+  eyebrow: string;
+  eyebrowIcon?: SpotIcon;
+  title: React.ReactNode;
+  lead: React.ReactNode;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  /** A picture or panel below the buttons. */
+  children?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className="bg-deep relative isolate overflow-hidden text-white">
+      <Starfield clear className="-z-20" />
+      <Horizon className="-z-10 h-[18rem] sm:h-[24rem]" />
+      <div className={cn("container-site relative pt-32 pb-16 text-center sm:pt-36 sm:pb-24 lg:pt-44", className)}>
+        <Rise y={12}>
+          <Eyebrow tone="dark" icon={eyebrowIcon && <EyebrowSpot icon={eyebrowIcon} />}>
+            {eyebrow}
+          </Eyebrow>
+        </Rise>
+        <Rise fade={false}>
+          <h1 className="mx-auto mt-6 max-w-4xl font-display text-display-1 font-bold">{title}</h1>
+        </Rise>
+        <Rise delay={0.1}>
+          <p className="mx-auto mt-7 max-w-2xl text-lead text-white/85">{lead}</p>
+        </Rise>
+        <Rise delay={0.15}>
+          <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <Button asChild size="lg" variant="gold">
+              <Link href={primary.href}>
+                {primary.label} <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+            {secondary && (
+              <Button asChild size="lg" variant="glass">
+                <Link href={secondary.href}>{secondary.label}</Link>
+              </Button>
+            )}
+          </div>
+        </Rise>
+        {children && (
+          <Rise fade={false} y={40} className="mx-auto mt-14 max-w-5xl text-left sm:mt-16">
+            {children}
+          </Rise>
+        )}
+      </div>
+    </section>
+  );
+}

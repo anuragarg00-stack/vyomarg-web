@@ -1,0 +1,41 @@
+/*
+ * Field checks shared by the forms and the server. Limits match the API's
+ * (app/schemas/billing.py) and the console's own sign-up form. Each check
+ * returns the message to show, or nothing when the value is fine.
+ */
+
+type Check = (value: string) => string | undefined;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export const checkName: Check = (v) => {
+  const value = v.trim();
+  if (!value) return "Enter your name.";
+  if (value.length < 2) return "Enter at least 2 characters.";
+  if (value.length > 255) return "Keep your name under 255 characters.";
+};
+
+export const checkEmail: Check = (v) => {
+  const value = v.trim();
+  if (!value) return "Enter your email address.";
+  if (value.length > 254 || !EMAIL.test(value)) return "Enter a full email address, like name@company.com.";
+};
+
+/** Optional. */
+export const checkPhone: Check = (v) => {
+  const value = v.trim();
+  if (value && !/^[\d+\-\s()]{6,40}$/.test(value)) return "Use 6 to 40 digits. Spaces, +, - and brackets are fine.";
+};
+
+/** Optional. */
+export const checkCompany: Check = (v) => {
+  if (v.trim().length > 255) return "Keep the company name under 255 characters.";
+};
+
+export const MESSAGE_LIMIT = 2000;
+
+export const checkMessage: Check = (v) => {
+  const value = v.trim();
+  if (value.length < 10) return "Tell us a little more, in at least 10 characters.";
+  if (value.length > MESSAGE_LIMIT) return `Keep your message under ${MESSAGE_LIMIT.toLocaleString("en-IN")} characters.`;
+};

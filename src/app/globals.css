@@ -1,0 +1,465 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* The site is light-only. Pin `dark:` to a class nothing sets, so copied
+   primitives never switch with the OS theme. */
+@custom-variant dark (&:is(.dark *));
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Vyomarg website: design tokens.
+
+   Seven brand colours, each pinned to one step of a ramp:
+
+     Prussian Blue #050A30  prussian-950   night sky, text
+     Royal Blue    #366FE1  royal-500      the action colour
+     Baby Blue Ice #95B3EF  ice-400        lines and text on dark
+     Alice Blue    #EDF2FC  ice-100        page tints and panels
+     Sunlit Clay   #E5B769  clay-400       the highlight, gold on navy
+     Peach Fuzz    #FFD0BD  peach-200      warm panels
+     Hot Fuchsia   #FF324D  flare-500      the spark, one small hit per view
+
+   Hot Fuchsia never sits behind small white text: that pair is 3.6:1. Use
+   flare-600 when text has to go on it. Everything a component needs (colour,
+   type, radius, shadow, spacing) is defined here, so a reskin is a change to
+   this file alone. Components never use a raw hex value.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* ── shadcn semantic tokens ─────────────────────────────────────────── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ── Radius ─────────────────────────────────────────────────────────── */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --radius-4xl: calc(var(--radius) + 28px);
+
+  /* ── Typography ─────────────────────────────────────────────────────────
+     Mona Sans for everything: expanded and bold for headings, where its true
+     italic picks up the logo's slant; normal width for reading. Outfit only
+     inside product previews, because it is what the console itself uses (it has
+     no rupee sign, so Mona Sans stands in for that one glyph). */
+  --font-*: initial;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: var(--font-outfit), var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+  /* Handwritten notes beside headings (Doodles.tsx). Never for body copy. */
+  --font-hand: var(--font-caveat), "Segoe Script", cursive;
+
+  /* Display scale: fluid, so headings never need per-breakpoint overrides. */
+  --text-display-1: clamp(2.375rem, 1.45rem + 3.7vw, 4.5rem);
+  --text-display-1--line-height: 1.04;
+  --text-display-1--letter-spacing: -0.035em;
+  --text-display-2: clamp(2rem, 1.4rem + 2.3vw, 3.25rem);
+  --text-display-2--line-height: 1.08;
+  --text-display-2--letter-spacing: -0.032em;
+  --text-display-3: clamp(1.625rem, 1.3rem + 1.35vw, 2.375rem);
+  --text-display-3--line-height: 1.14;
+  --text-display-3--letter-spacing: -0.026em;
+  --text-display-4: clamp(1.25rem, 1.12rem + 0.6vw, 1.5625rem);
+  --text-display-4--line-height: 1.24;
+  --text-display-4--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.28vw, 1.1875rem);
+  --text-lead--line-height: 1.62;
+
+  /* ── Shadows: tinted with night sky, never grey ─────────────────────── */
+  --shadow-soft: 0 1px 2px rgb(5 10 48 / 0.04), 0 2px 8px rgb(5 10 48 / 0.04);
+  --shadow-card: 0 1px 2px rgb(5 10 48 / 0.05), 0 10px 28px -10px rgb(12 53 137 / 0.18);
+  --shadow-float: 0 2px 4px rgb(5 10 48 / 0.06), 0 24px 48px -12px rgb(12 53 137 / 0.3);
+  --shadow-frame: 0 40px 90px -24px rgb(2 5 28 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+
+  /* ── Animation ──────────────────────────────────────────────────────── */
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
+  --animate-lift: lift 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 90s linear infinite;
+  --animate-spin-rev: spin-rev 120s linear infinite;
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-twinkle: twinkle 4.5s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-dash-flow: dash-flow 1.2s linear infinite;
+  --animate-hub-travel: hub-travel 3.2s ease-in infinite;
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(var(--rise, 16px)); }
+  }
+  @keyframes lift {
+    from { transform: translateY(var(--rise, 16px)); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(var(--bob-r, 0deg)); }
+    50% { transform: translateY(-9px) rotate(calc(var(--bob-r, 0deg) + 4deg)); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.2; }
+  }
+  @keyframes ping-soft {
+    0% { transform: scale(1); opacity: 0.55; }
+    80%, 100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes spin-rev {
+    to { transform: rotate(-360deg); }
+  }
+  /* Dashes that march along a line; pair with stroke-dasharray summing to 16. */
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -16; }
+  }
+  /* A dot riding a hub connector inwards; --from and --to are distances from the centre. */
+  @keyframes hub-travel {
+    0% { transform: translateY(calc(var(--from) * -1)); opacity: 0; }
+    15%, 80% { opacity: 1; }
+    100% { transform: translateY(calc(var(--to) * -1)); opacity: 0; }
+  }
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+
+  /* ── Action ramp: Royal Blue #366FE1 ────────────────────────────────── */
+  --color-royal-25: #f7faff;
+  --color-royal-50: #edf3ff;
+  --color-royal-100: #d9e7ff;
+  --color-royal-200: #bbd3fe;
+  --color-royal-300: #93b9fe;
+  --color-royal-400: #5f95fe;
+  --color-royal-500: #366fe1;
+  --color-royal-600: #2159c9;
+  --color-royal-700: #1546aa;
+  --color-royal-800: #0c3589;
+  --color-royal-900: #052566;
+  --color-royal-950: #011342;
+
+  /* ── Tint ramp: Alice Blue #EDF2FC and Baby Blue Ice #95B3EF ────────── */
+  --color-ice-25: #fafcff;
+  --color-ice-50: #f5f8fe;
+  --color-ice-100: #edf2fc;
+  --color-ice-200: #dde6f7;
+  --color-ice-300: #c2d3f4;
+  --color-ice-400: #95b3ef;
+  --color-ice-500: #7393d4;
+  --color-ice-600: #5a78b6;
+  --color-ice-700: #455f97;
+  --color-ice-800: #324876;
+  --color-ice-900: #203155;
+  --color-ice-950: #0d1931;
+
+  /* ── Text ramp: Prussian Blue #050A30 ───────────────────────────────── */
+  --color-prussian-25: #f7f8fb;
+  --color-prussian-50: #eef1f6;
+  --color-prussian-100: #dde2ec;
+  --color-prussian-200: #bdc5d7;
+  --color-prussian-300: #929fba;
+  --color-prussian-400: #5a6b8e;
+  --color-prussian-500: #485a82;
+  --color-prussian-600: #2e416d;
+  --color-prussian-700: #1e3261;
+  --color-prussian-800: #0f2152;
+  --color-prussian-900: #061542;
+  --color-prussian-950: #050a30;
+
+  /* ── Highlight ramp: Sunlit Clay #E5B769 ────────────────────────────── */
+  --color-clay-25: #fff9f1;
+  --color-clay-50: #fff3e0;
+  --color-clay-100: #fee8c5;
+  --color-clay-200: #fbd9a2;
+  --color-clay-300: #f3ca86;
+  --color-clay-400: #e5b769;
+  --color-clay-500: #d69d4d;
+  --color-clay-600: #b77d36;
+  --color-clay-700: #956029;
+  --color-clay-800: #734720;
+  --color-clay-900: #56341a;
+  --color-clay-950: #2f190a;
+
+  /* ── Warm ramp: Peach Fuzz #FFD0BD ──────────────────────────────────── */
+  --color-peach-25: #fffaf8;
+  --color-peach-50: #fff3ee;
+  --color-peach-100: #ffe7dd;
+  --color-peach-200: #ffd0bd;
+  --color-peach-300: #feba9f;
+  --color-peach-400: #f59c79;
+  --color-peach-500: #e07c56;
+  --color-peach-600: #bc5f3d;
+  --color-peach-700: #98492e;
+  --color-peach-800: #753722;
+  --color-peach-900: #57291a;
+  --color-peach-950: #2f140b;
+
+  /* ── Spark ramp: Hot Fuchsia #FF324D ────────────────────────────────── */
+  --color-flare-25: #fff8f8;
+  --color-flare-50: #fff1f0;
+  --color-flare-100: #ffe3e2;
+  --color-flare-200: #ffccca;
+  --color-flare-300: #feadac;
+  --color-flare-400: #fd8182;
+  --color-flare-500: #ff324d;
+  --color-flare-600: #d90f38;
+  --color-flare-700: #b1052b;
+  --color-flare-800: #8a001e;
+  --color-flare-900: #620013;
+  --color-flare-950: #390006;
+
+  /* Status. Never the spark colour for "good". */
+  --color-success-50: #e8f6f0;
+  --color-success-600: #17734f;
+  --color-info-50: #edf3ff;
+  --color-info-600: #2159c9;
+
+  /* macOS window chrome around product screens. */
+  --color-mac-close: #ff5f57;
+  --color-mac-minimise: #febc2e;
+  --color-mac-zoom: #28c840;
+  --color-bezel: #01030f;
+  --color-mac-bar: #eef2fa;
+
+  --breakpoint-xs: 480px;
+}
+
+/* ── Light theme (the dark bands are explicit) ────────────────────────── */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: #f5f8fe;
+  --foreground: #050a30;
+  --card: #ffffff;
+  --card-foreground: #050a30;
+  --popover: #ffffff;
+  --popover-foreground: #050a30;
+  --primary: #366fe1;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2fc;
+  --secondary-foreground: #0c3589;
+  --muted: #edf2fc;
+  --muted-foreground: #485a82;
+  --accent: #e5b769;
+  --accent-foreground: #050a30;
+  --destructive: #c40d32;
+  --destructive-foreground: #ffffff;
+  --success: #17734f;
+  --warning: #956029;
+  --border: #dde6f7;
+  --input: #c2d3f4;
+  --ring: #5f95fe;
+
+  /* Header height, so anchored sections land below the fixed bar. */
+  --header-h: 4.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Headings use the wide cut of Mona Sans, close to the logo's proportions. */
+  .font-display {
+    font-stretch: 112%;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-clay-200 text-prussian-950;
+  }
+}
+
+/* ── Layout utilities ─────────────────────────────────────────────────── */
+@utility container-site {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* One vertical rhythm for every section. */
+@utility section-y {
+  padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+}
+@utility section-y-sm {
+  padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+/* Night sky: Prussian Blue, a shade lighter overhead. */
+@utility bg-deep {
+  background-color: var(--color-prussian-950);
+  background-image:
+    radial-gradient(110% 75% at 50% 0%, rgb(21 70 170 / 0.55) 0%, transparent 62%),
+    linear-gradient(180deg, #071250 0%, var(--color-prussian-950) 78%);
+}
+/* Dawn from orbit: Royal Blue air on one side, a Peach and Fuchsia sunrise on the other. */
+@utility bg-glow {
+  background-image:
+    radial-gradient(34% 40% at 86% 104%, rgb(255 208 189 / 0.55) 0%, transparent 70%),
+    radial-gradient(52% 58% at 90% 102%, rgb(255 50 77 / 0.38) 0%, transparent 72%),
+    radial-gradient(64% 62% at 18% 102%, rgb(54 111 225 / 0.72) 0%, transparent 72%);
+}
+/* The logo's ring as an underline: full at one end, drawn out to a point. It
+   stretches to any width; colour comes from --swoosh. */
+@utility swoosh-line {
+  background-color: var(--swoosh, var(--color-flare-500));
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M1 12.6C2 6 22 1.4 74 1.2C118 1 164 3.6 200 8.6C160 5.6 116 5 78 5.8C40 6.6 18 9 9 14.4C5 16.6 .4 16 1 12.6Z'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Spot illustrations (components/illustrations/spots.tsx). --spot-bg is whatever
+   the picture sits on, so overlapping shapes get a clean cut line in that colour. */
+.spot {
+  --spot-d: var(--color-prussian-950);
+  --spot-r: var(--color-royal-500);
+  --spot-p: var(--color-ice-400);
+  --spot-m: var(--color-clay-400);
+  --spot-f: var(--color-flare-500);
+  --spot-w: var(--color-white);
+  --spot-bg: var(--spot-tile, var(--color-ice-100));
+  display: block;
+  overflow: visible;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────
+   Things that appear as you scroll (components/motion). They are hidden only
+   while <html> has data-motion, which a script in the layout sets before the
+   first paint. It isn't set for people who asked for less motion, and it is
+   removed if the page's JavaScript hasn't started after 4 seconds. So without
+   JavaScript, when it fails, and on paper, everything simply shows. */
+@layer components {
+  [data-reveal],
+  [data-stagger-item] {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--delay, 0s) + var(--order, 0) * 80ms);
+  }
+  .draw-line {
+    stroke-dasharray: 1;
+    transition:
+      stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1) var(--draw-delay, 0s),
+      opacity 0s var(--draw-delay, 0s);
+  }
+  .swoosh-line {
+    transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+    clip-path: inset(0);
+  }
+  [data-bloom] {
+    transition:
+      scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s),
+      opacity 0.3s var(--delay, 0s);
+  }
+
+  @media screen {
+    html[data-motion] [data-reveal]:not([data-shown]) {
+      opacity: 0;
+      transform: translateY(var(--rise, 24px));
+    }
+    html[data-motion] [data-stagger]:not([data-shown]) [data-stagger-item] {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    html[data-motion] [data-reveal]:not([data-shown]) .draw-line {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    html[data-motion] [data-swoosh]:not([data-shown]) .swoosh-line {
+      clip-path: inset(0 100% 0 0);
+    }
+    html[data-motion] [data-hub]:not([data-shown]) [data-bloom] {
+      scale: 0;
+      opacity: 0;
+    }
+  }
+}
+
+/* A printout must not catch anything halfway through appearing. */
+@media print {
+  [data-reveal],
+  [data-stagger-item],
+  [data-bloom],
+  .draw-line,
+  .swoosh-line {
+    transition: none !important;
+  }
+}
+
+/* Movement stops for people who asked for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-lift,
+  .animate-marquee,
+  .animate-float,
+  .animate-spin-slow,
+  .animate-spin-rev,
+  .animate-bob,
+  .animate-twinkle,
+  .animate-ping-soft,
+  .animate-dash-flow,
+  .animate-hub-travel {
+    animation: none !important;
+  }
+}
