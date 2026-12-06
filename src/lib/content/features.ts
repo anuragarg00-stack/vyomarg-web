@@ -19,8 +19,7 @@ import {
   SpotWorkflow,
 } from "@/components/illustrations/spots";
 
-import { pricing } from "@/lib/site";
-import { credits } from "@/lib/utils";
+import { recordPriceText } from "@/lib/site";
 
 import type { Feature } from "./types";
 
@@ -38,7 +37,7 @@ export const features: Feature[] = [
     inText: "lead search",
     short: "One search box, clear filters and a running count of matches.",
     icon: SpotTelescope,
-    tone: "ice",
+    tone: "mist",
     headline: { text: "Search the way", emph: "you sell." },
     intro:
       "Look up companies by name, contact name, phone number, city or industry. Then narrow the list by place, type and what is on file. None of it uses credits.",
@@ -54,7 +53,7 @@ export const features: Feature[] = [
       {
         eyebrow: "Filters",
         title: "Start with companies you can sell to",
-        body: "Filters work together, so each one you add makes the list shorter and more useful.",
+        body: "Different kinds of filter work together to narrow the list. If you choose several company types, you see companies of any of those types.",
         points: [
           "Industry, state and city, from ready-made lists",
           "Seven company types, and you can pick several at once",
@@ -72,14 +71,14 @@ export const features: Feature[] = [
           "Sort by company name or by any of the four scores",
           "Show or hide any of 19 optional columns",
           "See 10 to 50 companies on a page",
-          "Always know how many companies match",
+          "Always know how many records match",
         ],
         visual: { kind: "score-table", sort: "website" },
       },
       {
         eyebrow: "Before you pay",
         title: "Look at any record for free",
-        body: "Opening a record costs nothing. See who the company is and how many phone numbers are on file, then decide whether to unlock it.",
+        body: "Click a company's row to open its record for free. See who the company is and how many phone numbers are on file, then decide whether to unlock it. On a locked record, the “View details” button starts an unlock and shows the cost before you confirm.",
         points: [
           "Company name and type, plus its industry, city and state where we have them",
           "All four scores and the recommendation",
@@ -93,12 +92,12 @@ export const features: Feature[] = [
       {
         icon: SpotPin,
         title: "Ready-made lists",
-        body: "Pick from 11 industries, 7 states and 8 cities. To look for other cities or industries, type them in the search box.",
+        body: "Pick from 11 industries, 7 states and 8 cities. For anything else, use the search box.",
       },
       {
         icon: SpotLaptop,
         title: "Nothing to install",
-        body: "Vyomarg runs in your browser, with light and dark themes.",
+        body: "Business Data runs in your browser, with light and dark themes.",
       },
       {
         icon: SpotInbox,
@@ -125,7 +124,7 @@ export const features: Feature[] = [
       },
       {
         q: "How is a company's type decided?",
-        a: "It comes from the list the record was imported from, or is worked out from words in the company's name. Use it as a starting point, not as an official classification.",
+        a: "It comes from the list the record was imported from, or is worked out from words in the company's name. If neither gives one of our seven types, it says Proprietorship. Use it as a starting point, not as an official classification.",
       },
     ],
     related: ["lead-scores", "unlock-contacts", "exports"],
@@ -139,7 +138,7 @@ export const features: Feature[] = [
     inText: "lead scores",
     short: "Four scores on each record, and one recommendation.",
     icon: SpotGauge,
-    tone: "clay",
+    tone: "gold",
     headline: { text: "A starting point", emph: "for every call." },
     intro:
       "Each record has four scores from 0 to 100 and one recommendation. Fixed rules choose it, not AI, and you can see and try those rules on this page.",
@@ -193,7 +192,7 @@ export const features: Feature[] = [
       },
       {
         q: "What does the Confidence score mean?",
-        a: "It adds points for the kind of list a record came from and, for lists that go through our clean-up tool, for having a contact name, a phone number and a city or address on file. It doesn't check that those details are correct, and it isn't a probability, even though it's shown as a percentage.",
+        a: "For some lists, it adds points for certain words in the name of the list a record came from, and for having a contact name, a phone number and a city or address on file. For other lists, it's 0 unless the list came with its own score or our team recalculates the scores. It doesn't check that those details are correct, and it isn't a probability, even though it's shown as a percentage.",
       },
       {
         q: "What do the recommendations mean?",
@@ -217,9 +216,9 @@ export const features: Feature[] = [
     slug: "unlock-contacts",
     name: "Contact unlocks",
     inText: "unlocking contacts",
-    short: "See the cost, confirm, and open the record.",
+    short: "See the cost, confirm, and get the contact details.",
     icon: SpotUnlock,
-    tone: "peach",
+    tone: "blush",
     headline: { text: "Pay only for the records", emph: "you choose." },
     intro:
       "Contact details are partly masked until you unlock a record. You see the cost before you confirm, and each record is charged only once to your account.",
@@ -227,7 +226,7 @@ export const features: Feature[] = [
     whatIs: {
       title: "What happens when you unlock a record?",
       body: [
-        "You see what it costs and what your balance will be. When you confirm, the record opens with every phone number and email we have for it, plus the contact name, street address and website where we have them.",
+        "You see what it costs and what your balance will be. When you confirm, you get every phone number and email we have for it, plus the contact name, street address and website where we have them. Some web addresses appear only in the optional Website URL column and in downloads.",
         "It then appears in Purchased Leads. On the same account you can open or download it again without paying, for as long as the record stays in our database.",
       ],
     },
@@ -246,7 +245,7 @@ export const features: Feature[] = [
       {
         eyebrow: "When you confirm",
         title: "No surprises in your balance",
-        body: "Before any credits are used, you see what you selected, what you already have and what the rest will cost.",
+        body: "Before any credits are used, you see what you selected, what you already have and how many credits will be used.",
         points: [
           "Records you have already unlocked are free",
           "You see your balance after the charge before you agree to it",
@@ -265,7 +264,7 @@ export const features: Feature[] = [
           "Copy any phone number with one click",
           "Open or download a record again for free",
         ],
-        visual: { kind: "screen", name: "purchased" },
+        visual: { kind: "crop", name: "contacts" },
       },
     ],
     highlights: [
@@ -288,11 +287,11 @@ export const features: Feature[] = [
     faqs: [
       {
         q: "What do I get when I unlock a record?",
-        a: `Every phone number and email we have for it, plus the contact name, street address and website where we have them. At the current price, that costs ${credits(pricing.creditsPerView)}.`,
+        a: `Every phone number and email we have for it, plus the contact name, street address and website where we have them. Some web addresses appear only in the optional Website URL column and in downloads. At the current price, unlocking a record costs ${recordPriceText()}.`,
       },
       {
         q: "Can a record have no phone number?",
-        a: "Yes, and some have no email either. Unlocking one of those costs the same. The number of phone numbers is shown before you pay, and you can filter for records that have one.",
+        a: "Yes, and some have no email either. Unlocking one of those costs the same. The number of phone numbers is shown before you pay, and you can filter for records that have one. Look at the masked numbers too, because a placeholder such as “N/A” can be counted as one.",
       },
       {
         q: "Have the phone numbers been verified?",
@@ -326,11 +325,11 @@ export const features: Feature[] = [
     inText: "flags and feedback",
     short: "Flag numbers that don't work, and tell us how calls went.",
     icon: SpotFlag,
-    tone: "peach",
+    tone: "blush",
     headline: { text: "Don't call the same dead number", emph: "twice." },
     intro:
-      "Some numbers won't work. Flag one, and it turns red wherever you see it in Vyomarg. If there is more to say, send feedback. Any reply appears on the same record.",
-    hero: { kind: "crop", name: "feedback" },
+      "Some numbers won't work. Flag one, and it turns red wherever that record appears. If there is more to say, send feedback. Any reply appears on the same record.",
+    hero: { kind: "crop", name: "flagsAndFeedback" },
     whatIs: {
       title: "What are flags and feedback?",
       body: [
@@ -346,14 +345,15 @@ export const features: Feature[] = [
         points: [
           "Shown on Leads, on Purchased Leads and on the record",
           "Other customers can't see your flags",
+          "A flag covers one record, so if another record has the same number, flag it there too",
           "Stays on if the same record is imported again and the number's digits haven't changed",
         ],
-        visual: { kind: "screen", name: "purchased" },
+        visual: { kind: "crop", name: "contacts" },
       },
       {
         eyebrow: "Feedback",
         title: "Tell us what happened on the call",
-        body: "Pick one of five answers and add as much detail as you like.",
+        body: "Pick one of five answers. You can add a comment, and Other needs one.",
         points: [
           "Number not working, Wrong number, Wrong details, Connected or Other",
           "Choose the number you mean, or the whole record",
@@ -384,7 +384,7 @@ export const features: Feature[] = [
     faqs: [
       {
         q: "Does a flag change the record?",
-        a: "No, only how the number looks to you. It doesn't remove or replace the number, change any scores or return a credit.",
+        a: "No, only how the number looks to you. It doesn't remove or replace the number, change any scores or return any credits.",
       },
       {
         q: "Are flagged numbers left out of exports?",
@@ -410,7 +410,7 @@ export const features: Feature[] = [
     inText: "Excel and CSV exports",
     short: "Download the records you choose, with nothing masked.",
     icon: SpotSheet,
-    tone: "clay",
+    tone: "gold",
     headline: { text: "Take your list", emph: "with you." },
     intro:
       "Tick the records you want and download them as Excel or CSV. The file includes only records you have unlocked, so nothing in it is masked.",
@@ -426,10 +426,10 @@ export const features: Feature[] = [
       {
         eyebrow: "Cost",
         title: "Check the cost before you download",
-        body: "If any records are still locked, you see the full cost first. If you have already unlocked them all, the download starts straight away.",
+        body: "If any records are still locked, you first see how many credits the download will use. If you have already unlocked them all, the download starts straight away.",
         points: [
           "How many records you selected, and how many are already yours",
-          "The cost per record and the total credits needed",
+          "The cost per record and the credits this download will use",
           "Your balance now, and after the download",
           "A choice to download only what your credits cover",
         ],
@@ -463,7 +463,7 @@ export const features: Feature[] = [
       {
         icon: SpotWorkflow,
         title: "Ready for your CRM",
-        body: "Vyomarg doesn't connect to other tools directly. Export a file, then import it into your CRM.",
+        body: "Business Data doesn't connect to other tools directly. Export a file, then import it into your CRM.",
       },
     ],
     faqs: [
@@ -478,6 +478,10 @@ export const features: Feature[] = [
       {
         q: "What if a download fails after my credits are used?",
         a: "The records stay unlocked, so you can download them again for free.",
+      },
+      {
+        q: "What if a record I paid for isn't in the file?",
+        a: "This can happen when you download after a search, because the file is made with a stricter match on your search words. The record stays unlocked. Open Purchased Leads, leave its search box empty, and download it there for free.",
       },
       {
         q: "Is there an API or a CRM integration?",
@@ -495,7 +499,7 @@ export const features: Feature[] = [
     inText: "the dashboard and analytics",
     short: "Follow your credits, and see what the database holds.",
     icon: SpotChart,
-    tone: "ice",
+    tone: "mist",
     headline: { text: "See where", emph: "your credits go." },
     intro:
       "Your dashboard shows your balance, your unlocks and how you use your credits. Analytics shows what the whole database is made up of.",
@@ -503,7 +507,7 @@ export const features: Feature[] = [
     whatIs: {
       title: "What can you see?",
       body: [
-        "Your dashboard, Credit Usage and Billing History cover your own account. Analytics covers the whole database, so it helps you plan which industries, places or scores to search next.",
+        "Credit Usage and Billing History cover your own account. So does your dashboard, except for its Market snapshot section. Market snapshot and Analytics cover the whole database, so they help you plan which industries, places or scores to search next.",
       ],
     },
     blocks: [
@@ -517,7 +521,7 @@ export const features: Feature[] = [
           "Your eight latest account events",
           "The current price per view and per download",
         ],
-        visual: { kind: "screen", name: "dashboard" },
+        visual: { kind: "crop", name: "creditFlow" },
       },
       {
         eyebrow: "Credit Usage",
@@ -528,7 +532,7 @@ export const features: Feature[] = [
           "A filter for the type of change",
           "The amount, credits, status and Razorpay reference for each recharge",
         ],
-        visual: { kind: "screen", name: "usage" },
+        visual: { kind: "crop", name: "creditChanges" },
       },
       {
         eyebrow: "Analytics",
@@ -540,7 +544,7 @@ export const features: Feature[] = [
           "The top industries, states and cities",
           "The mix of company types",
         ],
-        visual: { kind: "screen", name: "analytics" },
+        visual: { kind: "crop", name: "companyMix" },
       },
     ],
     highlights: [
@@ -563,7 +567,7 @@ export const features: Feature[] = [
     faqs: [
       {
         q: "Does Analytics show my sales results?",
-        a: "No. It shows what is in the database. Vyomarg doesn't track your calls, deals or revenue.",
+        a: "No. It shows what is in the database. Business Data doesn't track your calls, deals or revenue.",
       },
       {
         q: "How up to date are the figures?",

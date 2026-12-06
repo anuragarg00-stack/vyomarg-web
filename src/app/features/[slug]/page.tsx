@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: feature.seoTitle, description: feature.seoDescription, path: `/features/${feature.slug}` });
 }
 
-const TONES: PanelTone[] = ["ice", "clay", "peach"];
+const TONES: PanelTone[] = ["mist", "gold", "blush"];
 
 export default async function FeaturePage({ params }: Props) {
   const feature = featureBySlug((await params).slug);
@@ -53,7 +53,7 @@ export default async function FeaturePage({ params }: Props) {
             <Visual visual={feature.hero} priority />
           ) : (
             <Stage tone="white">
-              <Visual visual={feature.hero} />
+              <Visual visual={feature.hero} priority />
             </Stage>
           )
         }
@@ -66,13 +66,13 @@ export default async function FeaturePage({ params }: Props) {
           <Reveal
             className={cn(
               "grid gap-6 rounded-[2rem] border p-7 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-12",
-              feature.tone === "clay" && "border-clay-100 bg-clay-50",
-              feature.tone === "peach" && "border-peach-100 bg-peach-50",
-              feature.tone === "ice" && "border-ice-200 bg-ice-100",
+              feature.tone === "gold" && "border-gold-100 bg-gold-50",
+              feature.tone === "blush" && "border-blush-100 bg-blush-50",
+              feature.tone === "mist" && "border-mist-200 bg-mist-100",
             )}
           >
-            <h2 className="font-display text-display-3 font-bold text-prussian-950">{feature.whatIs.title}</h2>
-            <div className="grid gap-4 text-lead text-prussian-700">
+            <h2 className="font-display text-display-3 font-bold text-night-950">{feature.whatIs.title}</h2>
+            <div className="grid gap-4 text-lead text-night-700">
               {feature.whatIs.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -93,16 +93,16 @@ export default async function FeaturePage({ params }: Props) {
 
       <section aria-labelledby="highlights-heading" className="section-y-sm bg-white">
         <div className="container-site">
-          <h2 id="highlights-heading" className="font-display text-display-3 font-bold text-prussian-950">
+          <h2 id="highlights-heading" className="font-display text-display-3 font-bold text-night-950">
             Good to know
           </h2>
           <Stagger className="mt-8 grid gap-4 md:grid-cols-3">
             {feature.highlights.map((h) => (
               <StaggerItem key={h.title}>
-                <div className="h-full rounded-3xl border border-ice-200 bg-background p-6 sm:p-7">
+                <div className="h-full rounded-3xl border border-mist-200 bg-background p-6 sm:p-7">
                   <SpotTile icon={h.icon} size="lg" tone={feature.tone} />
-                  <h3 className="mt-5 font-display text-xl font-bold text-prussian-950">{h.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-prussian-600">{h.body}</p>
+                  <h3 className="mt-5 font-display text-xl font-bold text-night-950">{h.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-night-600">{h.body}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -119,7 +119,7 @@ export default async function FeaturePage({ params }: Props) {
 
       <section aria-labelledby="related-heading" className="section-y-sm bg-white">
         <div className="container-site">
-          <h2 id="related-heading" className="font-display text-display-3 font-bold text-prussian-950">
+          <h2 id="related-heading" className="font-display text-display-3 font-bold text-night-950">
             Related features
           </h2>
           <FeatureCards slugs={feature.related} className="mt-8" />
@@ -162,6 +162,7 @@ function ScoreRules() {
             title={
               <>
                 How it picks{" "}
+                <br className="max-[379px]:hidden" />
                 <Emph tone="dark" underline={false}>
                   the <Swoosh>recommendation</Swoosh>
                 </Emph>

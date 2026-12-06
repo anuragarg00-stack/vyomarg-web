@@ -38,7 +38,7 @@ export const solutionLinks: NavLink[] = solutions.map((s) => ({
 export const companyLinks: NavLink[] = [
   { title: "FAQ", href: "/faq", description: "Straight answers to common questions.", icon: SpotQuestion },
   { title: "About", href: "/about", description: "Our name, and how we think about leads.", icon: SpotOrbit },
-  { title: "Contact", href: "/contact", description: "Ask us about Vyomarg.", icon: SpotMail },
+  { title: "Contact", href: "/contact", description: "Ask us about Business Data.", icon: SpotMail },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [

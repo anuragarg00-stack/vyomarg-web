@@ -21,7 +21,8 @@ export function ScoresBand() {
           note="rules, not guesswork"
           title={
             <>
-              Four scores.{" "}
+              {"Four scores. "}
+              <br className="max-[380px]:hidden" />
               <Emph tone="dark" underline={false}>
                 One <Swoosh>recommendation.</Swoosh>
               </Emph>

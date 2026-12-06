@@ -6,25 +6,25 @@ import { Emph, Swoosh } from "@/components/motion/Doodles";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/sections/primitives";
 import { Button } from "@/components/ui/button";
-import { pricing } from "@/lib/site";
+import { pricing, recordPriceText } from "@/lib/site";
 import { credits, formatINR } from "@/lib/utils";
 
 const FACTS = [
   {
     icon: SpotTelescope,
-    tone: "ice",
+    tone: "mist",
     title: "Searching is free",
     body: "So are filtering, sorting, scores and opening a record.",
   },
   {
     icon: SpotRupee,
-    tone: "clay",
-    title: `${credits(pricing.creditsPerView)} per record`,
-    body: `₹1 buys ${credits(pricing.creditsPerInr)} at the current price. Each record is charged only once to your account.`,
+    tone: "gold",
+    title: `${recordPriceText()} per record`,
+    body: `₹1 buys ${credits(pricing.creditsPerInr)} at the current price. Once you've unlocked a record, seeing it again or downloading it is free.`,
   },
   {
     icon: SpotReceipt,
-    tone: "peach",
+    tone: "blush",
     title: "No subscription",
     body: `Add credits when you need them, from ${formatINR(pricing.minRechargeInr)}. They don't expire.`,
   },
@@ -40,7 +40,7 @@ export function PricingTeaser() {
           note="no plans to compare"
           title={
             <>
-              Search for free.{" "}
+              {"Search for free. "}
               <Emph underline={false}>
                 Pay <Swoosh>to unlock.</Swoosh>
               </Emph>
@@ -50,10 +50,10 @@ export function PricingTeaser() {
         <Stagger className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-3">
           {FACTS.map((f) => (
             <StaggerItem key={f.title}>
-              <div className="h-full rounded-3xl border border-ice-200 bg-white p-7">
+              <div className="h-full rounded-3xl border border-mist-200 bg-white p-7">
                 <SpotTile icon={f.icon} size="lg" tone={f.tone} />
-                <h3 className="mt-5 font-display text-display-4 font-bold text-prussian-950">{f.title}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-prussian-600">{f.body}</p>
+                <h3 className="mt-5 font-display text-display-4 font-bold text-night-950">{f.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-night-600">{f.body}</p>
               </div>
             </StaggerItem>
           ))}

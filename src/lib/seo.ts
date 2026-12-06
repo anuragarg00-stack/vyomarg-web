@@ -10,7 +10,7 @@ export const shareImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Vyomarg. Find the companies that are worth calling. Search for free, and pay only for the records you unlock.",
+  alt: "Business Data. Find the companies that are worth calling. Search for free, and pay only for the records you unlock. The screen shows sample data.",
 };
 
 /** Title, description, canonical URL, Open Graph and X card for one page. */

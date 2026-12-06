@@ -7,7 +7,8 @@ export type SignupResult =
   | { kind: "accepted" }
   /** We couldn't reach the API, or it failed. Offer the console's own sign-up page. */
   | { kind: "unavailable" }
-  | { kind: "error"; message: string };
+  /** `field` names the form field the problem is in, when there is one. */
+  | { kind: "error"; message: string; field?: "email" };
 
 const TIMEOUT_MS = 30_000;
 
@@ -47,7 +48,10 @@ export async function submitSignup(input: SignupInput): Promise<SignupResult> {
 
   if (res.ok) return { kind: "accepted" };
   if (res.status === 429) return { kind: "error", message: "Too many attempts. Wait a minute, then try again." };
-  if (res.status === 422) return { kind: "error", message: "Check your details, then try again." };
+  // The form checks the API's limits for the other fields first, so the email is what failed.
+  if (res.status === 422) {
+    return { kind: "error", field: "email", message: "Check your email address for a small mistake, such as an extra dot or comma. Then try again." };
+  }
   return { kind: "unavailable" };
 }
 

@@ -19,14 +19,14 @@ export function TileFan({
   return (
     <div aria-hidden className={cn("relative mx-auto aspect-[5/4] w-full max-w-[30rem]", className)}>
       <svg viewBox="0 0 500 400" className="absolute inset-0 size-full overflow-visible" fill="none">
-        <ellipse cx="250" cy="206" rx="236" ry="128" transform="rotate(-14 250 206)" className="stroke-clay-400" strokeWidth="2.5" />
+        <ellipse cx="250" cy="206" rx="236" ry="128" transform="rotate(-14 250 206)" className="stroke-gold-400" strokeWidth="2.5" />
         <ellipse
           cx="250"
           cy="206"
           rx="196"
           ry="96"
           transform="rotate(-14 250 206)"
-          className="stroke-ice-400"
+          className="stroke-mist-400"
           strokeWidth="2"
           strokeDasharray="2 12"
           strokeLinecap="round"
@@ -39,13 +39,13 @@ export function TileFan({
               icon={tile.icon}
               tone={tile.tone}
               size="xl"
-              className="size-full border-[3px] border-prussian-950 p-[16%] shadow-[5px_6px_0_var(--color-prussian-950)]"
+              className="size-full border-[3px] border-night-950 p-[16%] shadow-[5px_6px_0_var(--color-night-950)]"
             />
           </span>
         </span>
       ))}
-      <Sparkle className="top-[6%] right-[14%] size-7 text-flare-500" />
-      <Sparkle className="bottom-[10%] left-[20%] size-6 text-clay-500" delay={-2} />
+      <Sparkle className="top-[6%] right-[14%] size-7 text-spark-500" />
+      <Sparkle className="bottom-[10%] left-[20%] size-6 text-gold-500" delay={-2} />
     </div>
   );
 }

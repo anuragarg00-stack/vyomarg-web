@@ -50,8 +50,13 @@ export function HeaderBar({ menus }: { menus: SiteMenus }) {
     };
   }, []);
 
-  // A route change closes any open menu.
-  React.useEffect(() => setOpenMenu(""), [pathname]);
+  // A route change closes any open menu. The footer stays in place between
+  // pages, so a footer link would keep the focus while the new page shows its
+  // top; the next Tab would jump down to the footer. Start from the page instead.
+  React.useEffect(() => {
+    setOpenMenu("");
+    if (document.activeElement?.closest("footer")) document.getElementById("main")?.focus({ preventScroll: true });
+  }, [pathname]);
 
   const floating = scrolled || openMenu !== "";
   const onDark = DARK_HERO_ROUTES.has(pathname) && !floating;
@@ -69,11 +74,11 @@ export function HeaderBar({ menus }: { menus: SiteMenus }) {
           className={cn(
             "relative flex h-16 items-center gap-3 rounded-2xl border px-4 transition-[background-color,box-shadow,border-color] duration-300 sm:px-5 lg:h-[4.75rem] lg:gap-6",
             floating
-              ? "border-ice-200/80 bg-white/95 shadow-card backdrop-blur-md supports-[backdrop-filter]:bg-white/85"
+              ? "border-mist-200/80 bg-white/95 shadow-card backdrop-blur-md supports-[backdrop-filter]:bg-white/85"
               : "border-transparent bg-transparent",
           )}
         >
-          <LogoLink className={cn("transition-colors duration-300", onDark ? "text-white" : "text-prussian-950")} />
+          <LogoLink className={cn("transition-colors duration-300", onDark ? "text-white" : "text-night-950")} />
 
           <NavigationMenu
             value={openMenu}
@@ -147,7 +152,7 @@ export function HeaderBar({ menus }: { menus: SiteMenus }) {
 function triggerTone(onDark: boolean) {
   return onDark
     ? "text-white/90 hover:bg-white/10 hover:text-white focus-visible:bg-white/10 data-[state=open]:bg-white/10 data-[active]:text-white"
-    : "text-prussian-800 hover:bg-ice-100 hover:text-prussian-950 focus-visible:bg-ice-100 data-[state=open]:bg-ice-100 data-[state=open]:text-prussian-950 data-[active]:text-royal-700";
+    : "text-night-800 hover:bg-mist-100 hover:text-night-950 focus-visible:bg-mist-100 data-[state=open]:bg-mist-100 data-[state=open]:text-night-950 data-[active]:text-brand-700";
 }
 
 function Menu({
@@ -178,14 +183,14 @@ function MenuLinks({ items, pathname, className }: { items: MenuItem[]; pathname
           <NavigationMenuLink asChild active={pathname === item.href}>
             <Link
               href={item.href}
-              className="group/link flex gap-3 rounded-2xl p-3 text-sm hover:bg-ice-50 focus-visible:bg-ice-50 data-[active]:bg-ice-100"
+              className="group/link flex gap-3 rounded-2xl p-3 text-sm hover:bg-mist-50 focus-visible:bg-mist-50 data-[active]:bg-mist-100"
             >
               <span className="shrink-0 transition-transform duration-200 group-hover/link:-rotate-6 motion-reduce:transition-none">
                 {item.icon}
               </span>
               <span className="min-w-0">
-                <span className="block text-[0.9375rem] font-semibold text-prussian-950">{item.title}</span>
-                <span className="mt-0.5 block text-[0.8125rem] leading-snug text-prussian-500">{item.description}</span>
+                <span className="block text-[0.9375rem] font-semibold text-night-950">{item.title}</span>
+                <span className="mt-0.5 block text-[0.8125rem] leading-snug text-night-500">{item.description}</span>
               </span>
             </Link>
           </NavigationMenuLink>
@@ -195,7 +200,11 @@ function MenuLinks({ items, pathname, className }: { items: MenuItem[]; pathname
   );
 }
 
-/** A column of links beside a small night-sky card with one next step. */
+/**
+ * A column of links beside a small night-sky card with one next step. Wide
+ * enough that the panel starts left of its button, so the pointer can move
+ * straight down to the lower links without leaving the menu.
+ */
 function WithPromo({
   promo,
   children,
@@ -204,7 +213,7 @@ function WithPromo({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid w-[min(40rem,calc(100vw-3rem))] grid-cols-[1fr_15rem] gap-3 p-3">
+    <div className="grid w-[min(48rem,calc(100vw-3rem))] grid-cols-[1fr_15rem] gap-3 p-3">
       {children}
       <div className="bg-deep relative isolate flex flex-col justify-end overflow-hidden rounded-2xl p-5 text-white">
         <div aria-hidden className="bg-glow pointer-events-none absolute inset-0 -z-10 opacity-90" />
@@ -214,7 +223,7 @@ function WithPromo({
         <NavigationMenuLink asChild>
           <Link
             href={promo.href}
-            className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-prussian-950 hover:bg-ice-100"
+            className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-night-950 hover:bg-mist-100"
           >
             {promo.cta} <ArrowRight className="size-4" aria-hidden />
           </Link>

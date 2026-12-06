@@ -25,9 +25,9 @@ export function Field({ name, label, error, optional, hint, multiline, ...props 
 
   return (
     <div className="grid content-start gap-2">
-      <Label htmlFor={id} className="flex items-baseline justify-between text-sm font-semibold text-prussian-800">
+      <Label htmlFor={id} className="flex items-baseline justify-between text-sm font-semibold text-night-800">
         {label}
-        {optional && <span className="text-xs font-normal text-prussian-500">Optional</span>}
+        {optional && <span className="text-xs font-normal text-night-500">Optional</span>}
       </Label>
       {multiline ? (
         <Textarea {...(props as React.ComponentProps<"textarea">)} {...shared} />
@@ -35,7 +35,7 @@ export function Field({ name, label, error, optional, hint, multiline, ...props 
         <Input {...(props as React.ComponentProps<"input">)} {...shared} />
       )}
       {hint && (
-        <p id={`${id}-hint`} className="text-[0.8125rem] text-prussian-500">
+        <p id={`${id}-hint`} className="text-[0.8125rem] text-night-500">
           {hint}
         </p>
       )}

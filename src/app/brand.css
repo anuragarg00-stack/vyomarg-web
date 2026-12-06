@@ -1,0 +1,112 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Business Data: brand colours.
+
+   Everything that makes this site look like Business Data is in this file. The
+   components only use the role names below (night, brand, mist, gold, blush,
+   spark), so a different palette is a change to this file alone.
+
+   The logo comes in one colour, Logo Purple, which also sets the action colour.
+   The other six colours were chosen to go with it:
+
+     Midnight Violet  #130B2E  night-950   the night sky, and text
+     Logo Purple      #6B4B9F  brand-500   buttons and links (white on it: 6.7:1)
+     Lavender         #AD9BE0  mist-400    lines, and text on dark
+     Lilac Mist       #EFEBFA  mist-100    page tints and panels
+     Amber            #F2B33D  gold-400    the highlight: the main button on dark
+     Blush            #FDD0E2  blush-200   warm panels
+     Rose             #EC4E8A  spark-500   the spark: small, one hit per view
+
+   Small text on Rose must use spark-600 or darker.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── night: Midnight Violet #130B2E ─────────────────────────────────── */
+  --color-night-25: #f8f7fc;
+  --color-night-50: #f0eef7;
+  --color-night-100: #e1dcef;
+  --color-night-200: #c4bbdb;
+  --color-night-300: #9b8fbd;
+  --color-night-400: #6c5f93;
+  --color-night-500: #56497f;
+  --color-night-600: #40346a;
+  --color-night-700: #31265a;
+  --color-night-800: #241a48;
+  --color-night-900: #1a1138;
+  --color-night-950: #130b2e;
+
+  /* ── brand: Logo Purple #6B4B9F ─────────────────────────────────────── */
+  --color-brand-25: #fbf9fe;
+  --color-brand-50: #f5f1fb;
+  --color-brand-100: #ebe3f7;
+  --color-brand-200: #d7c8ef;
+  --color-brand-300: #bba3e2;
+  --color-brand-400: #9a7ccf;
+  --color-brand-500: #6b4b9f;
+  --color-brand-600: #5b3e8b;
+  --color-brand-700: #4b3275;
+  --color-brand-800: #3b275d;
+  --color-brand-900: #2b1c45;
+  --color-brand-950: #1b112d;
+
+  /* ── mist: Lilac Mist #EFEBFA and Lavender #AD9BE0 ──────────────────── */
+  --color-mist-25: #fcfbff;
+  --color-mist-50: #f8f6fd;
+  --color-mist-100: #efebfa;
+  --color-mist-200: #e2dbf4;
+  --color-mist-300: #cdc1ec;
+  --color-mist-400: #ad9be0;
+  --color-mist-500: #8f7bc9;
+  --color-mist-600: #7462ad;
+  --color-mist-700: #5b4c8c;
+  --color-mist-800: #43386a;
+  --color-mist-900: #2d2548;
+  --color-mist-950: #18132a;
+
+  /* ── gold: Amber #F2B33D ────────────────────────────────────────────── */
+  --color-gold-25: #fffaf1;
+  --color-gold-50: #fff4de;
+  --color-gold-100: #ffe9bb;
+  --color-gold-200: #fcd98d;
+  --color-gold-300: #f7c661;
+  --color-gold-400: #f2b33d;
+  --color-gold-500: #dd9a22;
+  --color-gold-600: #b97b14;
+  --color-gold-700: #925f12;
+  --color-gold-800: #6f4812;
+  --color-gold-900: #523512;
+  --color-gold-950: #2e1c06;
+
+  /* ── blush: Blush #FDD0E2 ───────────────────────────────────────────── */
+  --color-blush-25: #fffafc;
+  --color-blush-50: #fff3f8;
+  --color-blush-100: #ffe6f0;
+  --color-blush-200: #fdd0e2;
+  --color-blush-300: #f8b4cf;
+  --color-blush-400: #ef90b5;
+  --color-blush-500: #d9709a;
+  --color-blush-600: #b8547d;
+  --color-blush-700: #94405f;
+  --color-blush-800: #712f48;
+  --color-blush-900: #522234;
+  --color-blush-950: #2e121c;
+
+  /* ── spark: Rose #EC4E8A ────────────────────────────────────────────── */
+  --color-spark-25: #fff7fa;
+  --color-spark-50: #ffeff5;
+  --color-spark-100: #ffdeeb;
+  --color-spark-200: #ffc2d9;
+  --color-spark-300: #fd97bb;
+  --color-spark-400: #f76c9e;
+  --color-spark-500: #ec4e8a;
+  --color-spark-600: #cf2f6d;
+  --color-spark-700: #a92258;
+  --color-spark-800: #821a45;
+  --color-spark-900: #5c1231;
+  --color-spark-950: #36091c;
+
+  /* ── The night sky (bg-deep and the planet in Sky.tsx) ──────────────── */
+  --color-sky-high: #261452; /* the top of the sky, a shade lighter */
+  --color-sky-glow: #5b37a8; /* the light overhead */
+
+  /* The browser's own bar on phones (layout.tsx reads siteConfig.themeColor). */
+}

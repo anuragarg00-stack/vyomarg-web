@@ -44,7 +44,7 @@ export default function HomePage() {
       <ScoresBand />
       <AudienceCards />
       <PricingTeaser />
-      <StraightAnswers className="bg-ice-100" />
+      <StraightAnswers className="bg-mist-100" />
 
       <section aria-labelledby="faq-heading" className="section-y bg-white">
         <div className="container-site grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">

@@ -19,7 +19,7 @@ export function SignupSection() {
         <div className="bg-deep relative isolate overflow-hidden rounded-[2rem] px-3 py-10 text-white xs:px-5 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           <div aria-hidden className="bg-glow pointer-events-none absolute inset-0 -z-10" />
           <Starfield quiet className="-z-10" />
-          <Sparkle className="top-8 right-10 hidden text-clay-400 sm:block" />
+          <Sparkle className="top-8 right-10 hidden text-gold-400 sm:block" />
           <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="px-2 xs:px-0">
               <h2 id="signup-heading" className="font-display text-display-2 font-bold">
@@ -31,7 +31,7 @@ export function SignupSection() {
               <ul className="mt-9 grid gap-5">
                 {SIGNUP_STEPS.map(({ icon, text }) => (
                   <li key={text} className="flex items-center gap-4">
-                    <SpotTile icon={icon} size="md" tone="ice" />
+                    <SpotTile icon={icon} size="md" tone="mist" />
                     <span className="text-[0.9875rem] text-white/90">{text}</span>
                   </li>
                 ))}

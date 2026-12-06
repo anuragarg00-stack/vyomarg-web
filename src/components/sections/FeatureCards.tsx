@@ -11,14 +11,14 @@ function FeatureCard({ feature }: { feature: Feature }) {
   return (
     <Link
       href={`/features/${feature.slug}`}
-      className="group flex h-full flex-col rounded-3xl border border-ice-200 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 outline-none hover:-translate-y-1 hover:border-ice-300 hover:shadow-card focus-visible:ring-[3px] focus-visible:ring-ring/60 motion-reduce:hover:translate-y-0"
+      className="group flex h-full flex-col rounded-3xl border border-mist-200 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 outline-none hover:-translate-y-1 hover:border-mist-300 hover:shadow-card focus-visible:ring-[3px] focus-visible:ring-ring/60 motion-reduce:hover:translate-y-0"
     >
       <span className="flex items-start justify-between">
         <SpotTile icon={feature.icon} size="lg" tone={feature.tone} />
-        <ArrowUpRight className="size-5 text-prussian-300 transition-colors group-hover:text-royal-600" aria-hidden />
+        <ArrowUpRight className="size-5 text-night-300 transition-colors group-hover:text-brand-600" aria-hidden />
       </span>
-      <h3 className="mt-5 font-display text-xl font-bold text-prussian-950">{feature.name}</h3>
-      <p className="mt-2 text-[0.9375rem] leading-relaxed text-prussian-600">{feature.short}</p>
+      <h3 className="mt-5 font-display text-xl font-bold text-night-950">{feature.name}</h3>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-night-600">{feature.short}</p>
     </Link>
   );
 }

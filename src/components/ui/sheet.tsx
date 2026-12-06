@@ -30,7 +30,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-prussian-950/50 backdrop-blur-[2px]",
+        "fixed inset-0 z-50 bg-night-950/50 backdrop-blur-[2px]",
         "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         className,
       )}
@@ -70,7 +70,7 @@ function SheetContent({
         {children}
         <SheetPrimitive.Close
           className={cn(
-            "absolute top-4 right-4 grid size-10 place-items-center rounded-full text-prussian-700 transition-colors outline-none hover:bg-ice-100",
+            "absolute top-4 right-4 grid size-10 place-items-center rounded-full text-night-700 transition-colors outline-none hover:bg-mist-100",
             "focus-visible:ring-[3px] focus-visible:ring-ring/50",
             "disabled:pointer-events-none",
           )}

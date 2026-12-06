@@ -2,6 +2,16 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
+// Stop the build when an address setting is mistyped. Without the https://, the
+// browser treats it as a page on this website: sign-ups would post here, and
+// "Sign in" would lead to a missing page.
+for (const name of ["NEXT_PUBLIC_SITE_URL", "NEXT_PUBLIC_APP_URL", "NEXT_PUBLIC_API_BASE_URL"]) {
+  const value = process.env[name];
+  if (value && !/^https?:\/\/[^/]/.test(value)) {
+    throw new Error(`${name} must start with https://, or http:// for local work.`);
+  }
+}
+
 /** The origin of a URL setting, or nothing when it is blank or malformed. */
 function originOf(value: string | undefined): string[] {
   if (!value) return [];

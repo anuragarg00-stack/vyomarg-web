@@ -7,13 +7,13 @@ import { footerColumns, legalLinks } from "@/lib/content/nav";
 import { siteConfig, signInUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-import { VyomargLogo } from "./Logo";
+import { BrandLogo } from "./Logo";
 
 const SOCIAL = [
-  { key: "linkedin", label: "Vyomarg on LinkedIn", icon: Linkedin },
-  { key: "x", label: "Vyomarg on X", icon: Twitter },
-  { key: "youtube", label: "Vyomarg on YouTube", icon: Youtube },
-  { key: "instagram", label: "Vyomarg on Instagram", icon: Instagram },
+  { key: "linkedin", label: `${siteConfig.name} on LinkedIn`, icon: Linkedin },
+  { key: "x", label: `${siteConfig.name} on X`, icon: Twitter },
+  { key: "youtube", label: `${siteConfig.name} on YouTube`, icon: Youtube },
+  { key: "instagram", label: `${siteConfig.name} on Instagram`, icon: Instagram },
 ] as const;
 
 const linkClass =
@@ -36,7 +36,7 @@ export function SiteFooter() {
       <div className="container-site relative pt-16 pb-10 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_3fr]">
           <div className="max-w-xs">
-            <VyomargLogo className="h-14" />
+            <BrandLogo variant="horizontal" className="h-11" />
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-white/75">
               Search company records, see four scores on each one, and pay only for the records you choose to unlock.
             </p>
@@ -44,7 +44,7 @@ export function SiteFooter() {
               <ul className="mt-6 grid gap-2.5">
                 {details.map(({ icon: Icon, text, href }) => (
                   <li key={href} className="flex items-center gap-2">
-                    <Icon className="size-4 shrink-0 text-clay-400" aria-hidden />
+                    <Icon className="size-4 shrink-0 text-gold-400" aria-hidden />
                     <a className={linkClass} href={href}>
                       {text}
                     </a>
@@ -52,7 +52,7 @@ export function SiteFooter() {
                 ))}
                 {contact.address && (
                   <li className="flex items-start gap-2 text-[0.9375rem] text-white/75">
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-clay-400" aria-hidden />
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden />
                     <span>{contact.address}</span>
                   </li>
                 )}
@@ -63,11 +63,13 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {footerColumns.map((col) => (
               <div key={col.title}>
-                <p className="text-sm font-semibold text-clay-300">{col.title}</p>
+                <p className="text-sm font-semibold text-gold-300">{col.title}</p>
                 <ul className="mt-4 grid gap-3">
+                  {/* Not fetched in advance: the footer links to nearly every page,
+                      and most visitors open none of them from here. */}
                   {col.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} className={linkClass}>
+                      <Link href={link.href} prefetch={false} className={linkClass}>
                         {link.title}
                       </Link>
                     </li>
@@ -84,7 +86,7 @@ export function SiteFooter() {
             Who will you call first?{" "}
             <Link
               href="/signup"
-              className="group inline-flex items-center gap-2 rounded-md text-clay-300 outline-none hover:text-clay-200 focus-visible:ring-[3px] focus-visible:ring-white/40"
+              className="group inline-flex items-center gap-2 rounded-md text-gold-300 outline-none hover:text-gold-200 focus-visible:ring-[3px] focus-visible:ring-white/40"
             >
               Start free
               <ArrowRight className="size-6 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -114,7 +116,7 @@ export function SiteFooter() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className={cn(linkClass, "text-sm")}>
+                <Link href={link.href} prefetch={false} className={cn(linkClass, "text-sm")}>
                   {link.title}
                 </Link>
               </li>

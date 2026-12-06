@@ -3,6 +3,7 @@
 import { ArrowRight, CircleAlert, LoaderCircle, MailCheck } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
+import { flushSync } from "react-dom";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -12,13 +13,14 @@ import { cn } from "@/lib/utils";
 import { checkCompany, checkEmail, checkName, checkPhone } from "@/lib/validation";
 
 import { Field } from "./Field";
+import { useHydrated } from "./useHydrated";
 
 const EMPTY: SignupInput = { name: "", email: "", phone: "", company: "" };
 const CHECKS = { name: checkName, email: checkEmail, phone: checkPhone, company: checkCompany };
 type FieldName = keyof SignupInput;
 type Errors = Partial<Record<FieldName, string>>;
 
-const card = "rounded-3xl bg-white p-5 text-left text-prussian-950 shadow-card sm:p-8";
+const card = "rounded-3xl bg-white p-5 text-left text-night-950 shadow-card sm:p-8";
 
 /**
  * Create a free account. Without an API to post to, this is a link to the
@@ -32,7 +34,7 @@ function RegisterLink({ className }: { className?: string }) {
   return (
     <div className={cn(card, "grid gap-5", className)}>
       <h3 className="font-display text-display-4 font-bold">Create your account in the app</h3>
-      <p className="text-prussian-600">
+      <p className="text-night-600">
         You&apos;ll need your name and email address. A phone number and company name are optional, and you don&apos;t need a
         card.
       </p>
@@ -58,6 +60,13 @@ function RegisterForm({ className }: { className?: string }) {
   const [problem, setProblem] = React.useState<React.ReactNode>(null);
   const sending = React.useRef(false);
   const formRef = React.useRef<HTMLFormElement>(null);
+  const problemRef = React.useRef<HTMLDivElement>(null);
+  const ready = useHydrated();
+
+  // The message sits above the fields, so on a phone it can be off screen.
+  React.useEffect(() => {
+    if (problem) problemRef.current?.scrollIntoView({ block: "nearest" });
+  }, [problem]);
 
   const field = (name: FieldName) => ({
     name,
@@ -100,6 +109,12 @@ function RegisterForm({ className }: { className?: string }) {
       return;
     }
     setStatus("idle");
+    if (result.kind === "error" && result.field) {
+      // The API turned down one field: mark it, and put the focus there.
+      setErrors({ [result.field]: result.message });
+      formRef.current?.querySelector<HTMLInputElement>(`[name="${result.field}"]`)?.focus();
+      return;
+    }
     setProblem(
       result.kind === "error" ? (
         result.message
@@ -116,14 +131,24 @@ function RegisterForm({ className }: { className?: string }) {
   }
 
   if (status === "done") {
-    return <CheckInbox email={values.email.trim()} className={className} onRestart={() => setStatus("idle")} />;
+    return (
+      <CheckInbox
+        email={values.email.trim()}
+        className={className}
+        onRestart={() => {
+          // The button that was pressed has gone. Put the focus where the change is made.
+          flushSync(() => setStatus("idle"));
+          formRef.current?.querySelector<HTMLInputElement>('[name="email"]')?.focus();
+        }}
+      />
+    );
   }
 
   const busy = status === "sending";
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className={cn(card, "grid gap-5", className)}>
+    <form ref={formRef} method="post" onSubmit={onSubmit} noValidate className={cn(card, "grid gap-5", className)}>
       {problem && (
-        <Alert variant="destructive" className="border-destructive/30">
+        <Alert ref={problemRef} variant="destructive" className="border-destructive/30">
           <CircleAlert aria-hidden />
           <AlertDescription>{problem}</AlertDescription>
         </Alert>
@@ -134,7 +159,17 @@ function RegisterForm({ className }: { className?: string }) {
         <Field label="Phone" optional type="tel" inputMode="tel" autoComplete="tel" maxLength={40} {...field("phone")} />
         <Field label="Company" optional autoComplete="organization" maxLength={255} {...field("company")} />
       </div>
-      <Button type="submit" size="lg" disabled={busy} className="w-full px-4">
+      <noscript>
+        <p className="text-sm text-night-600">This form needs JavaScript. Turn it on in your browser, then reload the page.</p>
+      </noscript>
+      {/* aria-disabled, not disabled, while sending, so the keyboard focus stays on the button. */}
+      <Button
+        type="submit"
+        size="lg"
+        disabled={!ready}
+        aria-disabled={busy || undefined}
+        className="w-full px-4 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      >
         {busy && <LoaderCircle className="animate-spin" aria-hidden />}
         {busy ? "Creating your account…" : "Create my free account"}
         {!busy && <ArrowRight className="hidden xs:block" aria-hidden />}
@@ -147,20 +182,20 @@ function RegisterForm({ className }: { className?: string }) {
 function SmallPrint() {
   return (
     <>
-      <p className="text-center text-[0.8125rem] leading-relaxed text-prussian-500">
+      <p className="text-center text-[0.8125rem] leading-relaxed text-night-500">
         No card needed. We&apos;ll email you a link to create your password. See our{" "}
-        <Link href="/privacy" className="font-medium text-royal-700 underline underline-offset-2">
+        <Link href="/privacy" className="font-medium text-brand-700 underline underline-offset-2">
           privacy policy
         </Link>{" "}
         and{" "}
-        <Link href="/terms" className="font-medium text-royal-700 underline underline-offset-2">
+        <Link href="/terms" className="font-medium text-brand-700 underline underline-offset-2">
           terms
         </Link>
         .
       </p>
-      <p className="border-t border-ice-200 pt-5 text-center text-sm text-prussian-600">
+      <p className="border-t border-mist-200 pt-5 text-center text-sm text-night-600">
         Already have an account?{" "}
-        <a href={signInUrl} className="font-semibold text-royal-700 underline underline-offset-2">
+        <a href={signInUrl} className="font-semibold text-brand-700 underline underline-offset-2">
           Sign in
         </a>
       </p>
@@ -171,6 +206,7 @@ function SmallPrint() {
 function CheckInbox({ email, className, onRestart }: { email: string; className?: string; onRestart: () => void }) {
   const headingRef = React.useRef<HTMLHeadingElement>(null);
   const [resend, setResend] = React.useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const resendOff = resend === "sending" || resend === "sent";
 
   React.useEffect(() => headingRef.current?.focus(), []);
 
@@ -182,12 +218,17 @@ function CheckInbox({ email, className, onRestart }: { email: string; className?
       <h3 ref={headingRef} tabIndex={-1} className="font-display text-display-4 font-bold outline-none">
         Check your inbox
       </h3>
-      <p className="text-prussian-600">
-        If <span className="font-semibold break-all text-prussian-950">{email}</span> can be used for a new account, look
+      <p className="text-night-600">
+        If <span className="font-semibold break-all text-night-950">{email}</span> can be used for a new account, look
         for an email with a link to create your password. The link works once, and is normally valid for 48 hours.
       </p>
-      <p className="text-prussian-600">
+      <p className="text-night-600">
         No email after a few minutes? Check your spam folder. If you already have an account, sign in instead.
+      </p>
+      {/* Above the buttons so it stays on screen, and in the page from the start so screen readers hear it. */}
+      <p role="status" className="text-sm text-night-600 empty:sr-only">
+        {resend === "sent" && "Request received. If that address is waiting for a link, look for a new email."}
+        {resend === "failed" && "That didn't work. Wait a minute, then try again."}
       </p>
       <div className="flex flex-wrap gap-3">
         <Button asChild>
@@ -195,8 +236,10 @@ function CheckInbox({ email, className, onRestart }: { email: string; className?
         </Button>
         <Button
           variant="outline"
-          disabled={resend === "sending" || resend === "sent"}
+          aria-disabled={resendOff || undefined}
+          className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
           onClick={async () => {
+            if (resendOff) return;
             setResend("sending");
             setResend((await resendLink(email)) ? "sent" : "failed");
           }}
@@ -207,10 +250,6 @@ function CheckInbox({ email, className, onRestart }: { email: string; className?
           Use a different email
         </Button>
       </div>
-      <p role="status" className="text-sm text-prussian-600 empty:hidden">
-        {resend === "sent" && "Request received. If that address is waiting for a link, look for a new email."}
-        {resend === "failed" && "That didn't work. Wait a minute, then try again."}
-      </p>
     </div>
   );
 }

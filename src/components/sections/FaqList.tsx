@@ -17,7 +17,7 @@ export function FaqList({
       <Accordion
         type="single"
         collapsible
-        className={cn("rounded-3xl border border-ice-200 bg-white px-5 sm:px-7", className)}
+        className={cn("rounded-3xl border border-mist-200 bg-white px-5 sm:px-7", className)}
       >
         {items.map((f) => (
           <AccordionItem key={f.q} value={f.q}>

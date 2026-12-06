@@ -28,7 +28,7 @@ export const solutions: Solution[] = [
     name: "ERP and software vendors",
     short: "Put manufacturers, corporates and exporters at the top of your list.",
     icon: SpotFactory,
-    headline: { text: "Spend your calls on", emph: "ERP-shaped companies." },
+    headline: { text: "Call your best", emph: "ERP matches first." },
     intro:
       "The ERP score looks for manufacturers, corporates and exporters, along with other details on file. Sort by it and start at the top.",
     recipe: [
@@ -63,27 +63,27 @@ export const solutions: Solution[] = [
         points: [
           "Manufacturers, corporates and exporters score higher",
           "A website on file and two or more phone numbers add points",
-          "For lists that go through our clean-up tool, the kind of list and a landline can add points too",
+          "For some lists, a landline and certain words in the list's name can add points too",
           "At 80 or more, the recommendation is ERP System, unless a very high Loyaltyiz score in a target industry comes first",
         ],
         visual: { kind: "score-table", sort: "erp" },
       },
       {
         feature: "unlock-contacts",
-        eyebrow: "Reveal",
+        eyebrow: "Unlock",
         title: "Unlock only the ones you will call",
-        body: "Check the scores and how many phone numbers are on file before you use a credit.",
+        body: "Check the scores and how many phone numbers are on file before you use any credits.",
         points: [
           "See the cost and your new balance before you confirm",
           "Get every phone number and email on the record",
           "Open or download the record again for free",
         ],
-        visual: { kind: "crop", name: "maskedLead" },
+        visual: { kind: "crop", name: "exportDialog" },
       },
     ],
     note: {
       title: "What the ERP score can't tell you",
-      body: "It doesn't know a company's size, how many sites it has or which software it uses. Use it to choose who to call first, and let the call answer the rest.",
+      body: "It doesn't know a company's size, how many sites it has or which software it uses. The ERP scores we work out reach 80 only when the list's name includes “corporate” or “industrial”. Otherwise they stop at 70, or at 40 for some lists. Use the score to choose who to call first, and let the call answer the rest.",
     },
     features: ["lead-scores", "lead-search", "unlock-contacts"],
     seoTitle: "Lead lists for ERP and software vendors",
@@ -132,7 +132,7 @@ export const solutions: Solution[] = [
           "Choose an industry where you have work to show, such as furniture or apparel",
           "Add a state or city",
         ],
-        visual: { kind: "crop", name: "filters" },
+        visual: { kind: "crop", name: "filtersWeb" },
       },
       {
         feature: "lead-scores",
@@ -149,7 +149,7 @@ export const solutions: Solution[] = [
     ],
     note: {
       title: "Search for the company before you call",
-      body: "“No website” means that none is marked on our record. Nothing visits the web to check, so the company may have one. A quick search first keeps you from pitching a website to a company that already has one.",
+      body: "“No website” means that none is marked on our record. Nothing visits the web to check, so the company may have one. For some lists, a company can be marked this way even when our record has its web address. A quick search first keeps you from pitching a website to a company that already has one.",
     },
     features: ["lead-search", "lead-scores", "exports"],
     seoTitle: "Find companies with no website on file",
@@ -161,7 +161,7 @@ export const solutions: Solution[] = [
     name: "Loyalty programmes",
     short: "Find manufacturers and dealers in the industries you focus on.",
     icon: SpotGift,
-    headline: { text: "Find manufacturers and dealers", emph: "that fit." },
+    headline: { text: "Find dealers and manufacturers", emph: "that fit." },
     intro:
       "The Loyaltyiz score looks for manufacturers and dealers in industries such as building materials, furniture, electricals and stone.",
     recipe: [
@@ -192,7 +192,7 @@ export const solutions: Solution[] = [
         feature: "lead-scores",
         eyebrow: "Rank",
         title: "Sort by Loyaltyiz score",
-        body: "The closer a company is to the score's target industries and types, the higher it ranks.",
+        body: "The more points a company's industry, type and other details get, the higher it ranks.",
         points: [
           "Building materials, paint, tiles, bathware and hardware add the most points",
           "Electricals, furniture, interiors, marble, stone and granite add points as well",
@@ -211,12 +211,12 @@ export const solutions: Solution[] = [
           "A minimum Loyaltyiz score, if you want a shorter list",
           "Only companies with a phone number on file, if you prefer",
         ],
-        visual: { kind: "crop", name: "filters" },
+        visual: { kind: "crop", name: "filtersLoyalty" },
       },
     ],
     note: {
       title: "Choosing a minimum score",
-      body: "The Loyaltyiz scores we work out go up to 80. If you set the minimum to 85 or more, you'll see only records whose score came with an imported list. A minimum of 70 is a better place to start.",
+      body: "The Loyaltyiz scores we work out go up to 80. If you set the minimum to 85 or more, you'll see only records whose score came with an imported list. Unless a list supplied its own scores, every manufacturer and dealer in the target industries gets at least 40, so start there. At 70, you would miss many of them, including every dealer in furniture, electricals, interiors and stone. The score matches parts of words, so “Textile” counts as “tile”.",
     },
     features: ["lead-scores", "lead-search", "unlock-contacts"],
     seoTitle: "Lead lists for loyalty programmes",
@@ -265,7 +265,7 @@ export const solutions: Solution[] = [
           "Keep only companies with a phone number or contact name on file",
           "Search by company, contact name, phone number, city or industry",
         ],
-        visual: { kind: "crop", name: "filters" },
+        visual: { kind: "crop", name: "filtersB2b" },
       },
       {
         feature: "exports",
@@ -328,10 +328,10 @@ export const solutions: Solution[] = [
         body: "Pick one company type or several, then add your industry and the place you are looking at.",
         points: [
           "Types include Dealer, Retailer, Exporter and Manufacturer",
-          "Change the city to compare how many matches each place has",
+          "Change the city to compare how many matching records each place has",
           "Choose records with a contact name on file, if you want to ask for someone by name",
         ],
-        visual: { kind: "crop", name: "filters" },
+        visual: { kind: "crop", name: "filtersDealers" },
       },
       {
         feature: "call-feedback",
@@ -348,7 +348,7 @@ export const solutions: Solution[] = [
     ],
     note: {
       title: "Company types are a starting point",
-      body: "A company's type comes from the imported list or from words in its name, so it can be wrong. Check it on your first call. The number of matches also covers only our records, not every dealer in a city.",
+      body: "A company's type comes from the imported list or from words in its name, so it can be wrong. If neither gives one of our seven types, it says Proprietorship, so the Dealer filter can miss some dealers and distributors. Check the type on your first call. The number of matches also covers only our records, not every dealer in a city. It counts records, so a company can be counted more than once.",
     },
     features: ["lead-search", "unlock-contacts", "call-feedback"],
     seoTitle: "Find dealers and retailers by place and industry",

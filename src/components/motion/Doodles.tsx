@@ -38,7 +38,7 @@ export function HandNote({
       data-reveal=""
       className={cn(
         "inline-flex -rotate-2 items-center gap-1 font-hand text-[1.5rem] leading-none font-bold sm:text-[1.75rem]",
-        tone === "dark" ? "text-clay-300" : "text-flare-600",
+        tone === "dark" ? "text-gold-300" : "text-spark-600",
         className,
       )}
       style={{ "--rise": "8px" } as React.CSSProperties}
@@ -84,8 +84,8 @@ export function Emph({
   return (
     <em
       className={cn(
-        "italic [--swoosh:var(--color-flare-500)]",
-        tone === "dark" ? "text-clay-400" : "text-royal-600",
+        "italic [--swoosh:var(--color-spark-500)]",
+        tone === "dark" ? "text-gold-400" : "text-brand-600",
         className,
       )}
     >
@@ -119,7 +119,8 @@ export function HeadlineText({ text, emph }: { text: string; emph: string }) {
   const before = words.slice(0, from).join(" ");
   return (
     <>
-      {text}{" "}
+      {/* The space stays inside the text: on its own, screen readers can lose it. */}
+      {`${text} `}
       <Emph underline={false}>
         {before && `${before} `}
         <Swoosh>{words.slice(from).join(" ")}</Swoosh>

@@ -63,7 +63,7 @@ export function RecordHub({ className }: { className?: string }) {
               cx={(288 * Math.cos(a)).toFixed(1)}
               cy={(288 * Math.sin(a)).toFixed(1)}
               r={big ? 4.5 : 2.5}
-              className={big ? "fill-clay-400" : "fill-ice-300"}
+              className={big ? "fill-gold-400" : "fill-mist-300"}
             />
           );
         })}
@@ -71,7 +71,7 @@ export function RecordHub({ className }: { className?: string }) {
 
       {/* The orbit itself, dashed, turning slowly. */}
       <svg aria-hidden viewBox="-300 -300 600 600" className="animate-spin-slow absolute inset-0 size-full overflow-visible">
-        <circle r={ORBIT} fill="none" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" className="stroke-ice-500" />
+        <circle r={ORBIT} fill="none" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" className="stroke-mist-500" />
       </svg>
 
       {/* Connectors with marching dashes, and dots riding them in to the record. */}
@@ -86,11 +86,11 @@ export function RecordHub({ className }: { className?: string }) {
               strokeWidth="3"
               strokeDasharray="6 10"
               strokeLinecap="round"
-              className={cn("animate-dash-flow [animation-direction:reverse]", part.locked ? "stroke-clay-500" : "stroke-royal-400")}
+              className={cn("animate-dash-flow [animation-direction:reverse]", part.locked ? "stroke-gold-500" : "stroke-brand-400")}
             />
             <circle
               r="5.5"
-              className="animate-hub-travel fill-flare-500 motion-reduce:hidden"
+              className="animate-hub-travel fill-spark-500 motion-reduce:hidden"
               style={
                 {
                   "--from": `${ORBIT - BUBBLE - 6}px`,
@@ -108,20 +108,20 @@ export function RecordHub({ className }: { className?: string }) {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{ width: `${((CORE * 2) / 600) * 100}%`, aspectRatio: "1" }}
       >
-        <span aria-hidden className="animate-ping-soft absolute inset-0 rounded-full bg-royal-500/50" />
+        <span aria-hidden className="animate-ping-soft absolute inset-0 rounded-full bg-brand-500/50" />
         <div
           data-bloom=""
-          className="relative grid size-full place-items-center content-center gap-1 rounded-full border-[3px] border-prussian-950 bg-royal-600 text-center text-white shadow-[5px_6px_0_var(--color-prussian-950)]"
+          className="relative grid size-full place-items-center content-center gap-1 rounded-full border-[3px] border-night-950 bg-brand-600 text-center text-white shadow-[5px_6px_0_var(--color-night-950)]"
         >
           <span className="grid size-11 place-items-center rounded-2xl bg-white p-1 [--spot-tile:var(--color-white)] sm:size-14">
             <SpotIdLock className="size-full" />
           </span>
           <span className="font-display text-[clamp(0.8rem,2.6vw,1.15rem)] leading-none font-bold">One record</span>
-          <span className="font-hand text-[clamp(0.9rem,2.6vw,1.25rem)] leading-none font-bold text-clay-300">one price</span>
+          <span className="font-hand text-[clamp(0.9rem,2.6vw,1.25rem)] leading-none font-bold text-gold-200">one price</span>
         </div>
       </div>
 
-      {/* What it holds: the bubbles bloom in one by one, then bob. */}
+      {/* What it holds: the bubbles bloom in one by one, then hold still so their labels are easy to read. */}
       {PARTS.map((part, i) => {
         const a = ((i * 45 - 90) * Math.PI) / 180;
         const Icon = part.icon;
@@ -143,15 +143,15 @@ export function RecordHub({ className }: { className?: string }) {
             >
               <div
                 className={cn(
-                  "animate-bob relative grid size-full place-items-center content-center gap-0.5 rounded-full border-[3px] border-prussian-950 text-prussian-950 shadow-[3px_4px_0_var(--color-prussian-950)]",
+                  "relative grid size-full place-items-center content-center gap-0.5 rounded-full border-[3px] border-night-950 text-night-950 shadow-[3px_4px_0_var(--color-night-950)]",
                   part.locked
-                    ? "bg-clay-300 [--spot-m:var(--color-white)] [--spot-tile:var(--color-clay-300)]"
+                    ? "bg-gold-300 [--spot-m:var(--color-white)] [--spot-tile:var(--color-gold-300)]"
                     : "bg-white [--spot-tile:var(--color-white)]",
                 )}
-                style={{ "--bob-r": part.tilt, animationDelay: `${-i * 0.6}s` } as React.CSSProperties}
+                style={{ rotate: part.tilt }}
               >
                 {part.locked && (
-                  <span className="absolute -top-1 -right-1 grid size-6 place-items-center rounded-full border-2 border-prussian-950 bg-white sm:size-7">
+                  <span className="absolute -top-1 -right-1 grid size-6 place-items-center rounded-full border-2 border-night-950 bg-white sm:size-7">
                     <Lock className="size-3 sm:size-3.5" strokeWidth={2.6} />
                   </span>
                 )}

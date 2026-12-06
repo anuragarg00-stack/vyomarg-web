@@ -17,7 +17,7 @@ export const faqGroups: FaqGroup[] = [
     title: "Getting started",
     items: [
       {
-        q: "What is Vyomarg?",
+        q: "What is Business Data?",
         a: "A web app for finding companies to sell to. You search and filter company records, use four scores to choose who to call, and spend credits to reveal the contact details on the records you want.",
       },
       {
@@ -52,7 +52,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What can I see before I pay?",
-        a: "A company's name and type, its industry, city and state where we have them, all four scores and the recommendation. You can also see how many phone numbers are on file. Contact details are partly masked.",
+        a: "A company's name and type, its industry, city and state where we have them, all four scores and the recommendation. You can also see how many phone numbers are on file. Contact details are partly masked, but you can still spot a placeholder such as “N/A” that was saved as a phone number.",
       },
       {
         q: "Have the contacts been verified?",
@@ -64,7 +64,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How often is the data updated?",
-        a: "Records change when our team imports company lists. There is no live feed and no fixed schedule. “Last updated” is the date our record changed, not the date someone checked the company's details.",
+        a: "Records change when our team imports company lists. There is no live feed and no fixed schedule. “Last updated” is usually the date we last imported the record or changed its main details, not the date someone checked the company's details.",
       },
       {
         q: "Can the same company appear more than once?",
@@ -106,7 +106,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Do I get a credit back if a number is wrong?",
-        a: "No. Reporting a problem helps our data team, but it doesn't return the credit.",
+        a: "No. Reporting a problem helps our data team, but it doesn't return any credits.",
       },
     ],
   },
@@ -115,8 +115,8 @@ export const faqGroups: FaqGroup[] = [
     title: "Working with leads",
     items: [
       {
-        q: "Can I call, message or track leads in Vyomarg?",
-        a: "Not at the moment. Copy a number to call it from your phone, or export the records and import the file into your CRM. Vyomarg doesn't include calling, WhatsApp, reminders or a sales pipeline.",
+        q: "Can I call, message or track leads in Business Data?",
+        a: "Not at the moment. Copy a number to call it from your phone, or export the records and import the file into your CRM. Business Data doesn't include calling, WhatsApp, reminders or a sales pipeline.",
       },
       {
         q: "Can I call or message everyone I find?",
@@ -175,7 +175,7 @@ export const homeFaqs = pick(
   "Have the contacts been verified?",
   "Do I pay again to open the same record?",
   "Do you use AI to score companies?",
-  "Can I call, message or track leads in Vyomarg?",
+  "Can I call, message or track leads in Business Data?",
 );
 
 export const pricingFaqs = pick(

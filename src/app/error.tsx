@@ -12,10 +12,10 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error]);
 
   return (
-    <section className="bg-gradient-to-b from-peach-50 to-background pt-40 pb-32 sm:pt-48">
+    <section className="bg-gradient-to-b from-blush-50 to-background pt-40 pb-32 sm:pt-48">
       <div className="container-site max-w-2xl text-center">
-        <h1 className="font-display text-display-2 font-bold text-prussian-950">Something went wrong</h1>
-        <p className="mt-5 text-lead text-prussian-600">This page couldn&apos;t load. Please try again.</p>
+        <h1 className="font-display text-display-2 font-bold text-night-950">Something went wrong</h1>
+        <p className="mt-5 text-lead text-night-600">This page couldn&apos;t load. Please try again.</p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Button size="lg" onClick={reset}>
             Try again

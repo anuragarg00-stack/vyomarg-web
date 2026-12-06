@@ -20,22 +20,44 @@ export type ContactResult =
 
 const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 5;
+/** For all senders together, because a sender can make up a new address for each message. */
+const MAX_FOR_EVERYONE = 60;
 const recent = new Map<string, number[]>();
+
+/** Drops sending times older than the window, and any address left with none. */
+function forgetOld(now: number) {
+  for (const [key, times] of recent) {
+    const fresh = times.filter((t) => now - t <= WINDOW_MS);
+    if (fresh.length > 0) recent.set(key, fresh);
+    else recent.delete(key);
+  }
+}
+
+// The privacy policy says addresses are kept for a short time, so don't wait for
+// the next message to remove them. unref() lets the server stop while this waits.
+setInterval(() => forgetOld(Date.now()), WINDOW_MS).unref();
 
 /**
  * A light brake on repeat sending. It lives in this server's memory and trusts
  * the address the proxy reports, so it slows down abuse rather than stopping it.
+ * The overall limit also keeps the list of addresses small. Returns the message
+ * to show when a limit is reached, or nothing when the message can go.
  */
-function tooMany(key: string): boolean {
+function overLimit(key: string): string | undefined {
   const now = Date.now();
-  for (const [k, times] of recent) {
-    if (times.every((t) => now - t > WINDOW_MS)) recent.delete(k);
-  }
-  const times = (recent.get(key) ?? []).filter((t) => now - t <= WINDOW_MS);
-  if (times.length >= MAX_PER_WINDOW) return true;
+  forgetOld(now);
+  let total = 0;
+  for (const times of recent.values()) total += times.length;
+  if (total >= MAX_FOR_EVERYONE) return "We've had a lot of messages in the last few minutes. Please try again in 10 minutes.";
+  const times = recent.get(key) ?? [];
+  if (times.length >= MAX_PER_WINDOW) return "You've sent several messages. Wait a few minutes, then try again.";
   recent.set(key, [...times, now]);
-  return false;
 }
+
+/** Slack reads <…> as alerts and links, so send these characters as plain text. */
+const plain = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/** Line breaks in a name could make it look like extra lines of the message. */
+const oneLine = (v: string) => plain(v.replace(/\s+/g, " "));
 
 /** Checks a message from the contact form and passes it to CONTACT_WEBHOOK_URL. */
 export async function sendMessage(input: ContactInput): Promise<ContactResult> {
@@ -61,10 +83,10 @@ export async function sendMessage(input: ContactInput): Promise<ContactResult> {
     return { ok: false, message: "Check the highlighted fields, then try again.", fieldErrors };
   }
 
-  const address = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (tooMany(address)) {
-    return { ok: false, message: "You've sent several messages. Wait a few minutes, then try again." };
-  }
+  // An IP address is at most 45 characters. Longer values are made up.
+  const address = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim().slice(0, 45) || "unknown";
+  const limited = overLimit(address);
+  if (limited) return { ok: false, message: limited };
 
   const url = process.env.CONTACT_WEBHOOK_URL;
   if (!url) {
@@ -79,9 +101,9 @@ export async function sendMessage(input: ContactInput): Promise<ContactResult> {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      // `text` is what Slack and Teams show; the rest is for other tools.
+      // `text` is what Slack and Teams show; the rest, unchanged, is for other tools.
       body: JSON.stringify({
-        text: `New message from the ${siteConfig.name} website\nFrom: ${name} <${email}>${company ? `, ${company}` : ""}\n\n${message}`,
+        text: `New message from the ${siteConfig.name} website\nFrom: ${oneLine(name)} (${plain(email)})${company ? `, ${oneLine(company)}` : ""}\n\n${plain(message)}`,
         name,
         email,
         company,
@@ -94,7 +116,14 @@ export async function sendMessage(input: ContactInput): Promise<ContactResult> {
     if (!res.ok) throw new Error(`The webhook answered ${res.status}`);
     return { ok: true };
   } catch (error) {
-    console.error("[contact form] could not be delivered:", error instanceof Error ? error.message : error);
+    // fetch's own errors can include the webhook address, which may contain a secret.
+    const reason =
+      error instanceof TypeError
+        ? "couldn't connect. Check CONTACT_WEBHOOK_URL."
+        : error instanceof Error
+          ? error.message
+          : "unknown error";
+    console.error("[contact form] could not be delivered:", reason);
     return { ok: false, message: "We couldn't send your message. Please try again in a few minutes." };
   }
 }

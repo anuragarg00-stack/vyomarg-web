@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils";
 
 /** One full-colour card for each audience. Text colours are paired with each fill for contrast. */
 const CARDS: { card: string; text: string; tile: SpotTone; tilt: string }[] = [
-  { card: "bg-prussian-950 text-white", text: "text-white/85", tile: "ice", tilt: "-rotate-6" },
-  { card: "bg-clay-400 text-prussian-950", text: "text-prussian-900", tile: "white", tilt: "rotate-3" },
-  { card: "bg-royal-600 text-white", text: "text-white/90", tile: "clay", tilt: "-rotate-3" },
-  { card: "bg-peach-200 text-prussian-950", text: "text-prussian-900", tile: "white", tilt: "rotate-6" },
-  { card: "bg-ice-400 text-prussian-950", text: "text-prussian-950", tile: "white", tilt: "-rotate-3" },
+  { card: "bg-night-950 text-white", text: "text-white/85", tile: "mist", tilt: "-rotate-6" },
+  { card: "bg-gold-400 text-night-950", text: "text-night-900", tile: "white", tilt: "rotate-3" },
+  { card: "bg-brand-600 text-white", text: "text-white/90", tile: "gold", tilt: "-rotate-3" },
+  { card: "bg-blush-200 text-night-950", text: "text-night-900", tile: "white", tilt: "rotate-6" },
+  { card: "bg-mist-400 text-night-950", text: "text-night-950", tile: "white", tilt: "-rotate-3" },
 ];
 
 export function AudienceCards() {
@@ -33,7 +33,7 @@ export function AudienceCards() {
           lead="Choose what fits best to see which filters and scores to use."
         />
         <Stagger className="mt-12 sm:mt-16">
-          <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0 lg:pb-0">
+          <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0 lg:pb-0">
             {solutions.map((s, i) => {
               const style = CARDS[i % CARDS.length]!;
               return (
@@ -57,8 +57,8 @@ export function AudienceCards() {
                           size="xl"
                           tone={style.tile}
                           className={cn(
-                            "size-24 border-[3px] border-prussian-950 shadow-[4px_5px_0_var(--color-prussian-950)] transition-transform duration-500 group-hover:rotate-0 motion-reduce:transition-none",
-                            i === 0 && "shadow-[4px_5px_0_var(--color-royal-500)]",
+                            "size-24 border-[3px] border-night-950 shadow-[4px_5px_0_var(--color-night-950)] transition-transform duration-500 group-hover:rotate-0 motion-reduce:transition-none",
+                            i === 0 && "shadow-[4px_5px_0_var(--color-brand-500)]",
                             style.tilt,
                           )}
                         />

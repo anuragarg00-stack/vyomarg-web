@@ -8,7 +8,19 @@
  * credits they have, and whether to include the extra companies.
  */
 import http from "node:http";
-import { companies, moreCompanies, PHONE, maskPhone, maskEmail, maskText, maskSite } from "./sample-data.mjs";
+import { companies, moreCompanies, PHONE, PHONE_2, maskPhone, maskEmail, maskText, maskSite } from "./sample-data.mjs";
+
+/*
+ * Prices, the same as `pricing` in src/lib/site.ts. Every credit amount below
+ * comes from these. If a price changes, change it here first, then take all
+ * the pictures again (see "Product screens" in the README).
+ */
+const PRICE = { perView: 1, perDownload: 1, perInr: 1 };
+/** Credits for one new record: 'view' or 'download'. */
+const cost = (action) => (action === "download" ? PRICE.perDownload : PRICE.perView);
+/** Whole credits for a payment in rupees. The backend rounds down too. */
+const creditsFor = (inr) => Math.floor(inr * PRICE.perInr);
+const RECHARGE_INR = 500;
 
 const PORT = 8123;
 let role = "user";
@@ -26,7 +38,7 @@ const day = (daysAgo) => iso(daysAgo).slice(0, 10);
 
 const me = () => ({
   id: "u1",
-  email: role === "admin" ? "admin@vyomarg.example" : "ishaan@northlight.example",
+  email: role === "admin" ? "admin@business-data.example" : "ishaan@northlight.example",
   full_name: role === "admin" ? "Site Admin" : "Ishaan Varma",
   phone: null,
   company_name: "Northlight Systems",
@@ -39,14 +51,21 @@ const me = () => ({
   is_metered: role === "user",
 });
 
+/**
+ * The customer flagged this company's first number as not working (see GET
+ * /credits/activity), so it shows in red. It's one of START_UNLOCKED.
+ */
+const FLAGGED = companies[3];
+
 function summary(c) {
   const open = role !== "user" || unlocked.has(c.id);
+  // Unlocking shows every number, as the backend does.
   const contacts = Array.from({ length: c.phones }, (_, i) => ({
     id: `${c.id}-p${i}`,
-    phone: open ? PHONE : maskPhone(i ? "+91 90046 71128" : "+91 98220 41635"),
+    phone: open ? (i ? PHONE_2 : PHONE) : maskPhone(i ? "+91 90046 71128" : "+91 98220 41635"),
     is_primary: i === 0,
     label: null,
-    flagged: false,
+    flagged: open && i === 0 && c.id === FLAGGED.id,
   }));
   return {
     id: c.id,
@@ -62,7 +81,7 @@ function summary(c) {
     website: c.website ? (open ? c.website : maskSite(c.website)) : null,
     source_sheet: c.sheet,
     updated_at: iso(4),
-    contacts: open ? contacts.slice(0, 1) : contacts,
+    contacts,
     emails: [{ id: `${c.id}-e`, email: open ? c.email : maskEmail(c.email), is_primary: true }],
     score: {
       erp_score: c.s.erp,
@@ -89,7 +108,7 @@ function detail(c) {
         line2: null,
         city: c.city,
         state: c.state,
-        pincode: s.masked ? "XXXXXX" : c.addr[1],
+        pincode: s.masked ? maskText(c.addr[1]) : c.addr[1],
         country: "India",
       },
     ],
@@ -99,7 +118,7 @@ function detail(c) {
     created_at: iso(40),
     my_feedback: s.masked
       ? []
-      : [{ id: "f1", category: "connected", phone: PHONE, comment: "Reached the right person.", status: "resolved", admin_note: "Thanks, marked as reachable.", created_at: iso(2, 12, 40), resolved_at: iso(1) }],
+      : [{ id: "f1", category: "connected", phone: PHONE, comment: "Reached the right person.", status: "resolved", admin_note: "Thanks for letting us know.", created_at: iso(2, 12, 40), resolved_at: iso(1) }],
   };
 }
 
@@ -174,15 +193,20 @@ const analytics = () => ({
   ],
 });
 
+// Records viewed and downloaded each day, for the last 30 days.
 const VIEWS = [4, 0, 7, 5, 9, 6, 0, 8, 11, 7, 12, 9, 3, 10, 14, 8, 0, 12, 15, 9, 13, 11, 5, 16, 12, 18, 10, 14, 19, 12];
 const DOWNS = [0, 5, 0, 8, 4, 0, 0, 10, 6, 0, 9, 0, 0, 12, 5, 8, 0, 0, 14, 6, 0, 10, 0, 12, 8, 0, 15, 6, 10, 8];
 const usage = (n) =>
   Array.from({ length: n }, (_, i) => {
     const k = (VIEWS.length - n + i + VIEWS.length * 3) % VIEWS.length;
-    return { date: day(n - 1 - i), views: VIEWS[k], downloads: DOWNS[k], credits: VIEWS[k] + DOWNS[k] };
+    return { date: day(n - 1 - i), views: VIEWS[k], downloads: DOWNS[k], credits: VIEWS[k] * cost("view") + DOWNS[k] * cost("download") };
   });
 const V = VIEWS.reduce((a, b) => a + b, 0);
 const D = DOWNS.reduce((a, b) => a + b, 0);
+// Credits used on those records. The customer bought all of them, plus today's balance.
+const USED_V = V * cost("view");
+const USED_D = D * cost("download");
+const bought = () => USED_V + USED_D + balance;
 
 const routes = {
   "POST /auth/refresh": () => ({ access_token: "demo", expires_in: 900 }),
@@ -190,21 +214,23 @@ const routes = {
   "POST /auth/logout": () => ({ message: "ok" }),
   "POST /search/companies": (b) => search(b, more ? moreCompanies : companies, true),
   "POST /search/purchased": (b) => search({ ...b, state: undefined }, companies.filter((c) => unlocked.has(c.id)), false),
-  "GET /credits/balance": () => ({ balance, credits_per_view: 1, credits_per_download: 1, credits_per_inr: 1, min_recharge_inr: 100, max_recharge_inr: 500000 }),
-  "GET /credits/summary": () => ({ balance, total_purchased: V + D + balance, total_consumed: V + D, records_unlocked: V + D, records_viewed: V, records_downloaded: D, recharge_count: 2, total_spent_inr: V + D + balance }),
-  "GET /credits/usage-trend": (_b, q) => ({ days: usage(Number(q.get("days") || 30)), by_type: [{ label: "purchase", value: V + D + balance }, { label: "view", value: V }, { label: "download", value: D }] }),
+  "GET /credits/balance": () => ({ balance, credits_per_view: PRICE.perView, credits_per_download: PRICE.perDownload, credits_per_inr: PRICE.perInr, min_recharge_inr: 100, max_recharge_inr: 500000 }),
+  "GET /credits/summary": () => ({ balance, total_purchased: bought(), total_consumed: USED_V + USED_D, records_unlocked: V + D, records_viewed: V, records_downloaded: D, recharge_count: 2, total_spent_inr: Math.round((bought() / PRICE.perInr) * 100) / 100 }),
+  "GET /credits/usage-trend": (_b, q) => ({ days: usage(Number(q.get("days") || 30)), by_type: [{ label: "purchase", value: bought() }, { label: "view", value: USED_V }, { label: "download", value: USED_D }] }),
   "GET /credits/activity": () => [
-    { id: "1", action: "record_view", description: "Viewed 1 record", record_count: 1, credits_delta: -1, created_at: iso(0, 10, 42) },
-    { id: "2", action: "record_download", description: "Downloaded 8 records", record_count: 8, credits_delta: -8, created_at: iso(0, 9, 55) },
+    { id: "1", action: "record_view", description: "Viewed 1 record", record_count: 1, credits_delta: -cost("view"), created_at: iso(0, 10, 42) },
+    { id: "2", action: "record_download", description: "Downloaded 8 records", record_count: 8, credits_delta: -8 * cost("download"), created_at: iso(0, 9, 55) },
     { id: "3", action: "feedback_sent", description: `Connected — ${companies[0].name}`, record_count: 1, credits_delta: 0, created_at: iso(1, 17, 5) },
-    { id: "4", action: "number_flagged", description: `Flagged ${PHONE} at ${companies[3].name} as not working`, record_count: 1, credits_delta: 0, created_at: iso(1, 15, 18) },
-    { id: "5", action: "recharge_completed", description: "Added 500 credits (₹500.00)", record_count: 0, credits_delta: 500, created_at: iso(3, 12, 10) },
+    { id: "4", action: "number_flagged", description: `Flagged ${PHONE} at ${FLAGGED.name} as not working`, record_count: 1, credits_delta: 0, created_at: iso(1, 15, 18) },
+    { id: "5", action: "recharge_completed", description: `Added ${creditsFor(RECHARGE_INR).toLocaleString("en-US")} credits (₹${RECHARGE_INR}.00)`, record_count: 0, credits_delta: creditsFor(RECHARGE_INR), created_at: iso(3, 12, 10) },
   ],
   "POST /credits/quote": (b) => {
+    const price = cost(b.action);
     const ids = [...new Set(b.company_ids || [])];
     const already = ids.filter((i) => unlocked.has(i));
     const chargeable = ids.filter((i) => !unlocked.has(i));
-    const affordable = chargeable.slice(0, balance);
+    // As the backend does: the first records the balance covers.
+    const affordable = price > 0 ? chargeable.slice(0, Math.floor(balance / price)) : chargeable;
     const deliverable = already.length + affordable.length;
     const sufficient = affordable.length === chargeable.length;
     const n = (v) => v.toLocaleString("en-US");
@@ -220,61 +246,69 @@ const routes = {
     } else if (!chargeable.length) {
       message = "You already have access to these records. No credits will be used.";
     } else {
-      message = `${n(chargeable.length)} credits will be used for ${n(chargeable.length)} new ${noun(chargeable.length)}.`;
+      message = `${n(chargeable.length * price)} credits will be used for ${n(chargeable.length)} new ${noun(chargeable.length)}.`;
     }
     return {
       action: b.action,
       status,
       balance,
-      cost_per_record: 1,
+      cost_per_record: price,
       requested_count: ids.length,
       already_unlocked_count: already.length,
       chargeable_count: chargeable.length,
       affordable_count: affordable.length,
       deliverable_count: deliverable,
-      credits_required: chargeable.length,
-      credits_to_spend: affordable.length,
+      credits_required: chargeable.length * price,
+      credits_to_spend: affordable.length * price,
       affordable_ids: affordable,
       already_unlocked_ids: already,
       message,
     };
   },
   "POST /credits/unlock": (b) => {
-    for (const i of b.company_ids) if (!unlocked.has(i)) { unlocked.add(i); balance -= 1; }
+    // Pays only for the records the balance covers, then answers as the quote now would.
+    for (const i of routes["POST /credits/quote"](b).affordable_ids) {
+      unlocked.add(i);
+      balance -= cost(b.action);
+    }
     return { ...routes["POST /credits/quote"](b), balance };
   },
   "GET /credits/history": () => {
+    // Newest first: records viewed or downloaded, or rupees paid.
     const rows = [
-      ["view", -1, 1, "View of 1 record", 0, 10, 42],
-      ["download", -8, 8, "Download of 8 records", 0, 9, 55],
-      ["view", -1, 1, "View of 1 record", 1, 16, 20],
-      ["download", -15, 15, "Download of 15 records", 2, 11, 5],
-      ["view", -1, 1, "View of 1 record", 3, 15, 33],
-      ["download", -30, 30, "Download of 30 records", 3, 12, 48],
-      ["view", -1, 1, "View of 1 record", 4, 17, 12],
-      ["download", -23, 23, "Download of 23 records", 5, 10, 48],
-      ["purchase", 500, 0, "Recharge of ₹500.00", 6, 9, 30],
-      ["download", -12, 12, "Download of 12 records", 6, 9, 12],
-      ["view", -1, 1, "View of 1 record", 7, 14, 40],
-      ["download", -40, 40, "Download of 40 records", 8, 11, 26],
+      ["view", 1, 0, 10, 42],
+      ["download", 8, 0, 9, 55],
+      ["view", 1, 1, 16, 20],
+      ["download", 15, 2, 11, 5],
+      ["view", 1, 3, 15, 33],
+      ["download", 30, 3, 12, 48],
+      ["view", 1, 4, 17, 12],
+      ["download", 23, 5, 10, 48],
+      ["purchase", RECHARGE_INR, 6, 9, 30],
+      ["download", 12, 6, 9, 12],
+      ["view", 1, 7, 14, 40],
+      ["download", 40, 8, 11, 26],
     ];
     let after = balance;
-    const items = rows.map(([tx_type, credits_delta, record_count, description, d, h, m], i) => {
-      const row = { id: String(i), tx_type, credits_delta, balance_after: after, record_count, description, meta: null, created_at: iso(d, h, m) };
+    const items = rows.map(([tx_type, n, d, h, m], i) => {
+      const paid = tx_type === "purchase";
+      const credits_delta = paid ? creditsFor(n) : -n * cost(tx_type);
+      const description = paid ? `Recharge of ₹${n}.00` : `${tx_type === "view" ? "View" : "Download"} of ${n} ${n === 1 ? "record" : "records"}`;
+      const row = { id: String(i), tx_type, credits_delta, balance_after: after, record_count: paid ? 0 : n, description, meta: null, created_at: iso(d, h, m) };
       after -= credits_delta;
       return row;
     });
-    if (balance === 420 && items.some((r) => r.balance_after < 0)) throw new Error("sample history goes negative");
+    if (balance === 420 && items.some((r) => r.balance_after < 0)) throw new Error("The sample history goes below 0 credits at these prices. Change its rows.");
     return { items, total: 46, page: 1, page_size: 25, total_pages: 2 };
   },
-  "GET /billing/config": () => ({ enabled: true, key_id: "rzp_test_demo", currency: "INR", credits_per_inr: 1, min_recharge_inr: 100, max_recharge_inr: 500000 }),
+  "GET /billing/config": () => ({ enabled: true, key_id: "rzp_test_demo", currency: "INR", credits_per_inr: PRICE.perInr, min_recharge_inr: 100, max_recharge_inr: 500000 }),
   "GET /dashboard/stats": () => ({ total_companies: 4354, total_contacts: 6120, with_website: 2180, without_website: 2174, high_erp_opportunities: 321, high_loyalty_opportunities: 0 }),
   "GET /analytics": analytics,
   "GET /admin/feedback": () => ({
     items: [
       { id: "1", category: "not_working", phone: maskPhone("+91 98220 41635"), comment: "Switched off, tried three times.", status: "open", admin_note: null, created_at: iso(0, 10, 5), resolved_at: null, user_id: "u", user_email: "ishaan@northlight.example", user_name: "Ishaan Varma", company_id: companies[4].id, company_name: companies[4].name, company_code: companies[4].code },
       { id: "2", category: "wrong_details", phone: null, comment: "Moved to a new unit last year.", status: "open", admin_note: null, created_at: iso(1, 15, 30), resolved_at: null, user_id: "u", user_email: "tara@meridian.example", user_name: "Tara Menon", company_id: companies[7].id, company_name: companies[7].name, company_code: companies[7].code },
-      { id: "3", category: "connected", phone: PHONE, comment: "Reached the right person.", status: "resolved", admin_note: "Thanks, marked as reachable.", created_at: iso(2, 12, 40), resolved_at: iso(1), user_id: "u", user_email: "ishaan@northlight.example", user_name: "Ishaan Varma", company_id: companies[0].id, company_name: companies[0].name, company_code: companies[0].code },
+      { id: "3", category: "connected", phone: PHONE, comment: "Reached the right person.", status: "resolved", admin_note: "Thanks for letting us know.", created_at: iso(2, 12, 40), resolved_at: iso(1), user_id: "u", user_email: "ishaan@northlight.example", user_name: "Ishaan Varma", company_id: companies[0].id, company_name: companies[0].name, company_code: companies[0].code },
     ],
     total: 3, page: 1, page_size: 25, total_pages: 1,
   }),

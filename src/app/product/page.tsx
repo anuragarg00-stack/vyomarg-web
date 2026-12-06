@@ -23,21 +23,21 @@ export const metadata: Metadata = pageMetadata({
 const WORKS_WITH = [
   {
     icon: SpotPhone,
-    tone: "ice",
+    tone: "mist",
     title: "Your phone",
-    body: "Copy a number from Vyomarg and call it the way you do now.",
+    body: "Copy a number from Business Data and call it the way you do now.",
   },
   {
     icon: SpotSheet,
-    tone: "clay",
+    tone: "gold",
     title: "Your spreadsheets",
     body: "Download records as Excel or CSV. Every file has the same columns.",
   },
   {
     icon: SpotWorkflow,
-    tone: "peach",
+    tone: "blush",
     title: "Your CRM",
-    body: "Import the file you download. Vyomarg doesn't connect to other tools directly.",
+    body: "Import the file you download. Business Data doesn't connect to other tools directly.",
   },
 ] as const;
 
@@ -55,7 +55,7 @@ export default function ProductPage() {
             </Emph>
           </>
         }
-        lead="Vyomarg does one job: it helps you find companies and choose which ones to call. Here is how, from start to finish."
+        lead="Business Data does one job: it helps you find companies and choose which ones to call. Here is how, from start to finish."
         secondary={{ label: "Try the demo", href: "/#try" }}
         className="pb-14 sm:pb-20"
       >
@@ -76,15 +76,15 @@ export default function ProductPage() {
                 Works with <Emph>what you have</Emph>
               </>
             }
-            lead="Vyomarg is for finding and choosing companies. It doesn't include calling, WhatsApp, reminders or a sales pipeline, so use it with the tools you already have."
+            lead="Business Data is for finding and choosing companies. It doesn't include calling, WhatsApp, reminders or a sales pipeline, so use it with the tools you already have."
           />
           <Stagger className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-3">
             {WORKS_WITH.map((w) => (
               <StaggerItem key={w.title}>
-                <div className="h-full rounded-3xl border border-ice-200 bg-white p-7">
+                <div className="h-full rounded-3xl border border-mist-200 bg-white p-7">
                   <SpotTile icon={w.icon} size="lg" tone={w.tone} />
-                  <h3 className="mt-5 font-display text-display-4 font-bold text-prussian-950">{w.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-prussian-600">{w.body}</p>
+                  <h3 className="mt-5 font-display text-display-4 font-bold text-night-950">{w.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-night-600">{w.body}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -92,7 +92,7 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section aria-labelledby="phone-heading" className="section-y overflow-hidden bg-clay-50">
+      <section aria-labelledby="phone-heading" className="section-y overflow-hidden bg-gold-50">
         <div className="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading
@@ -104,7 +104,7 @@ export default function ProductPage() {
                   It opens <Emph>on your phone</Emph> too
                 </>
               }
-              lead="Vyomarg runs in a web browser, so you can check a record or add credits when you are away from your desk."
+              lead="Business Data runs in a web browser, so you can check a record or add credits when you are away from your desk."
             />
             <CheckList
               className="mt-8"

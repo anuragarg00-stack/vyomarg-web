@@ -48,7 +48,7 @@ async function open(route, viewport = DESKTOP) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
   if (/waviator/i.test(await page.locator("body").innerText()) || /waviator/i.test(await page.title())) {
-    throw new Error("The console still shows the Waviator name. Rebrand it as Vyomarg first. No pictures were changed.");
+    throw new Error("The console still shows the Waviator name. Rebrand it as Business Data first. No pictures were changed.");
   }
   return page;
 }
@@ -56,8 +56,8 @@ async function open(route, viewport = DESKTOP) {
 async function save(page, name, clip) {
   await page.mouse.move(2, 2);
   await page.waitForTimeout(600);
-  await page.screenshot({ path: path.join(out, `vy-${name}.jpg`), type: "jpeg", quality: 88, clip });
-  console.log("saved", `vy-${name}.jpg`);
+  await page.screenshot({ path: path.join(out, `bd-${name}.jpg`), type: "jpeg", quality: 88, clip });
+  console.log("saved", `bd-${name}.jpg`);
 }
 
 /* ── The controls on the Leads screen ─────────────────────────────────── */
@@ -128,11 +128,14 @@ const screens = {
   async lead() {
     // Tall enough for the scores, and cut off above Activity and Notes, which
     // show other customers' input. They must not appear.
-    const page = await openLeads({ width: 1500, height: 938 });
+    const page = await openLeads({ width: 1500, height: 1060 });
     await maharashtra(page);
     await page.getByText("Kshitija Precision Works").first().click();
     await page.waitForTimeout(1500);
-    const height = 930;
+    // End just below the score boxes.
+    const scores = await page.getByText(/^Score breakdown$/i).first().locator("..").boundingBox();
+    if (!scores) throw new Error("Can't find the score breakdown in Lead details.");
+    const height = Math.ceil(scores.y + scores.height + 16);
     const below = await page.getByText("Activity Timeline", { exact: true }).first().boundingBox();
     if (below && below.y < height) throw new Error(`Activity starts at ${Math.round(below.y)}px, inside the picture (${height}px).`);
     await save(page, "lead", { x: 0, y: 0, width: 1500, height });
@@ -142,6 +145,17 @@ const screens = {
     await maharashtra(page);
     await page.getByText("Orvanta Furniture Works").first().click();
     await page.waitForTimeout(1500);
+    // Activity and Notes show other customers' input, so blank them. They sit
+    // below the close-up, and blanking keeps the picture's size, so the
+    // close-up's position in screens.ts stays the same.
+    const panel = page.getByRole("dialog");
+    for (const label of ["Activity Timeline", "Notes"]) {
+      const heading = panel.getByText(label, { exact: true }).first();
+      if (!(await heading.count())) throw new Error(`Can't find "${label}" in Lead details, so it can't be blanked.`);
+      await heading.locator("..").evaluate((section) => {
+        section.style.visibility = "hidden";
+      });
+    }
     await save(page, "masked");
   },
   async export() {
@@ -234,6 +248,15 @@ const screens = {
     await save(await open("/credits/recharge", PHONE), "phone-recharge");
   },
 };
+
+// --only takes the step names above, not picture names: `export` takes both
+// the select and export pictures, for example.
+const unknown = (only ?? []).filter((name) => !Object.hasOwn(screens, name));
+if (unknown.length) {
+  console.error(`Unknown name: ${unknown.join(", ")}. Use one of: ${Object.keys(screens).join(", ")}.`);
+  await browser.close();
+  process.exit(1);
+}
 
 let failed = 0;
 for (const [name, take] of Object.entries(screens)) {

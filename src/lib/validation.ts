@@ -7,6 +7,8 @@
 type Check = (value: string) => string | undefined;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Slips the API's email check rejects: stray symbols, and dots at either end, beside the @ or in a row. */
+const EMAIL_SLIP = /[,;:<>()[\]\\"]|\.\.|^\.|\.@|@\.|\.$/;
 
 export const checkName: Check = (v) => {
   const value = v.trim();
@@ -19,6 +21,7 @@ export const checkEmail: Check = (v) => {
   const value = v.trim();
   if (!value) return "Enter your email address.";
   if (value.length > 254 || !EMAIL.test(value)) return "Enter a full email address, like name@company.com.";
+  if (EMAIL_SLIP.test(value)) return "Check for a small mistake, such as an extra dot or comma.";
 };
 
 /** Optional. */

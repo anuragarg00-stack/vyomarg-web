@@ -4,8 +4,8 @@
  * Scores come from a port of the backend's app/services/scoring_service.py
  * (rule-v2), and masked values from a port of masking.py, so the screens show
  * only what the product itself would show. If either file changes, change this
- * one too. Contact details are placeholders: +91 98765 43210, and web addresses
- * on the reserved .example domain.
+ * one too. Contact details are placeholders: +91 98765 43210 (and +91 00000
+ * 00000 for a second number), and web addresses on the reserved .example domain.
  *
  * Run this file on its own to print every company with its scores.
  */
@@ -51,7 +51,8 @@ export function score(d) {
   if (src.includes("assoc")) conf += 40;
   if (src.includes("business owner") || src.includes("owners db") || src.includes("owners database")) conf += 35;
   if (d.owner && d.phones >= 1 && d.address) conf += 25;
-  if (d.cross) conf += 20;
+  // The backend also has +20 for a record found in more than one list
+  // (cross_validated), but nothing ever switches it on, so it isn't copied here.
   if (src.includes("b2b") || src.trim().startsWith("business ")) conf += 15;
   if (d.phones === 0 && !d.owner) conf -= 20;
 
@@ -67,66 +68,68 @@ export function score(d) {
   return { erp, loy, web, conf, rec };
 }
 
-// name, type, industry, city, state, owner, phones, landline, hasSite, sheet, cross
+// name, type, industry, city, state, owner, phones, landline, hasSite, sheet
 const ROWS = [
-  ["Kshitija Precision Works", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Ananya Deshmukh", 2, 1, 1, "Industrial Manufacturers Association", 1],
-  ["Pravaha Paints & Adhesives", "Manufacturer", "Building Materials", "Mumbai", "Maharashtra", "Rohan Salvi", 2, 0, 1, "Building Material Manufacturers", 1],
-  ["Orvanta Furniture Works", "Manufacturer", "Furniture & Furnishing", "Pune", "Maharashtra", "Meera Joglekar", 1, 0, 0, "Furniture Manufacturers", 0],
-  ["Zenvaara Tiles & Sanitary", "Dealer", "Building Materials", "Mumbai", "Maharashtra", "Imran Shaikh", 2, 0, 1, "Building Material Dealers", 1],
-  ["Meruvan Electricals Mfg", "Manufacturer", "Electricals & Electronics", "Mumbai", "Maharashtra", "Kavita Nambiar", 1, 0, 0, "Electricals", 1],
-  ["Suryavat Stone Exports", "Exporter", "Marble / Stone / Granite", "Mumbai", "Maharashtra", "Devika Rathore", 2, 1, 1, "Industrial Exporters Association", 1],
-  ["Tarangini Interiors Studio", "Professional", "Interior Design / Architecture", "Pune", "Maharashtra", "Neel Kamat", 1, 0, 0, "Business Owners Association Directory", 1],
-  ["Dhruvanta Forge Industries", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "", 2, 1, 1, "Corporate Industrial Association", 0],
-  ["Ashvattha Garments Pvt Ltd", "Corporate", "Apparel & Garments", "Mumbai", "Maharashtra", "Farida Merchant", 2, 0, 0, "Apparel 2018", 0],
-  ["Nilavarna Hardware Traders", "Dealer", "Building Materials", "Pune", "Maharashtra", "Sanjay Bhosale", 1, 0, 0, "Hardware Dealers", 1],
-  ["Vihanga Logistics Agencies", "Dealer", "Distribution / Logistics", "Mumbai", "Maharashtra", "Leena Fernandes", 1, 0, 1, "B2B Directory", 0],
-  ["Arunodaya Constructions", "Proprietorship", "Construction / Contractors", "Pune", "Maharashtra", "Vikram Chavan", 1, 0, 0, "B2B Directory", 0],
+  ["Kshitija Precision Works", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Ananya Deshmukh", 2, 1, 1, "Industrial Manufacturers Association"],
+  ["Pravaha Paints & Adhesives", "Manufacturer", "Building Materials", "Mumbai", "Maharashtra", "Rohan Salvi", 2, 0, 1, "Building Material Manufacturers"],
+  ["Orvanta Furniture Works", "Manufacturer", "Furniture & Furnishing", "Pune", "Maharashtra", "Meera Joglekar", 1, 0, 0, "Furniture Manufacturers"],
+  ["Zenvaara Tiles & Sanitary", "Dealer", "Building Materials", "Mumbai", "Maharashtra", "Imran Shaikh", 2, 0, 1, "Building Material Dealers"],
+  ["Meruvan Electricals Mfg", "Manufacturer", "Electricals & Electronics", "Mumbai", "Maharashtra", "Kavita Nambiar", 1, 0, 0, "Electricals"],
+  ["Suryavat Stone Exports", "Exporter", "Marble / Stone / Granite", "Mumbai", "Maharashtra", "Devika Rathore", 2, 1, 1, "Industrial Exporters Association"],
+  ["Tarangini Interiors Studio", "Professional", "Interior Design / Architecture", "Pune", "Maharashtra", "Neel Kamat", 1, 0, 0, "Business Owners Association Directory"],
+  ["Dhruvanta Forge Industries", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "", 2, 1, 1, "Corporate Industrial Association"],
+  ["Ashvattha Garments Pvt Ltd", "Corporate", "Apparel & Garments", "Mumbai", "Maharashtra", "Farida Merchant", 2, 0, 0, "Apparel 2018"],
+  ["Nilavarna Hardware Traders", "Dealer", "Building Materials", "Pune", "Maharashtra", "Sanjay Bhosale", 1, 0, 0, "Hardware Dealers"],
+  ["Vihanga Logistics Agencies", "Dealer", "Distribution / Logistics", "Mumbai", "Maharashtra", "Leena Fernandes", 1, 0, 1, "B2B Directory"],
+  ["Arunodaya Constructions", "Proprietorship", "Construction / Contractors", "Pune", "Maharashtra", "Vikram Chavan", 1, 0, 0, "B2B Directory"],
 ];
 
 
 // Extra companies for the solution pages' screens, so a filtered list still
 // fills a page of ten. Same columns as ROWS, same scoring.
 const EXTRA_ROWS = [
-  ["Navyorita Paints Depot", "Dealer", "Building Materials", "Mumbai", "Maharashtra", "Harshada Kelkar", 1, 0, 1, "Paint Dealers", 0],
-  ["Trivanthi Hardware House", "Dealer", "Building Materials", "Pune", "Maharashtra", "Omar Kazi", 2, 0, 1, "Hardware Dealers", 0],
-  ["Omkrivaya Tiles Gallery", "Retailer", "Building Materials", "Pune", "Maharashtra", "Sunita Bapat", 1, 0, 0, "Tile Showrooms", 0],
-  ["Saptavarni Bathware Mart", "Retailer", "Building Materials", "Mumbai", "Maharashtra", "Percy Daruwala", 2, 0, 1, "Bathware Showrooms", 0],
-  ["Luminasthi Electricals", "Dealer", "Electricals & Electronics", "Pune", "Maharashtra", "Gauri Wagle", 1, 0, 0, "Electricals", 0],
-  ["Girivanthi Marbles", "Dealer", "Marble / Stone / Granite", "Mumbai", "Maharashtra", "Yusuf Merchant", 2, 0, 1, "Marble Dealers", 0],
-  ["Kashtavriya Furniture Mart", "Retailer", "Furniture & Furnishing", "Pune", "Maharashtra", "Tanvi Gokhale", 1, 0, 0, "Furniture Stores 2017", 0],
-  ["Vastravriya Garments Store", "Retailer", "Apparel & Garments", "Mumbai", "Maharashtra", "Nilofer Ansari", 1, 0, 0, "Apparel 2018", 0],
-  ["Pratishkava Cement Agencies", "Dealer", "Building Materials", "Mumbai", "Maharashtra", "Joseph Dsouza", 2, 0, 0, "Building Material Dealers", 0],
-  ["Jalvantika Sanitary Works", "Manufacturer", "Building Materials", "Pune", "Maharashtra", "Radhika Sathe", 2, 0, 0, "Building Material Manufacturers", 0],
-  ["Rangavedika Coatings", "Manufacturer", "Building Materials", "Mumbai", "Maharashtra", "Arvind Mhatre", 1, 0, 1, "Paint Manufacturers", 0],
-  ["Dhatuvriya Alloys Pvt Ltd", "Corporate", "Manufacturing", "Pune", "Maharashtra", "Sameer Pathak", 2, 1, 1, "Corporate Directory", 0],
-  ["Yantravatika Machines", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Lata Phadke", 1, 0, 1, "Industrial Directory", 0],
-  ["Setuvanthi Exports", "Exporter", "Apparel & Garments", "Mumbai", "Maharashtra", "Zubin Contractor", 2, 0, 1, "Exporters Association", 0],
-  ["Meghavratika Systems Pvt Ltd", "Corporate", "IT / Technology", "Pune", "Maharashtra", "Isha Deodhar", 1, 0, 1, "Corporate Directory", 0],
-  ["Shilpavarthi Interiors", "Professional", "Interior Design / Architecture", "Mumbai", "Maharashtra", "Kabir Sawant", 1, 0, 0, "Business Owners Directory", 0],
-  ["Nirmavanthi Contractors", "Proprietorship", "Construction / Contractors", "Mumbai", "Maharashtra", "Asha Naik", 1, 0, 0, "B2B Directory", 0],
-  ["Adhivasita Tiles Traders", "Dealer", "Building Materials", "Pune", "Maharashtra", "Faisal Inamdar", 1, 0, 0, "Tile Dealers", 0],
-  ["Chitravriya Granite Traders", "Dealer", "Marble / Stone / Granite", "Pune", "Maharashtra", "Manjiri Oak", 2, 0, 0, "Granite Dealers", 0],
-  ["Bhumivatika Cement Blocks", "Manufacturer", "Building Materials", "Mumbai", "Maharashtra", "Roshan Patil", 1, 0, 0, "Building Material Manufacturers", 0],
-  ["Ishtavanika Timber Depot", "Dealer", "Building Materials", "Pune", "Maharashtra", "Prajakta Lele", 1, 0, 1, "Building Material Dealers", 0],
-  ["Varnotsavi Paints Corner", "Retailer", "Building Materials", "Mumbai", "Maharashtra", "Dinesh Rane", 1, 0, 0, "Paint Showrooms", 0],
-  ["Chakravanthi Gears", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Swapnil Jagtap", 2, 1, 1, "Industrial Directory", 0],
-  ["Lohavarnika Castings", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Anjali Dixit", 1, 0, 0, "Foundry List", 0],
-  ["Urjasthiva Pumps", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Tushar Bendre", 2, 0, 1, "Industrial Directory", 0],
-  ["Prakshapika Springs", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Vidya Ranade", 1, 0, 0, "Auto Parts List", 0],
-  ["Kshamavriya Packaging", "Corporate", "Manufacturing", "Pune", "Maharashtra", "Nikhil Mokashi", 1, 0, 1, "Packaging List", 0],
-  ["Vayustrika Fans", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Rehana Mulla", 1, 0, 0, "Fan Makers 2018", 0],
+  ["Navyorita Paints Depot", "Dealer", "Building Materials", "Mumbai", "Maharashtra", "Harshada Kelkar", 1, 0, 1, "Paint Dealers"],
+  ["Trivanthi Hardware House", "Dealer", "Building Materials", "Pune", "Maharashtra", "Omar Kazi", 2, 0, 1, "Hardware Dealers"],
+  ["Omkrivaya Tiles Gallery", "Retailer", "Building Materials", "Pune", "Maharashtra", "Sunita Bapat", 1, 0, 0, "Tile Showrooms"],
+  ["Saptavarni Bathware Mart", "Retailer", "Building Materials", "Mumbai", "Maharashtra", "Percy Daruwala", 2, 0, 1, "Bathware Showrooms"],
+  ["Luminasthi Electricals", "Dealer", "Electricals & Electronics", "Pune", "Maharashtra", "Gauri Wagle", 1, 0, 0, "Electricals"],
+  ["Girivanthi Marbles", "Dealer", "Marble / Stone / Granite", "Mumbai", "Maharashtra", "Yusuf Merchant", 2, 0, 1, "Marble Dealers"],
+  ["Kashtavriya Furniture Mart", "Retailer", "Furniture & Furnishing", "Pune", "Maharashtra", "Tanvi Gokhale", 1, 0, 0, "Furniture Stores 2017"],
+  ["Vastravriya Garments Store", "Retailer", "Apparel & Garments", "Mumbai", "Maharashtra", "Nilofer Ansari", 1, 0, 0, "Apparel 2018"],
+  ["Pratishkava Cement Agencies", "Dealer", "Building Materials", "Mumbai", "Maharashtra", "Joseph Dsouza", 2, 0, 0, "Building Material Dealers"],
+  ["Jalvantika Sanitary Works", "Manufacturer", "Building Materials", "Pune", "Maharashtra", "Radhika Sathe", 2, 0, 0, "Building Material Manufacturers"],
+  ["Rangavedika Coatings", "Manufacturer", "Building Materials", "Mumbai", "Maharashtra", "Arvind Mhatre", 1, 0, 1, "Paint Manufacturers"],
+  ["Dhatuvriya Alloys Pvt Ltd", "Corporate", "Manufacturing", "Pune", "Maharashtra", "Sameer Pathak", 2, 1, 1, "Corporate Directory"],
+  ["Yantravatika Machines", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Lata Phadke", 1, 0, 1, "Industrial Directory"],
+  ["Setuvanthi Exports", "Exporter", "Apparel & Garments", "Mumbai", "Maharashtra", "Zubin Contractor", 2, 0, 1, "Exporters Association"],
+  ["Meghavratika Systems Pvt Ltd", "Corporate", "IT / Technology", "Pune", "Maharashtra", "Isha Deodhar", 1, 0, 1, "Corporate Directory"],
+  ["Shilpavarthi Interiors", "Professional", "Interior Design / Architecture", "Mumbai", "Maharashtra", "Kabir Sawant", 1, 0, 0, "Business Owners Directory"],
+  ["Nirmavanthi Contractors", "Proprietorship", "Construction / Contractors", "Mumbai", "Maharashtra", "Asha Naik", 1, 0, 0, "B2B Directory"],
+  ["Adhivasita Tiles Traders", "Dealer", "Building Materials", "Pune", "Maharashtra", "Faisal Inamdar", 1, 0, 0, "Tile Dealers"],
+  ["Chitravriya Granite Traders", "Dealer", "Marble / Stone / Granite", "Pune", "Maharashtra", "Manjiri Oak", 2, 0, 0, "Granite Dealers"],
+  ["Bhumivatika Cement Blocks", "Manufacturer", "Building Materials", "Mumbai", "Maharashtra", "Roshan Patil", 1, 0, 0, "Building Material Manufacturers"],
+  ["Ishtavanika Timber Depot", "Dealer", "Building Materials", "Pune", "Maharashtra", "Prajakta Lele", 1, 0, 1, "Building Material Dealers"],
+  ["Varnotsavi Paints Corner", "Retailer", "Building Materials", "Mumbai", "Maharashtra", "Dinesh Rane", 1, 0, 0, "Paint Showrooms"],
+  ["Chakravanthi Gears", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Swapnil Jagtap", 2, 1, 1, "Industrial Directory"],
+  ["Lohavarnika Castings", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Anjali Dixit", 1, 0, 0, "Foundry List"],
+  ["Urjasthiva Pumps", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Tushar Bendre", 2, 0, 1, "Industrial Directory"],
+  ["Prakshapika Springs", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Vidya Ranade", 1, 0, 0, "Auto Parts List"],
+  ["Kshamavriya Packaging", "Corporate", "Manufacturing", "Pune", "Maharashtra", "Nikhil Mokashi", 1, 0, 1, "Packaging List"],
+  ["Vayustrika Fans", "Manufacturer", "Manufacturing", "Pune", "Maharashtra", "Rehana Mulla", 1, 0, 0, "Fan Makers 2018"],
 ];
 
 const slug = (n) => n.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "").slice(0, 18);
 export const PHONE = "+91 98765 43210";
+/** An unlocked record's second number. No Indian mobile number starts with 0. */
+export const PHONE_2 = "+91 00000 00000";
 const ADDR = { Pune: ["Plot 14, Industrial Estate", "411001"], Mumbai: ["Unit 7, Trade Centre", "400001"] };
 
-const build = ([name, type, industry, city, state, owner, phones, landline, hasSite, sheet, cross], i) => {
+const build = ([name, type, industry, city, state, owner, phones, landline, hasSite, sheet], i) => {
   const email = `hello@${slug(name)}.example`;
   const key = [name, city, owner, email].map((v) => String(v || "").toLowerCase().trim()).join("|");
   const code = "FC-" + crypto.createHash("sha1").update(key).digest("hex").slice(0, 12).toUpperCase();
   const website = hasSite ? `https://${slug(name)}.example` : null;
-  const s = score({ type, industry, website, owner, phones, landline, sheet, cross, address: true });
+  const s = score({ type, industry, website, owner, phones, landline, sheet, address: true });
   return { id: `00000000-0000-4000-8000-${String(i + 1).padStart(12, "0")}`, code, name, type, industry, city, state, owner, phones, email, website, sheet, s, addr: ADDR[city] };
 };
 

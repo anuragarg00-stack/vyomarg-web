@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
-  description: "What information Vyomarg stores, who can see it, and how to ask for a change.",
+  description: "What information Business Data stores, who can see it, and how to ask for a change.",
   path: "/privacy",
   noindex: true,
 });
@@ -17,15 +17,16 @@ const contact = <LegalLink href="/contact">contact us</LegalLink>;
 /*
  * Every statement here was checked against the code. When the product changes,
  * change this too. In particular, remove the first two points under "What other
- * customers can see" once notes and search trends are no longer shared.
+ * customers can see" once notes and search trends are no longer shared, and the
+ * third once the API's export routes ignore `unlocked_by` (as search already does).
  */
 const sections: LegalSection[] = [
   {
     heading: "Who we are",
     paragraphs: [
       legalName
-        ? `Vyomarg is run by ${legalName}. In this policy, "we" means ${legalName}.`
-        : "We will add the registered name and address of the business that runs Vyomarg before this policy is final.",
+        ? `Business Data is run by ${legalName}. In this policy, "we" means ${legalName}.`
+        : "We will add the registered name and address of the business that runs Business Data before this policy is final.",
     ],
   },
   {
@@ -38,13 +39,13 @@ const sections: LegalSection[] = [
     after: "When you set a password, we store a bcrypt hash of it and not the password itself.",
   },
   {
-    heading: "How you use Vyomarg",
+    heading: "How you use Business Data",
     paragraphs: ["We store these with your account:"],
     list: [
       "searches you make on the Leads screen, including what you typed, your filters and the number of results",
       "the records you unlock, your downloads, and changes to your credits",
       "the numbers you flag, the feedback you send and any notes you add to a record",
-      "your sign-ins, which can include your IP address and details about your browser",
+      "your sign-ins, sign-outs and downloads, and each time the app renews your session (when you open or reload it, and normally about every 15 minutes while you use it). These can include your IP address and details about your browser",
       "other account activity, which can include your IP address, and the phone number and company when you flag a number",
     ],
   },
@@ -53,6 +54,7 @@ const sections: LegalSection[] = [
     list: [
       "Every signed-in user can read the notes added to a record, even if they haven't unlocked it. Please don't put personal or confidential information in notes.",
       "Analytics shows every signed-in user the 10 most common searches on the Leads screen across all accounts. It doesn't show who made them, but it does show exactly what was typed. Please don't search for anything you need to keep private.",
+      "Other customers may be able to find out which records your account has unlocked.",
       "Other customers can't see the numbers you flag or the feedback you send.",
     ],
   },
@@ -91,7 +93,7 @@ const sections: LegalSection[] = [
     heading: "Cookies and browser storage",
     paragraphs: [
       "This website doesn't set cookies, and it has no analytics or advertising trackers.",
-      "The Vyomarg app uses:",
+      "The Business Data app uses:",
     ],
     list: [
       "a cookie that keeps you signed in. By default it lasts for 7 days, and it is renewed while you use the app",
@@ -105,7 +107,7 @@ const sections: LegalSection[] = [
     paragraphs: [
       "When you sign up here, your browser sends your details straight to our app's server. We don't put them in web addresses.",
       "If you use the contact form, your name, email address, company name (if you give one) and message go to the service our team uses to receive messages. To limit repeated messages, our server also keeps the sender's IP address in its memory for a short time.",
-      "The companies that host our website and app may also keep technical logs, such as IP addresses.",
+      "Our own servers, and the companies that host our website and app, may also keep technical logs. These can include IP addresses and email addresses.",
     ],
   },
   {
@@ -128,7 +130,7 @@ const sections: LegalSection[] = [
       grievanceOfficer.name && grievanceOfficer.email ? (
         <>
           Our grievance officer is {grievanceOfficer.name}. You can email them at{" "}
-          <a href={`mailto:${grievanceOfficer.email}`} className="font-medium text-royal-700 underline underline-offset-4">
+          <a href={`mailto:${grievanceOfficer.email}`} className="font-medium text-brand-700 underline underline-offset-4">
             {grievanceOfficer.email}
           </a>
           .
@@ -144,7 +146,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="30 November 2026"
+      updated="6 December 2026"
       intro="This page explains what information we store, who can see it, and how to ask us to change it."
       sections={sections}
     />

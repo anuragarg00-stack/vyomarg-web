@@ -3,10 +3,14 @@ import { Caveat, Mona_Sans, Outfit } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { PauseOffscreen } from "@/components/motion/PauseOffscreen";
 import { shareImage } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
+
+// Mona Sans and Caveat are preloaded, but only when the site is built on Linux
+// or macOS: on Windows, this version of Next.js leaves the preload tags out.
 
 // One family for the whole site: wide and bold for headings, normal for
 // reading. Its italic carries the emphasised words in headings.
@@ -46,7 +50,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/vyomarg-mark.svg", type: "image/svg+xml" },
+      { url: "/brand/bd-mark.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050a30",
+  themeColor: siteConfig.themeColor,
   colorScheme: "light",
 };
 
@@ -86,7 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="sr-only z-[100] rounded-full bg-prussian-950 px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[100] rounded-full bg-night-950 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
         >
           Skip to content
         </a>
@@ -95,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <PauseOffscreen />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </body>
     </html>

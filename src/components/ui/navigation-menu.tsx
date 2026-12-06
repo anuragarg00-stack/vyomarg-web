@@ -94,8 +94,12 @@ function NavigationMenuViewport({
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
-          "relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-3xl border border-ice-200 bg-popover text-popover-foreground shadow-float md:w-(--radix-navigation-menu-viewport-width)",
-          "transition-[width,height] duration-300 ease-out",
+          "relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-3xl border border-mist-200 bg-popover text-popover-foreground shadow-float md:w-(--radix-navigation-menu-viewport-width)",
+          // In short windows the panel stops above the bottom edge and scrolls,
+          // so no link is out of reach. Only there, because a scroll bar can
+          // flash while the panel changes size.
+          "[@media(max-height:40rem)]:max-h-[calc(100dvh-7rem)] [@media(max-height:40rem)]:overflow-y-auto",
+          "transition-[width,height] duration-300 ease-out motion-reduce:transition-none",
           "data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-[0.98] data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-[0.98]",
           className,
         )}

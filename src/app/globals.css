@@ -1,27 +1,46 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./brand.css";
 
 /* The site is light-only. Pin `dark:` to a class nothing sets, so copied
    primitives never switch with the OS theme. */
 @custom-variant dark (&:is(.dark *));
 
+/* Headings, until Mona Sans arrives. next/font's own fallback is sized for
+   normal-width text, so headings set in it wrapped differently and the page
+   jumped when Mona Sans loaded. These faces are Arial Bold sized like the wide,
+   bold heading cut. The italic file loads separately, so it has its own sizes.
+   Devices without Arial (most Android phones) skip them. */
+@font-face {
+  font-family: "Mona Heading Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  size-adjust: 107%;
+  ascent-override: 101.87%;
+  descent-override: 29.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mona Heading Fallback";
+  src: local("Arial Bold Italic"), local("Arial-BoldItalicMT");
+  font-weight: 700;
+  font-style: italic;
+  size-adjust: 103.5%;
+  ascent-override: 105.31%;
+  descent-override: 30.92%;
+  line-gap-override: 0%;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
-   Vyomarg website: design tokens.
+   Design tokens. The brand's colours are in brand.css; everything here refers
+   to them by role:
 
-   Seven brand colours, each pinned to one step of a ramp:
+     night   the night sky and text      brand   buttons and links
+     mist    tints, and lines on dark    gold    the highlight
+     blush   warm panels                 spark   one small hot accent
 
-     Prussian Blue #050A30  prussian-950   night sky, text
-     Royal Blue    #366FE1  royal-500      the action colour
-     Baby Blue Ice #95B3EF  ice-400        lines and text on dark
-     Alice Blue    #EDF2FC  ice-100        page tints and panels
-     Sunlit Clay   #E5B769  clay-400       the highlight, gold on navy
-     Peach Fuzz    #FFD0BD  peach-200      warm panels
-     Hot Fuchsia   #FF324D  flare-500      the spark, one small hit per view
-
-   Hot Fuchsia never sits behind small white text: that pair is 3.6:1. Use
-   flare-600 when text has to go on it. Everything a component needs (colour,
-   type, radius, shadow, spacing) is defined here, so a reskin is a change to
-   this file alone. Components never use a raw hex value.
+   Type, radius, shadow, motion and spacing are shared. Components never use a
+   raw colour value.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @theme inline {
@@ -64,7 +83,9 @@
      no rupee sign, so Mona Sans stands in for that one glyph). */
   --font-*: initial;
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* "Mona Sans" is the family name next/font gives the font in layout.tsx. It
+     must come first, or headings would stay in the heading fallback. */
+  --font-display: "Mona Sans", "Mona Heading Fallback", var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ui: var(--font-outfit), var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
   /* Handwritten notes beside headings (Doodles.tsx). Never for body copy. */
@@ -86,11 +107,11 @@
   --text-lead: clamp(1.0625rem, 1rem + 0.28vw, 1.1875rem);
   --text-lead--line-height: 1.62;
 
-  /* ── Shadows: tinted with night sky, never grey ─────────────────────── */
-  --shadow-soft: 0 1px 2px rgb(5 10 48 / 0.04), 0 2px 8px rgb(5 10 48 / 0.04);
-  --shadow-card: 0 1px 2px rgb(5 10 48 / 0.05), 0 10px 28px -10px rgb(12 53 137 / 0.18);
-  --shadow-float: 0 2px 4px rgb(5 10 48 / 0.06), 0 24px 48px -12px rgb(12 53 137 / 0.3);
-  --shadow-frame: 0 40px 90px -24px rgb(2 5 28 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+  /* ── Shadows: tinted with the night sky, never grey ─────────────────── */
+  --shadow-soft: 0 1px 2px color-mix(in srgb, var(--color-night-950) 4%, transparent), 0 2px 8px color-mix(in srgb, var(--color-night-950) 4%, transparent);
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--color-night-950) 5%, transparent), 0 10px 28px -10px color-mix(in srgb, var(--color-brand-800) 18%, transparent);
+  --shadow-float: 0 2px 4px color-mix(in srgb, var(--color-night-950) 6%, transparent), 0 24px 48px -12px color-mix(in srgb, var(--color-brand-800) 30%, transparent);
+  --shadow-frame: 0 40px 90px -24px color-mix(in srgb, var(--color-night-950) 75%, black), 0 0 0 1px rgb(255 255 255 / 0.08);
 
   /* ── Animation ──────────────────────────────────────────────────────── */
   --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
@@ -155,102 +176,18 @@
     to { height: 0; }
   }
 
-  /* ── Action ramp: Royal Blue #366FE1 ────────────────────────────────── */
-  --color-royal-25: #f7faff;
-  --color-royal-50: #edf3ff;
-  --color-royal-100: #d9e7ff;
-  --color-royal-200: #bbd3fe;
-  --color-royal-300: #93b9fe;
-  --color-royal-400: #5f95fe;
-  --color-royal-500: #366fe1;
-  --color-royal-600: #2159c9;
-  --color-royal-700: #1546aa;
-  --color-royal-800: #0c3589;
-  --color-royal-900: #052566;
-  --color-royal-950: #011342;
-
-  /* ── Tint ramp: Alice Blue #EDF2FC and Baby Blue Ice #95B3EF ────────── */
-  --color-ice-25: #fafcff;
-  --color-ice-50: #f5f8fe;
-  --color-ice-100: #edf2fc;
-  --color-ice-200: #dde6f7;
-  --color-ice-300: #c2d3f4;
-  --color-ice-400: #95b3ef;
-  --color-ice-500: #7393d4;
-  --color-ice-600: #5a78b6;
-  --color-ice-700: #455f97;
-  --color-ice-800: #324876;
-  --color-ice-900: #203155;
-  --color-ice-950: #0d1931;
-
-  /* ── Text ramp: Prussian Blue #050A30 ───────────────────────────────── */
-  --color-prussian-25: #f7f8fb;
-  --color-prussian-50: #eef1f6;
-  --color-prussian-100: #dde2ec;
-  --color-prussian-200: #bdc5d7;
-  --color-prussian-300: #929fba;
-  --color-prussian-400: #5a6b8e;
-  --color-prussian-500: #485a82;
-  --color-prussian-600: #2e416d;
-  --color-prussian-700: #1e3261;
-  --color-prussian-800: #0f2152;
-  --color-prussian-900: #061542;
-  --color-prussian-950: #050a30;
-
-  /* ── Highlight ramp: Sunlit Clay #E5B769 ────────────────────────────── */
-  --color-clay-25: #fff9f1;
-  --color-clay-50: #fff3e0;
-  --color-clay-100: #fee8c5;
-  --color-clay-200: #fbd9a2;
-  --color-clay-300: #f3ca86;
-  --color-clay-400: #e5b769;
-  --color-clay-500: #d69d4d;
-  --color-clay-600: #b77d36;
-  --color-clay-700: #956029;
-  --color-clay-800: #734720;
-  --color-clay-900: #56341a;
-  --color-clay-950: #2f190a;
-
-  /* ── Warm ramp: Peach Fuzz #FFD0BD ──────────────────────────────────── */
-  --color-peach-25: #fffaf8;
-  --color-peach-50: #fff3ee;
-  --color-peach-100: #ffe7dd;
-  --color-peach-200: #ffd0bd;
-  --color-peach-300: #feba9f;
-  --color-peach-400: #f59c79;
-  --color-peach-500: #e07c56;
-  --color-peach-600: #bc5f3d;
-  --color-peach-700: #98492e;
-  --color-peach-800: #753722;
-  --color-peach-900: #57291a;
-  --color-peach-950: #2f140b;
-
-  /* ── Spark ramp: Hot Fuchsia #FF324D ────────────────────────────────── */
-  --color-flare-25: #fff8f8;
-  --color-flare-50: #fff1f0;
-  --color-flare-100: #ffe3e2;
-  --color-flare-200: #ffccca;
-  --color-flare-300: #feadac;
-  --color-flare-400: #fd8182;
-  --color-flare-500: #ff324d;
-  --color-flare-600: #d90f38;
-  --color-flare-700: #b1052b;
-  --color-flare-800: #8a001e;
-  --color-flare-900: #620013;
-  --color-flare-950: #390006;
-
   /* Status. Never the spark colour for "good". */
   --color-success-50: #e8f6f0;
   --color-success-600: #17734f;
-  --color-info-50: #edf3ff;
-  --color-info-600: #2159c9;
+  --color-info-50: var(--color-brand-50);
+  --color-info-600: var(--color-brand-600);
 
   /* macOS window chrome around product screens. */
   --color-mac-close: #ff5f57;
   --color-mac-minimise: #febc2e;
   --color-mac-zoom: #28c840;
   --color-bezel: #01030f;
-  --color-mac-bar: #eef2fa;
+  --color-mac-bar: var(--color-mist-100);
 
   --breakpoint-xs: 480px;
 }
@@ -260,27 +197,28 @@
   color-scheme: light;
   --radius: 0.75rem;
 
-  --background: #f5f8fe;
-  --foreground: #050a30;
+  --background: var(--color-mist-50);
+  --foreground: var(--color-night-950);
   --card: #ffffff;
-  --card-foreground: #050a30;
+  --card-foreground: var(--color-night-950);
   --popover: #ffffff;
-  --popover-foreground: #050a30;
-  --primary: #366fe1;
+  --popover-foreground: var(--color-night-950);
+  --primary: var(--color-brand-500);
   --primary-foreground: #ffffff;
-  --secondary: #edf2fc;
-  --secondary-foreground: #0c3589;
-  --muted: #edf2fc;
-  --muted-foreground: #485a82;
-  --accent: #e5b769;
-  --accent-foreground: #050a30;
+  --secondary: var(--color-mist-100);
+  --secondary-foreground: var(--color-brand-800);
+  --muted: var(--color-mist-100);
+  --muted-foreground: var(--color-night-500);
+  --accent: var(--color-gold-400);
+  --accent-foreground: var(--color-night-950);
   --destructive: #c40d32;
   --destructive-foreground: #ffffff;
   --success: #17734f;
-  --warning: #956029;
-  --border: #dde6f7;
-  --input: #c2d3f4;
-  --ring: #5f95fe;
+  --warning: var(--color-gold-700);
+  --border: var(--color-mist-200);
+  /* Field borders: 3:1 against white (WCAG 1.4.11). */
+  --input: var(--color-mist-500);
+  --ring: var(--color-brand-400);
 
   /* Header height, so anchored sections land below the fixed bar. */
   --header-h: 4.75rem;
@@ -290,14 +228,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* No smooth scrolling: it also animated the browser's return to your place
+     when you went back, racing down the whole page. */
   html {
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
     -webkit-text-size-adjust: 100%;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
@@ -317,7 +252,7 @@
     text-wrap: pretty;
   }
   ::selection {
-    @apply bg-clay-200 text-prussian-950;
+    @apply bg-gold-200 text-night-950;
   }
 }
 
@@ -343,24 +278,24 @@
   padding-block: clamp(3rem, 2rem + 4vw, 5rem);
 }
 
-/* Night sky: Prussian Blue, a shade lighter overhead. */
+/* The night sky: a shade lighter overhead. */
 @utility bg-deep {
-  background-color: var(--color-prussian-950);
+  background-color: var(--color-night-950);
   background-image:
-    radial-gradient(110% 75% at 50% 0%, rgb(21 70 170 / 0.55) 0%, transparent 62%),
-    linear-gradient(180deg, #071250 0%, var(--color-prussian-950) 78%);
+    radial-gradient(110% 75% at 50% 0%, color-mix(in srgb, var(--color-sky-glow) 55%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, var(--color-sky-high) 0%, var(--color-night-950) 78%);
 }
-/* Dawn from orbit: Royal Blue air on one side, a Peach and Fuchsia sunrise on the other. */
+/* Dawn: the brand colour in the air on one side, a warm sunrise on the other. */
 @utility bg-glow {
   background-image:
-    radial-gradient(34% 40% at 86% 104%, rgb(255 208 189 / 0.55) 0%, transparent 70%),
-    radial-gradient(52% 58% at 90% 102%, rgb(255 50 77 / 0.38) 0%, transparent 72%),
-    radial-gradient(64% 62% at 18% 102%, rgb(54 111 225 / 0.72) 0%, transparent 72%);
+    radial-gradient(34% 40% at 86% 104%, color-mix(in srgb, var(--color-blush-200) 55%, transparent) 0%, transparent 70%),
+    radial-gradient(52% 58% at 90% 102%, color-mix(in srgb, var(--color-spark-500) 38%, transparent) 0%, transparent 72%),
+    radial-gradient(64% 62% at 18% 102%, color-mix(in srgb, var(--color-brand-500) 72%, transparent) 0%, transparent 72%);
 }
-/* The logo's ring as an underline: full at one end, drawn out to a point. It
-   stretches to any width; colour comes from --swoosh. */
+/* The swoosh under a heading's key phrase: full at one end, drawn out to a
+   point. It stretches to any width; its colour comes from --swoosh. */
 @utility swoosh-line {
-  background-color: var(--swoosh, var(--color-flare-500));
+  background-color: var(--swoosh, var(--color-spark-500));
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M1 12.6C2 6 22 1.4 74 1.2C118 1 164 3.6 200 8.6C160 5.6 116 5 78 5.8C40 6.6 18 9 9 14.4C5 16.6 .4 16 1 12.6Z'/%3E%3C/svg%3E");
   mask-repeat: no-repeat;
   mask-size: 100% 100%;
@@ -372,13 +307,13 @@
 /* Spot illustrations (components/illustrations/spots.tsx). --spot-bg is whatever
    the picture sits on, so overlapping shapes get a clean cut line in that colour. */
 .spot {
-  --spot-d: var(--color-prussian-950);
-  --spot-r: var(--color-royal-500);
-  --spot-p: var(--color-ice-400);
-  --spot-m: var(--color-clay-400);
-  --spot-f: var(--color-flare-500);
+  --spot-d: var(--color-night-950);
+  --spot-r: var(--color-brand-500);
+  --spot-p: var(--color-mist-400);
+  --spot-m: var(--color-gold-400);
+  --spot-f: var(--color-spark-500);
   --spot-w: var(--color-white);
-  --spot-bg: var(--spot-tile, var(--color-ice-100));
+  --spot-bg: var(--spot-tile, var(--color-mist-100));
   display: block;
   overflow: visible;
 }
@@ -447,19 +382,54 @@
   }
 }
 
-/* Movement stops for people who asked for less of it. */
+/* Movement stops for people who asked for less of it: every animation, not
+   only a list of class names, so it also covers ones set for one screen size
+   and the menus' slides and fades. Loading spinners keep turning, because
+   they show that something is happening. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-rise,
-  .animate-lift,
-  .animate-marquee,
-  .animate-float,
-  .animate-spin-slow,
-  .animate-spin-rev,
-  .animate-bob,
-  .animate-twinkle,
-  .animate-ping-soft,
-  .animate-dash-flow,
-  .animate-hub-travel {
+  *:not(.animate-spin),
+  ::before,
+  ::after {
     animation: none !important;
   }
+}
+
+/* ── Keyboard focus ─────────────────────────────────────────────────────
+   One ring for everything: a white outline inside a night-coloured band, so it
+   shows on light and dark backgrounds. It is outside the layers on purpose, so
+   it overrides `outline-none` and the components' own see-through rings. In
+   high-contrast mode the band (a shadow) is removed but the outline stays.
+   Things focused only by script (tabindex="-1", such as <main>) get no ring. */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-night-950);
+}
+
+/* ── High-contrast mode ─────────────────────────────────────────────────
+   It removes the background colours that mark the chosen tab, button or row,
+   so underline them instead. It also puts a solid block behind each line of
+   text, which on tight headings covers the line above. */
+@media (forced-colors: active) {
+  [role="tab"][aria-selected="true"],
+  button[aria-pressed="true"],
+  li[aria-current="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.3;
+  }
+}
+
+/* Endless animations pause while their part of the page is off screen.
+   components/motion/PauseOffscreen.tsx sets data-offscreen. */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }

@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Create a free account",
-  description: "Create a free Vyomarg account to search records and compare their scores. You don't need a card.",
+  description: "Create a free Business Data account to search records and compare their scores. You don't need a card.",
   path: "/signup",
 });
 
@@ -20,13 +20,11 @@ export default function SignupPage() {
   return (
     <section className="bg-deep relative isolate overflow-hidden text-white">
       <Starfield quiet className="-z-20" />
-      {/* Low enough that the planet's edge stays below the text and the form. */}
-      <Horizon className="-z-10 h-[10rem] lg:h-[13rem]" />
       <div className="container-site grid gap-y-10 pt-32 pb-32 sm:pt-40 lg:grid-cols-[0.9fr_1.1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:pb-48">
         <Rise fade={false} className="lg:col-start-1 lg:row-start-1">
           <HandNote tone="dark">no card needed</HandNote>
           <h1 className="mt-3 font-display text-display-1 font-bold">
-            Start{" "}
+            {"Start "}
             <Emph tone="dark" underline={false}>
               <Swoosh>for free</Swoosh>
             </Emph>
@@ -46,7 +44,7 @@ export default function SignupPage() {
           <ol className="grid gap-5">
             {SIGNUP_STEPS.map(({ icon, text }) => (
               <li key={text} className="flex items-center gap-4">
-                <SpotTile icon={icon} size="md" tone="ice" />
+                <SpotTile icon={icon} size="md" tone="mist" />
                 <span className="text-[0.9875rem] text-white/90">{text}</span>
               </li>
             ))}
@@ -56,6 +54,9 @@ export default function SignupPage() {
           </ArrowLink>
         </Rise>
       </div>
+      {/* Low enough that the planet's edge stays below the text and the form. Last, so it can't cover the
+          screen before the content above arrives; behind everything, after the stars. */}
+      <Horizon className="-z-20 h-[10rem] lg:h-[13rem]" />
     </section>
   );
 }

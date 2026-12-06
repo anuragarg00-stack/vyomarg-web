@@ -19,16 +19,16 @@ export function Eyebrow({
 }: {
   children: React.ReactNode;
   icon?: React.ReactNode;
-  tone?: "light" | "dark" | "clay" | "peach";
+  tone?: "light" | "dark" | "gold" | "blush";
   className?: string;
 }) {
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-semibold",
-        tone === "light" && "bg-royal-100 text-royal-800",
-        tone === "clay" && "bg-clay-100 text-clay-900",
-        tone === "peach" && "bg-peach-100 text-peach-900",
+        tone === "light" && "bg-brand-100 text-brand-800",
+        tone === "gold" && "bg-gold-100 text-gold-900",
+        tone === "blush" && "bg-blush-100 text-blush-900",
         tone === "dark" && "border border-white/15 bg-white/10 text-white",
         className,
       )}
@@ -81,10 +81,10 @@ export function SectionHeading({
           {note}
         </HandNote>
       )}
-      <Tag id={id} className={cn("font-display text-display-2 font-bold", dark ? "text-white" : "text-prussian-950")}>
+      <Tag id={id} className={cn("font-display text-display-2 font-bold", dark ? "text-white" : "text-night-950")}>
         {title}
       </Tag>
-      {lead && <p className={cn("text-lead", dark ? "text-white/75" : "text-prussian-600")}>{lead}</p>}
+      {lead && <p className={cn("text-lead", dark ? "text-white/75" : "text-night-600")}>{lead}</p>}
     </Reveal>
   );
 }
@@ -106,12 +106,12 @@ export function CheckList({
           <span
             className={cn(
               "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
-              dark ? "bg-clay-400 text-prussian-950" : "bg-royal-500 text-white",
+              dark ? "bg-gold-400 text-night-950" : "bg-brand-500 text-white",
             )}
           >
             <Check className="size-3" strokeWidth={3} aria-hidden />
           </span>
-          <span className={cn("text-[0.9875rem] leading-relaxed", dark ? "text-white/85" : "text-prussian-700")}>{item}</span>
+          <span className={cn("text-[0.9875rem] leading-relaxed", dark ? "text-white/85" : "text-night-700")}>{item}</span>
         </li>
       ))}
     </ul>
@@ -136,8 +136,8 @@ export function ArrowLink({
       className={cn(
         "group inline-flex items-center gap-1.5 rounded-sm text-[0.9375rem] font-semibold underline decoration-2 underline-offset-[6px] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
         tone === "dark"
-          ? "text-clay-300 decoration-clay-300/40 hover:text-clay-200 hover:decoration-clay-200"
-          : "text-royal-700 decoration-royal-700/25 hover:text-royal-600 hover:decoration-royal-600",
+          ? "text-gold-300 decoration-gold-300/40 hover:text-gold-200 hover:decoration-gold-200"
+          : "text-brand-700 decoration-brand-700/25 hover:text-brand-600 hover:decoration-brand-600",
         className,
       )}
     >
@@ -148,17 +148,17 @@ export function ArrowLink({
 }
 
 const PANEL_TONE = {
-  ice: "bg-ice-100 border-ice-200",
-  clay: "bg-clay-50 border-clay-100",
-  peach: "bg-peach-50 border-peach-100",
-  white: "bg-white border-ice-200",
+  mist: "bg-mist-100 border-mist-200",
+  gold: "bg-gold-50 border-gold-100",
+  blush: "bg-blush-50 border-blush-100",
+  white: "bg-white border-mist-200",
 } as const;
 
 export type PanelTone = keyof typeof PANEL_TONE;
 
 /** A soft tinted panel that holds a product picture. */
 export function Stage({
-  tone = "ice",
+  tone = "mist",
   children,
   className,
 }: {
@@ -176,7 +176,7 @@ export function Stage({
 /** Goes with every picture of the product. */
 export function SampleNote({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
   return (
-    <p className={cn("text-xs", tone === "dark" ? "text-white/70" : "text-prussian-500", className)}>
+    <p className={cn("text-xs", tone === "dark" ? "text-white/70" : "text-night-500", className)}>
       Pictures show invented companies and sample figures.
     </p>
   );

@@ -12,7 +12,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Ask about Vyomarg, get help with a payment, or ask us to correct or remove your business details.",
+  description: "Ask about Business Data, get help with a payment, or ask us to correct or remove your business details.",
   path: "/contact",
 });
 
@@ -38,7 +38,7 @@ const HELP = [
   },
   {
     icon: SpotQuestion,
-    title: "A question about Vyomarg",
+    title: "A question about Business Data",
     body: "You may find the answer in our FAQ.",
     link: { href: "/faq", label: "Read the FAQ" },
   },
@@ -80,21 +80,21 @@ export default function ContactPage() {
             {details.length > 0 && (
               <ul className="grid gap-3 sm:grid-cols-2">
                 {details.map(({ icon: Icon, label, text, href }) => (
-                  <li key={label} className="flex gap-4 rounded-3xl border border-ice-200 bg-white p-5">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-ice-100 text-royal-700">
+                  <li key={label} className="flex gap-4 rounded-3xl border border-mist-200 bg-white p-5">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-mist-100 text-brand-700">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-sm text-prussian-600">{label}</span>
+                      <span className="block text-sm text-night-600">{label}</span>
                       {href ? (
                         <a
                           href={href}
-                          className="rounded-sm font-semibold break-words text-royal-700 underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
+                          className="rounded-sm font-semibold break-words text-brand-700 underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
                         >
                           {text}
                         </a>
                       ) : (
-                        <span className="font-semibold text-prussian-950">{text}</span>
+                        <span className="font-semibold text-night-950">{text}</span>
                       )}
                     </span>
                   </li>
@@ -107,11 +107,11 @@ export default function ContactPage() {
               </Reveal>
             )}
             {!canReachUs && (
-              <div className="flex gap-4 rounded-3xl border border-peach-200 bg-peach-50 p-6 sm:p-8">
-                <Info className="mt-0.5 size-6 shrink-0 text-peach-800" aria-hidden />
+              <div className="flex gap-4 rounded-3xl border border-blush-200 bg-blush-50 p-6 sm:p-8">
+                <Info className="mt-0.5 size-6 shrink-0 text-blush-800" aria-hidden />
                 <div>
-                  <h2 className="font-display text-display-4 font-bold text-prussian-950">Contact details are coming soon</h2>
-                  <p className="mt-2 leading-relaxed text-prussian-700">
+                  <h2 className="font-display text-display-4 font-bold text-night-950">Contact details are coming soon</h2>
+                  <p className="mt-2 leading-relaxed text-night-700">
                     We can&apos;t receive messages through this page yet. Please check back later.
                   </p>
                 </div>
@@ -120,14 +120,14 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-display-3 font-bold text-prussian-950">What to tell us</h2>
+            <h2 className="font-display text-display-3 font-bold text-night-950">What to tell us</h2>
             <ul className="mt-6 grid gap-7">
               {HELP.map((h) => (
                 <li key={h.title} className="flex gap-4">
-                  <SpotTile icon={h.icon} size="md" tone="ice" />
+                  <SpotTile icon={h.icon} size="md" tone="mist" />
                   <div>
-                    <h3 className="font-semibold text-prussian-950">{h.title}</h3>
-                    <p className="mt-1 text-[0.9375rem] leading-relaxed text-prussian-600">{h.body}</p>
+                    <h3 className="font-semibold text-night-950">{h.title}</h3>
+                    <p className="mt-1 text-[0.9375rem] leading-relaxed text-night-600">{h.body}</p>
                     {h.link && (
                       <ArrowLink href={h.link.href} className="mt-2.5">
                         {h.link.label}

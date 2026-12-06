@@ -5,6 +5,7 @@ import { Visual } from "@/components/product/Visual";
 import { ArrowLink, CheckList, SampleNote, SectionHeading, Stage, type PanelTone } from "@/components/sections/primitives";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { featureBySlug } from "@/lib/content/features";
 import type { Visual as VisualType } from "@/lib/content/types";
 
 const TABS: {
@@ -26,11 +27,11 @@ const TABS: {
       "Search by company, contact name, phone number, city or industry",
       "Filter by industry, state, city and company type",
       "Show only records with a phone number, website or contact name on file",
-      "See how many companies match",
+      "See how many records match",
     ],
     href: "/features/lead-search",
     visual: { kind: "crop", name: "filters" },
-    tone: "ice",
+    tone: "mist",
   },
   {
     value: "scores",
@@ -45,7 +46,7 @@ const TABS: {
     ],
     href: "/features/lead-scores",
     visual: { kind: "score-table", sort: "erp" },
-    tone: "clay",
+    tone: "gold",
   },
   {
     value: "unlock",
@@ -60,7 +61,7 @@ const TABS: {
     ],
     href: "/features/unlock-contacts",
     visual: { kind: "crop", name: "partial" },
-    tone: "peach",
+    tone: "blush",
   },
   {
     value: "feedback",
@@ -75,7 +76,7 @@ const TABS: {
     ],
     href: "/features/call-feedback",
     visual: { kind: "crop", name: "feedback" },
-    tone: "ice",
+    tone: "mist",
   },
   {
     value: "export",
@@ -90,7 +91,7 @@ const TABS: {
     ],
     href: "/features/exports",
     visual: { kind: "export-sheet" },
-    tone: "clay",
+    tone: "gold",
   },
   {
     value: "analytics",
@@ -104,10 +105,15 @@ const TABS: {
       "Companies by recommendation",
     ],
     href: "/features/dashboard-analytics",
-    visual: { kind: "screen", name: "analytics" },
-    tone: "ice",
+    visual: { kind: "crop", name: "companyMix" },
+    tone: "mist",
   },
 ];
+
+/** The feature's own name for "More about …", as on /product and the solution pages. */
+function featureName(href: string, fallback: string) {
+  return featureBySlug(href.replace("/features/", ""))?.inText ?? fallback.toLowerCase();
+}
 
 export function FeatureTabs() {
   return (
@@ -128,13 +134,13 @@ export function FeatureTabs() {
         <Tabs defaultValue="search" className="mt-12 gap-10 sm:mt-14">
           <TabsList
             aria-label="Features"
-            className="mask-fade-x -mx-4 flex h-auto w-[calc(100%+2rem)] justify-start gap-2 overflow-x-auto bg-transparent p-1 px-4 [scrollbar-width:none] sm:mx-0 sm:w-full sm:px-1 lg:[mask-image:none]"
+            className="-mx-4 flex h-auto w-[calc(100%+2rem)] justify-start gap-2 overflow-x-auto bg-transparent p-2 px-4 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_calc(100%_-_1rem),transparent)] sm:mx-0 sm:w-full sm:px-2"
           >
             {TABS.map((t) => (
               <TabsTrigger
                 key={t.value}
                 value={t.value}
-                className="h-12 min-w-max flex-1 rounded-full bg-ice-100 px-5 text-[0.9375rem] font-semibold text-prussian-800 hover:bg-ice-200 hover:text-prussian-950 data-[state=active]:bg-prussian-950 data-[state=active]:text-white data-[state=active]:shadow-card"
+                className="h-12 min-w-max flex-1 rounded-full bg-mist-100 px-5 text-[0.9375rem] font-semibold text-night-800 hover:bg-mist-200 hover:text-night-950 data-[state=active]:bg-night-950 data-[state=active]:text-white data-[state=active]:shadow-card"
               >
                 {t.label}
               </TabsTrigger>
@@ -145,17 +151,17 @@ export function FeatureTabs() {
             <TabsContent
               key={t.value}
               value={t.value}
-              className="grid items-center gap-10 duration-500 data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-2 motion-reduce:animate-none lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
+              className="grid items-center gap-10 duration-500 data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-2 motion-safe:data-[state=active]:animate-in lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
             >
               <div>
-                <h3 className="font-display text-display-3 font-bold text-prussian-950">{t.title}</h3>
-                <p className="mt-4 text-lead text-prussian-600">{t.lead}</p>
+                <h3 className="font-display text-display-3 font-bold text-night-950">{t.title}</h3>
+                <p className="mt-4 text-lead text-night-600">{t.lead}</p>
                 <CheckList items={t.points} className="mt-7" />
                 <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Button asChild size="lg">
                     <Link href="/signup">Start free</Link>
                   </Button>
-                  <ArrowLink href={t.href}>More about {t.label.toLowerCase()}</ArrowLink>
+                  <ArrowLink href={t.href}>{`More about ${featureName(t.href, t.label)}`}</ArrowLink>
                 </div>
               </div>
               <Stage tone={t.tone} className="min-w-0 lg:grid lg:min-h-[34rem] lg:items-center">

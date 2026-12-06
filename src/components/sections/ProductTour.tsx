@@ -11,10 +11,11 @@ import {
 } from "@/components/illustrations/spots";
 import { Emph } from "@/components/motion/Doodles";
 import { AppWindow } from "@/components/product/AppWindow";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { screens, type ScreenName } from "@/lib/content/screens";
 
 import { SampleNote, SectionHeading } from "./primitives";
+import { TourTabs } from "./TourTabs";
 
 const TOUR: { screen: ScreenName; icon: SpotIcon; title: string; body: string }[] = [
   {
@@ -58,7 +59,7 @@ const TOUR: { screen: ScreenName; icon: SpotIcon; title: string; body: string }[
 /** Full screens of the product, one at a time. */
 export function ProductTour({ edgeClassName = "text-background" }: { edgeClassName?: string }) {
   return (
-    <section aria-labelledby="tour-heading" className="relative isolate overflow-hidden bg-prussian-950 text-white">
+    <section aria-labelledby="tour-heading" className="relative isolate overflow-hidden bg-night-950 text-white">
       <HorizonEdge className={edgeClassName} />
       <Starfield quiet className="-z-10" />
       <div aria-hidden className="bg-glow pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/2 opacity-60" />
@@ -75,21 +76,22 @@ export function ProductTour({ edgeClassName = "text-background" }: { edgeClassNa
           }
         />
 
-        <Tabs defaultValue="leads" orientation="vertical" className="mt-12 gap-8 sm:mt-16 lg:flex-row lg:gap-12">
+        <TourTabs defaultValue="leads" className="mt-12 gap-8 sm:mt-16 lg:flex-row lg:gap-12">
+          {/* Phones scroll the tabs sideways, with only the far edge faded. Tablets wrap them onto two rows. */}
           <TabsList
             aria-label="Product screens"
-            className="mask-fade-x -mx-4 flex h-auto w-[calc(100%+2rem)] shrink-0 justify-start gap-2 overflow-x-auto rounded-none bg-transparent p-1 px-4 [scrollbar-width:none] sm:mx-0 sm:w-full sm:px-1 lg:w-80 lg:flex-col lg:items-stretch lg:self-start lg:overflow-visible lg:[mask-image:none]"
+            className="-mx-4 flex h-auto w-[calc(100%+2rem)] shrink-0 justify-start gap-2 overflow-x-auto rounded-none bg-transparent p-2 px-4 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_calc(100%_-_1rem),transparent)] sm:mx-0 sm:w-full sm:px-2 sm:max-lg:flex-wrap sm:max-lg:overflow-visible lg:w-80 lg:flex-col lg:items-stretch lg:self-start lg:overflow-visible"
           >
             {TOUR.map(({ screen, icon, title, body }) => (
               <TabsTrigger
                 key={screen}
                 value={screen}
-                className="group h-auto min-w-max flex-none items-start justify-start gap-3 rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-left whitespace-normal text-white/90 hover:bg-white/10 hover:text-white data-[state=active]:border-white data-[state=active]:bg-white data-[state=active]:text-prussian-950 data-[state=active]:shadow-float lg:min-w-0"
+                className="group h-auto min-w-max flex-none items-start justify-start gap-3 rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-left whitespace-normal text-white/90 hover:bg-white/10 hover:text-white data-[state=active]:border-white data-[state=active]:bg-white data-[state=active]:text-night-950 data-[state=active]:shadow-float lg:min-w-0"
               >
-                <SpotTile icon={icon} size="sm" tone="ice" />
+                <SpotTile icon={icon} size="sm" tone="mist" />
                 <span className="min-w-0 self-center">
                   <span className="block text-[0.9375rem] font-semibold">{title}</span>
-                  <span className="mt-0.5 hidden text-[0.8125rem] leading-snug font-normal text-white/75 group-data-[state=active]:text-prussian-500 lg:block">
+                  <span className="mt-0.5 hidden text-[0.8125rem] leading-snug font-normal text-white/75 group-data-[state=active]:text-night-500 lg:block">
                     {body}
                   </span>
                 </span>
@@ -102,7 +104,7 @@ export function ProductTour({ edgeClassName = "text-background" }: { edgeClassNa
               <TabsContent
                 key={t.screen}
                 value={t.screen}
-                className="duration-500 data-[state=active]:animate-in data-[state=active]:fade-in-0 motion-reduce:animate-none"
+                className="duration-500 data-[state=active]:animate-in data-[state=active]:fade-in-0 motion-reduce:animate-none!"
               >
                 <p className="mb-4 text-[0.9375rem] text-white/85 lg:hidden">{t.body}</p>
                 <AppWindow screen={screens[t.screen]} className="shadow-frame" sizes="(min-width: 1280px) 860px, 100vw" />
@@ -110,7 +112,7 @@ export function ProductTour({ edgeClassName = "text-background" }: { edgeClassNa
             ))}
             <SampleNote tone="dark" className="mt-5" />
           </div>
-        </Tabs>
+        </TourTabs>
       </div>
     </section>
   );

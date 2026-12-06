@@ -36,7 +36,6 @@ export function DarkHero({
   return (
     <section className="bg-deep relative isolate overflow-hidden text-white">
       <Starfield clear className="-z-20" />
-      <Horizon className="-z-10 h-[18rem] sm:h-[24rem]" />
       <div className={cn("container-site relative pt-32 pb-16 text-center sm:pt-36 sm:pb-24 lg:pt-44", className)}>
         <Rise y={12}>
           <Eyebrow tone="dark" icon={eyebrowIcon && <EyebrowSpot icon={eyebrowIcon} />}>
@@ -56,9 +55,14 @@ export function DarkHero({
                 {primary.label} <ArrowRight aria-hidden />
               </Link>
             </Button>
+            {/* A plain link to a place on this page moves keyboard focus there too. */}
             {secondary && (
               <Button asChild size="lg" variant="glass">
-                <Link href={secondary.href}>{secondary.label}</Link>
+                {secondary.href.startsWith("#") ? (
+                  <a href={secondary.href}>{secondary.label}</a>
+                ) : (
+                  <Link href={secondary.href}>{secondary.label}</Link>
+                )}
               </Button>
             )}
           </div>
@@ -69,6 +73,8 @@ export function DarkHero({
           </Rise>
         )}
       </div>
+      {/* Last, so the planet can't cover the screen before the content above arrives. Behind everything, after the stars. */}
+      <Horizon className="-z-20 h-[18rem] sm:h-[24rem]" />
     </section>
   );
 }

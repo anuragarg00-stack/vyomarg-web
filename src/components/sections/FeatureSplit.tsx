@@ -9,7 +9,7 @@ import { ArrowLink, CheckList, Eyebrow, Stage, type PanelTone } from "./primitiv
 export function FeatureSplit({
   block,
   reverse = false,
-  tone = "ice",
+  tone = "mist",
   link,
 }: {
   block: Block;
@@ -20,9 +20,9 @@ export function FeatureSplit({
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Reveal className={cn(reverse && "lg:order-2")}>
-        <Eyebrow tone={tone === "clay" || tone === "peach" ? tone : "light"}>{block.eyebrow}</Eyebrow>
-        <h2 className="mt-4 font-display text-display-3 font-bold text-prussian-950">{block.title}</h2>
-        <p className="mt-4 text-lead text-prussian-600">{block.body}</p>
+        <Eyebrow tone={tone === "gold" || tone === "blush" ? tone : "light"}>{block.eyebrow}</Eyebrow>
+        <h2 className="mt-4 font-display text-display-3 font-bold text-night-950">{block.title}</h2>
+        <p className="mt-4 text-lead text-night-600">{block.body}</p>
         <CheckList items={block.points} className="mt-7" />
         {link && (
           <ArrowLink href={link.href} className="mt-8">

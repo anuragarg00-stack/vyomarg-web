@@ -45,8 +45,8 @@ const STEPS: Step[] = [
     feature: "lead-search",
     visual: { kind: "crop", name: "filters" },
     icon: SpotTelescope,
-    ring: "border-royal-400",
-    tone: "ice",
+    ring: "border-brand-400",
+    tone: "mist",
   },
   {
     step: "Score",
@@ -61,24 +61,25 @@ const STEPS: Step[] = [
     feature: "lead-scores",
     visual: { kind: "score-table", sort: "erp" },
     icon: SpotGauge,
-    ring: "border-ice-400",
-    tone: "clay",
+    ring: "border-mist-400",
+    tone: "gold",
   },
   {
     step: "Unlock",
     cost: "Uses credits",
-    title: "Open the records you want",
+    title: "Get the contact details you need",
     body: "Contact details are partly masked until you unlock a record. You see the cost and your new balance, and nothing is charged until you confirm.",
     points: [
       "Get every phone number and email on the record",
-      "Get its contact name, street address and website too, where we have them",
+      "Get its contact name and street address too, where we have them",
+      "Find its web address in downloads and the optional Website URL column, where we have one",
       "Open or download it again for free, for as long as it stays in our database",
     ],
     feature: "unlock-contacts",
     visual: { kind: "crop", name: "maskedLead" },
     icon: SpotUnlock,
-    ring: "border-clay-400",
-    tone: "peach",
+    ring: "border-gold-400",
+    tone: "blush",
   },
   {
     step: "Call",
@@ -93,8 +94,8 @@ const STEPS: Step[] = [
     feature: "exports",
     visual: { kind: "export-sheet" },
     icon: SpotPhone,
-    ring: "border-peach-300",
-    tone: "ice",
+    ring: "border-blush-300",
+    tone: "mist",
   },
   {
     step: "Report",
@@ -103,14 +104,14 @@ const STEPS: Step[] = [
     body: "Flag a number, and it stays red on your screen. If there is more to say, send feedback to our data team.",
     points: [
       "Other customers can't see your flags or feedback",
-      "Pick one of five answers, and add a comment if you like",
+      "Pick one of five answers. Comments are optional, except for Other",
       "Any reply appears on the same record",
     ],
     feature: "call-feedback",
     visual: { kind: "crop", name: "feedback" },
     icon: SpotFlag,
-    ring: "border-flare-500",
-    tone: "clay",
+    ring: "border-spark-500",
+    tone: "gold",
   },
 ];
 
@@ -124,7 +125,7 @@ export function Journey() {
           note="follow the light"
           title={
             <>
-              One path,{" "}
+              {"One path, "}
               <Emph underline={false}>
                 start <Swoosh>to finish</Swoosh>
               </Emph>
@@ -155,20 +156,20 @@ export function Journey() {
 
                   <Reveal className={cn("col-start-2 row-start-1 min-w-0", reverse ? "lg:col-start-3" : "lg:col-start-1")}>
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                      <span className="font-semibold text-royal-700">
+                      <span className="font-semibold text-brand-700">
                         {i + 1}. {s.step}
                       </span>
                       <span
                         className={cn(
                           "rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                          s.cost === "Uses credits" ? "bg-clay-100 text-clay-900" : "bg-success-50 text-success-600",
+                          s.cost === "Uses credits" ? "bg-gold-100 text-gold-900" : "bg-success-50 text-success-600",
                         )}
                       >
                         {s.cost}
                       </span>
                     </p>
-                    <h3 className="mt-3 font-display text-display-3 font-bold text-prussian-950">{s.title}</h3>
-                    <p className="mt-4 text-lead text-prussian-600">{s.body}</p>
+                    <h3 className="mt-3 font-display text-display-3 font-bold text-night-950">{s.title}</h3>
+                    <p className="mt-4 text-lead text-night-600">{s.body}</p>
                     <CheckList items={s.points} className="mt-6" />
                     {feature && (
                       <ArrowLink href={`/features/${feature.slug}`} className="mt-7">

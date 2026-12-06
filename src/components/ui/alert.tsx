@@ -12,7 +12,7 @@ const alertVariants = cva(
         destructive:
           "bg-card text-destructive [&>svg]:text-current *:data-[slot=alert-description]:text-destructive/90",
         warning:
-          "border-clay-200 bg-clay-50 text-clay-900 *:data-[slot=alert-description]:text-clay-900/90 dark:border-clay-900/40 dark:bg-clay-900/20 dark:text-clay-100 dark:*:data-[slot=alert-description]:text-clay-100/90",
+          "border-gold-200 bg-gold-50 text-gold-900 *:data-[slot=alert-description]:text-gold-900/90 dark:border-gold-900/40 dark:bg-gold-900/20 dark:text-gold-100 dark:*:data-[slot=alert-description]:text-gold-100/90",
         success:
           "border-success/30 bg-success/10 text-success *:data-[slot=alert-description]:text-success/90",
       },

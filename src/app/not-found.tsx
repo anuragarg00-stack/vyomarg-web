@@ -21,7 +21,7 @@ export default function NotFound() {
       lead="This page doesn't exist, or it has moved."
       primary={{ label: "Go to the home page", href: "/" }}
       secondary={{ label: "See how it works", href: "/product" }}
-      visual={<TileFan tiles={[{ icon: SpotPin, tone: "ice" }, { icon: SpotCompass, tone: "clay" }, { icon: SpotTelescope, tone: "peach" }]} />}
+      visual={<TileFan tiles={[{ icon: SpotPin, tone: "mist" }, { icon: SpotCompass, tone: "gold" }, { icon: SpotTelescope, tone: "blush" }]} />}
     />
   );
 }

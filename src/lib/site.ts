@@ -7,10 +7,14 @@
  * empty value hides its line or icon; fill it in and it appears.
  */
 
+import { credits, formatNumber } from "./utils";
+
 const trimSlash = (value: string) => value.replace(/\/+$/, "");
 
 type SiteConfig = {
   name: string;
+  /** The night colour (night-950 in brand.css), for the browser's bar on phones. */
+  themeColor: string;
   title: string;
   description: string;
   url: string;
@@ -25,8 +29,9 @@ type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  name: "Vyomarg",
-  title: "Vyomarg | Find the companies worth calling",
+  name: "Business Data",
+  themeColor: "#130b2e",
+  title: "Business Data | Find the companies worth calling",
   description:
     "Search company records with filters for Indian cities and industries, compare four scores, and pay only for the records you unlock.",
   /** This website's public address: canonical URLs, sitemap, Open Graph. */
@@ -61,8 +66,13 @@ export const registerUrl = `${siteConfig.appUrl}/register`;
 /**
  * Prices, as the backend ships them (app/core/config.py). The Super Admin can
  * change these under Admin → Credit Settings, and the console always charges
- * its own live values. If they change there, change them here too, and take new
- * product screens: the pictures show a price of 1 credit per record.
+ * its own live values. If they change there, change them here too. Then change
+ * `PRICE` at the top of tools/screens/mock-api.mjs, take all the product pictures
+ * again, update the numbers in their alt text in src/lib/content/screens.ts, and
+ * remake public/og.png.
+ *
+ * Not `as const`: the site must still build when viewing and downloading cost
+ * different amounts, or when a rate isn't a whole number.
  */
 export const pricing = {
   creditsPerInr: 1,
@@ -72,11 +82,29 @@ export const pricing = {
   maxRechargeInr: 500_000,
   /** The shortcut amounts on the console's Add Credits page, in rupees. */
   quickAmounts: [100, 500, 1000, 2500, 5000, 10_000],
-} as const;
+};
 
-/** The rupee price of unlocking this many new records. */
+/** True when viewing and downloading a new record cost the same. */
+export const samePrice = pricing.creditsPerView === pricing.creditsPerDownload;
+
+/** The price of one new record: "1 credit", or "1 to 2 credits" if viewing and downloading differ. */
+export function recordPriceText(): string {
+  const low = Math.min(pricing.creditsPerView, pricing.creditsPerDownload);
+  const high = Math.max(pricing.creditsPerView, pricing.creditsPerDownload);
+  return samePrice ? credits(low) : `${formatNumber(low)} to ${credits(high)}`;
+}
+
+/**
+ * The credits needed to unlock this many new records. The app reveals one record
+ * at a time, so unlocking many at once means downloading them.
+ */
+export function recordCredits(records: number): number {
+  return records * pricing.creditsPerDownload;
+}
+
+/** The whole-rupee amount to add for this many new records. */
 export function recordCost(records: number): number {
-  return Math.ceil((records * pricing.creditsPerView) / pricing.creditsPerInr);
+  return Math.ceil(recordCredits(records) / pricing.creditsPerInr);
 }
 
 /** Routes whose hero is the night sky, so the header starts in its light-on-dark state. */

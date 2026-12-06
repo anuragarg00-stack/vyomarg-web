@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 import { Eyebrow, EyebrowSpot } from "./primitives";
 
 const BACKGROUND = {
-  ice: "bg-gradient-to-b from-ice-100 to-background",
-  clay: "bg-gradient-to-b from-clay-50 to-background",
-  peach: "bg-gradient-to-b from-peach-50 to-background",
+  mist: "bg-gradient-to-b from-mist-100 to-background",
+  gold: "bg-gradient-to-b from-gold-50 to-background",
+  blush: "bg-gradient-to-b from-blush-50 to-background",
 } as const;
 
 type HeroTone = keyof typeof BACKGROUND;
@@ -25,7 +25,7 @@ export function PageHero({
   primary = { label: "Start free", href: "/signup" },
   secondary,
   layout = "center",
-  tone = "ice",
+  tone = "mist",
   visual,
   children,
 }: {
@@ -45,19 +45,19 @@ export function PageHero({
     <>
       {eyebrow && (
         <Rise y={12}>
-          <Eyebrow tone={tone === "ice" ? "light" : tone} icon={eyebrowIcon && <EyebrowSpot icon={eyebrowIcon} />}>
+          <Eyebrow tone={tone === "mist" ? "light" : tone} icon={eyebrowIcon && <EyebrowSpot icon={eyebrowIcon} />}>
             {eyebrow}
           </Eyebrow>
         </Rise>
       )}
       <Rise fade={false}>
-        <h1 className={cn("mt-5 font-display font-bold text-prussian-950", centred ? "text-display-1" : "text-display-2")}>
+        <h1 className={cn("mt-5 font-display font-bold text-night-950", centred ? "text-display-1" : "text-display-2")}>
           {title}
         </h1>
       </Rise>
       {lead && (
         <Rise delay={0.1}>
-          <p className={cn("mt-6 text-lead text-prussian-600", centred && "mx-auto max-w-2xl")}>{lead}</p>
+          <p className={cn("mt-6 text-lead text-night-600", centred && "mx-auto max-w-2xl")}>{lead}</p>
         </Rise>
       )}
       {(primary || secondary) && (

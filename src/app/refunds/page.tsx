@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Refunds and cancellations",
-  description: "What happens to failed payments and used credits, and how to get help with a Vyomarg payment.",
+  description: "What happens to failed payments and used credits, and how to get help with a Business Data payment.",
   path: "/refunds",
   noindex: true,
 });
@@ -39,7 +39,7 @@ const sections: LegalSection[] = [
     heading: "Credits you have used",
     paragraphs: [
       "Once you unlock a record, its credits have been used. They aren't returned if a phone number, email or other detail turns out to be wrong. Flagging a number or sending feedback doesn't return them either.",
-      "Before you pay, you can see how many phone numbers are on file, and you can filter for records that have one.",
+      "Before you pay, you can see how many phone numbers are on file, and you can filter for records that have one. On some lists, a placeholder such as “N/A” can count as a phone number, so look at the masked numbers too.",
     ],
   },
   {
@@ -63,7 +63,7 @@ export default function RefundsPage() {
   return (
     <LegalPage
       title="Refunds and cancellations"
-      updated="30 November 2026"
+      updated="6 December 2026"
       intro="This page covers payments that fail, credits you have used, and what to do if something goes wrong with a payment."
       sections={sections}
     />

@@ -34,7 +34,7 @@ export function RecordSection({ className }: { className?: string }) {
             note="look first, then decide"
             title={
               <>
-                Plenty to see{" "}
+                {"Plenty to see "}
                 <Emph underline={false}>
                   before <Swoosh>you pay.</Swoosh>
                 </Emph>
@@ -43,21 +43,23 @@ export function RecordSection({ className }: { className?: string }) {
             lead="Open any record for free. Contact details stay partly masked until you unlock it, and one unlock covers the whole record."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <Reveal className="rounded-3xl border border-ice-200 bg-white p-6">
-              <h3 className="flex items-center gap-2 font-semibold text-prussian-950">
-                <Eye className="size-5 text-royal-600" aria-hidden /> Free to see
+            <Reveal className="rounded-3xl border border-mist-200 bg-white p-6">
+              <h3 className="flex items-center gap-2 font-semibold text-night-950">
+                <Eye className="size-5 text-brand-600" aria-hidden /> Free to see
               </h3>
               <List items={FREE} />
             </Reveal>
-            <Reveal delay={0.08} className="rounded-3xl border border-clay-200 bg-clay-50 p-6">
-              <h3 className="flex items-center gap-2 font-semibold text-prussian-950">
-                <Lock className="size-5 text-clay-700" aria-hidden /> Revealed when you unlock
+            <Reveal delay={0.08} className="rounded-3xl border border-gold-200 bg-gold-50 p-6">
+              <h3 className="flex items-center gap-2 font-semibold text-night-950">
+                <Lock className="size-5 text-gold-700" aria-hidden /> Revealed when you unlock
               </h3>
               <List items={LOCKED} />
             </Reveal>
           </div>
-          <p className="mt-5 text-sm leading-relaxed text-prussian-600">
-            Some records have no phone number or email. Check how many phone numbers are on file before you unlock one.
+          <p className="mt-5 text-sm leading-relaxed text-night-600">
+            Some records have no phone number or email. Before you unlock one, check how many phone numbers are on file
+            and look at the masked numbers: a placeholder such as “N/A” can count as a phone number. Some web addresses
+            appear only in the optional Website URL column and in downloads.
           </p>
         </div>
         <RecordHub className="max-w-[26rem] sm:max-w-[30rem]" />
@@ -68,10 +70,10 @@ export function RecordSection({ className }: { className?: string }) {
 
 function List({ items }: { items: string[] }) {
   return (
-    <ul className="mt-4 grid gap-2.5 text-[0.9375rem] leading-snug text-prussian-700">
+    <ul className="mt-4 grid gap-2.5 text-[0.9375rem] leading-snug text-night-700">
       {items.map((item) => (
         <li key={item} className="flex gap-2.5">
-          <span aria-hidden className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-prussian-300" />
+          <span aria-hidden className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-night-300" />
           {item}
         </li>
       ))}

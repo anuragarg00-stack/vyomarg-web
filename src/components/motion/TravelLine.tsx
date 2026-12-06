@@ -44,17 +44,17 @@ export function TravelLine({ children, className }: { children: React.ReactNode;
 
   return (
     <div ref={ref} className={cn("relative", className)}>
-      <div aria-hidden className="absolute inset-y-0 left-7 w-1 -translate-x-1/2 rounded-full bg-ice-200 lg:left-1/2">
+      <div aria-hidden className="absolute inset-y-0 left-7 w-1 -translate-x-1/2 rounded-full bg-mist-200 lg:left-1/2">
         <div
           style={{ transform: "scaleY(var(--travelled, 0))" }}
-          className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-royal-500 via-clay-400 to-flare-500 motion-reduce:!transform-none"
+          className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-brand-500 via-gold-400 to-spark-500 motion-reduce:!transform-none"
         />
         <span
           style={{ top: "calc(var(--travelled, 0) * 100%)" }}
           className="absolute left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 motion-reduce:hidden"
         >
-          <span className="absolute -inset-2.5 rounded-full bg-flare-500/20" />
-          <span className="absolute inset-0 rounded-full border-[5px] border-flare-500 bg-white" />
+          <span className="absolute -inset-2.5 rounded-full bg-spark-500/20" />
+          <span className="absolute inset-0 rounded-full border-[5px] border-spark-500 bg-white" />
         </span>
       </div>
       {children}

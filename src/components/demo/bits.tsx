@@ -20,25 +20,25 @@ export function scoreClass(key: keyof Scores, value: number): string {
       ? value >= 90
         ? "text-success-600"
         : value >= 75
-          ? "text-clay-700"
-          : "text-prussian-500"
+          ? "text-gold-700"
+          : "text-night-500"
       : value >= 75
         ? "bg-success-50 text-success-600 ring-1 ring-success-600/25 ring-inset"
         : value >= 45
-          ? "bg-clay-50 text-clay-700 ring-1 ring-clay-700/25 ring-inset"
-          : "bg-prussian-50 text-prussian-500 ring-1 ring-prussian-200 ring-inset";
+          ? "bg-gold-50 text-gold-700 ring-1 ring-gold-700/25 ring-inset"
+          : "bg-night-50 text-night-500 ring-1 ring-night-200 ring-inset";
   return cn("grid h-9 min-w-9 place-items-center rounded-full text-[13px] font-semibold tabular-nums", tone);
 }
 
 export const scoreText = (key: keyof Scores, value: number) => (key === "confidence" ? `${value}%` : `${value}`);
 
 const TONE: Record<Recommendation, string> = {
-  "ERP System": "bg-royal-50 text-royal-700",
+  "ERP System": "bg-brand-50 text-brand-700",
   Loyaltyiz: "bg-success-50 text-success-600",
-  "Website Dev": "bg-clay-50 text-clay-700",
-  "Digital Mktg": "bg-peach-100 text-peach-800",
+  "Website Dev": "bg-gold-50 text-gold-700",
+  "Digital Mktg": "bg-blush-100 text-blush-800",
   "High Priority": "bg-success-50 text-success-600",
-  Nurture: "bg-prussian-50 text-prussian-600",
+  Nurture: "bg-night-50 text-night-600",
 };
 
 export function RecommendedBadge({ value, className }: { value: Recommendation; className?: string }) {

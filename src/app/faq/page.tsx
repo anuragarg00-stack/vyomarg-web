@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Questions and answers",
   description:
-    "Straight answers about Vyomarg: what's free, where the records come from, how scores and credits work, and what the product doesn't do.",
+    "Straight answers about Business Data: what's free, where the records come from, how scores and credits work, and what the product doesn't do.",
   path: "/faq",
 });
 
@@ -21,7 +21,7 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
-        tone="peach"
+        tone="blush"
         layout="split"
         eyebrow="FAQ"
         eyebrowIcon={SpotQuestion}
@@ -30,22 +30,22 @@ export default function FaqPage() {
             Ask us <Emph>the hard ones</Emph>
           </>
         }
-        lead="Here is how Vyomarg works, what it costs, and what it can't do."
+        lead="Here is how Business Data works, what it costs, and what it can't do."
         primary={{ label: "Start free", href: "/signup" }}
         secondary={{ label: "Contact us", href: "/contact" }}
-        visual={<TileFan tiles={[{ icon: SpotChat, tone: "ice" }, { icon: SpotQuestion, tone: "peach" }, { icon: SpotTelescope, tone: "clay" }]} />}
+        visual={<TileFan tiles={[{ icon: SpotChat, tone: "mist" }, { icon: SpotQuestion, tone: "blush" }, { icon: SpotTelescope, tone: "gold" }]} />}
       />
 
       <section aria-label="Questions and answers" className="section-y-sm bg-background">
         <div className="container-site grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
           <nav aria-label="Topics" className="lg:sticky lg:top-28 lg:self-start">
-            <p className="text-sm font-semibold text-prussian-600">Topics</p>
+            <p className="text-sm font-semibold text-night-600">Topics</p>
             <ul className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:gap-1">
               {faqGroups.map((g) => (
                 <li key={g.id}>
                   <a
                     href={`#${g.id}`}
-                    className="block rounded-full border border-ice-300 bg-white px-4 py-2 text-sm font-semibold text-prussian-800 transition-colors outline-none hover:border-royal-400 hover:text-royal-700 focus-visible:ring-[3px] focus-visible:ring-ring/60 lg:-ml-3 lg:rounded-xl lg:border-transparent lg:bg-transparent lg:px-3 lg:hover:border-transparent lg:hover:bg-ice-100"
+                    className="block rounded-full border border-mist-300 bg-white px-4 py-2 text-sm font-semibold text-night-800 transition-colors outline-none hover:border-brand-400 hover:text-brand-700 focus-visible:ring-[3px] focus-visible:ring-ring/60 lg:-ml-3 lg:rounded-xl lg:border-transparent lg:bg-transparent lg:px-3 lg:hover:border-transparent lg:hover:bg-mist-100"
                   >
                     {g.title}
                   </a>
@@ -57,7 +57,7 @@ export default function FaqPage() {
             {faqGroups.map((g) => (
               <section key={g.id} id={g.id} aria-labelledby={`${g.id}-heading`}>
                 <Reveal>
-                  <h2 id={`${g.id}-heading`} className="mb-6 font-display text-display-3 font-bold text-prussian-950">
+                  <h2 id={`${g.id}-heading`} className="mb-6 font-display text-display-3 font-bold text-night-950">
                     {g.title}
                   </h2>
                   <FaqList items={g.items} withSchema={false} />

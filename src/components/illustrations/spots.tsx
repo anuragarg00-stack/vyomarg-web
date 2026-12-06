@@ -3,15 +3,15 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 /*
- * Vyomarg spot illustrations.
+ * Spot illustrations.
  *
  * Small flat pictures, one per idea, drawn on a 48×48 grid in the brand colours:
  *
- *   --spot-d  Prussian Blue   the main mass
- *   --spot-r  Royal Blue      one accent per picture
- *   --spot-p  Baby Blue Ice   the second layer
- *   --spot-m  Sunlit Clay     a small highlight
- *   --spot-f  Hot Fuchsia     a spark, on a few pictures only
+ *   --spot-d  night-950   the main mass
+ *   --spot-r  brand-500   one accent per picture
+ *   --spot-p  mist-400    the second layer
+ *   --spot-m  gold-400    a small highlight
+ *   --spot-f  spark-500   a spark, on a few pictures only
  *   --spot-w  white           details cut into dark shapes
  *
  * Where one shape sits on another it gets a "cut": a thin outline in the colour
@@ -661,9 +661,9 @@ export const SpotWand: SpotIcon = ({ className }) => (
 /* ------------------------------------------------------------------- tiles */
 
 const TILE_TONE = {
-  ice: "bg-ice-100 [--spot-tile:var(--color-ice-100)]",
-  clay: "bg-clay-100 [--spot-tile:var(--color-clay-100)]",
-  peach: "bg-peach-100 [--spot-tile:var(--color-peach-100)]",
+  mist: "bg-mist-100 [--spot-tile:var(--color-mist-100)]",
+  gold: "bg-gold-100 [--spot-tile:var(--color-gold-100)]",
+  blush: "bg-blush-100 [--spot-tile:var(--color-blush-100)]",
   white: "bg-white [--spot-tile:var(--color-white)]",
 } as const;
 
@@ -684,7 +684,7 @@ const TILE_SIZE = {
 export function SpotTile({
   icon: Icon,
   size = "md",
-  tone = "ice",
+  tone = "mist",
   className,
 }: {
   icon: SpotIcon;

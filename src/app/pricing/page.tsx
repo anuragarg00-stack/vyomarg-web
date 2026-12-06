@@ -12,12 +12,12 @@ import { ArrowLink, CheckList, SampleNote, SectionHeading, Stage } from "@/compo
 import { pricingFaqs } from "@/lib/content/faq";
 import { screens } from "@/lib/content/screens";
 import { pageMetadata } from "@/lib/seo";
-import { pricing } from "@/lib/site";
+import { pricing, recordPriceText } from "@/lib/site";
 import { cn, credits, formatINR, formatNumber } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
-  description: `Search, filters and scores are free. Unlock a record for ${credits(pricing.creditsPerView)} at the current price, with no subscription. Work out what your list would cost.`,
+  description: `Search, filters and scores are free. Unlock a record for ${recordPriceText()} at the current price, with no subscription. Work out what your list would cost.`,
   path: "/pricing",
 });
 
@@ -26,7 +26,7 @@ const ACTIONS: { action: string; cost: string }[] = [
   { action: "Search, filter and sort records", cost: "Free" },
   { action: "Open a record and see its scores", cost: "Free" },
   { action: "Use the dashboard and analytics", cost: "Free" },
-  { action: "Reveal a new record's contact details", cost: credits(pricing.creditsPerView) },
+  { action: "Unlock a new record's contact details", cost: credits(pricing.creditsPerView) },
   { action: "Download a new record", cost: credits(pricing.creditsPerDownload) },
   { action: "Open or download a record you have already unlocked", cost: "Free" },
   { action: "Flag a number or send feedback on a record you have unlocked", cost: "Free" },
@@ -35,19 +35,19 @@ const ACTIONS: { action: string; cost: string }[] = [
 const GOOD_TO_KNOW = [
   {
     icon: SpotRupee,
-    tone: "clay",
+    tone: "gold",
     title: "You pay per record",
-    body: "The price is the same however many phone numbers a record has, even if it has none. Check how many are on file before you unlock it.",
+    body: "The price is the same however many phone numbers a record has, even if it has none. Before you unlock it, check how many are on file and look at the masked numbers, because a placeholder such as “N/A” can count as one.",
   },
   {
     icon: SpotTrend,
-    tone: "peach",
+    tone: "blush",
     title: "Prices can change",
     body: "A price change doesn't alter your balance, but the same credits may unlock more or fewer records. You always see the cost before you pay.",
   },
   {
     icon: SpotPerson,
-    tone: "ice",
+    tone: "mist",
     title: "Each account is separate",
     body: "Credits and unlocked records belong to one account. If two accounts unlock the same record, both pay for it.",
   },
@@ -67,7 +67,7 @@ export default function PricingPage() {
             </Emph>
           </>
         }
-        lead={`Unlocking a new record costs ${credits(pricing.creditsPerView)}, and ₹1 buys ${credits(pricing.creditsPerInr)} at the current price. There is no subscription, and credits don't expire.`}
+        lead={`Unlocking a new record costs ${recordPriceText()}, and ₹1 buys ${credits(pricing.creditsPerInr)} at the current price. There is no subscription, and credits don't expire.`}
         secondary={{ label: "What's free", href: "#costs" }}
       >
         <h2 className="sr-only">Work out your cost</h2>
@@ -86,7 +86,7 @@ export default function PricingPage() {
               </>
             }
           />
-          <Reveal className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-[2rem] border border-ice-200 bg-white sm:mt-14">
+          <Reveal className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-[2rem] border border-mist-200 bg-white sm:mt-14">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">What each action costs, at current prices</caption>
               <thead className="sr-only">
@@ -99,15 +99,15 @@ export default function PricingPage() {
                 {ACTIONS.map(({ action, cost }) => {
                   const free = cost === "Free";
                   return (
-                    <tr key={action} className={cn("border-b border-ice-200 last:border-0", !free && "bg-clay-50")}>
-                      <th scope="row" className="py-4 pr-4 pl-5 text-base font-medium text-prussian-900 sm:py-5 sm:pl-8 sm:text-[1.0625rem]">
+                    <tr key={action} className={cn("border-b border-mist-200 last:border-0", !free && "bg-gold-50")}>
+                      <th scope="row" className="py-4 pr-4 pl-5 text-base font-medium text-night-900 sm:py-5 sm:pl-8 sm:text-[1.0625rem]">
                         {action}
                       </th>
                       <td className="py-4 pr-5 text-right sm:py-5 sm:pr-8">
                         <span
                           className={cn(
                             "inline-block rounded-full px-3.5 py-1 text-sm font-semibold whitespace-nowrap",
-                            free ? "bg-success-50 text-success-600" : "bg-clay-400 text-prussian-950",
+                            free ? "bg-success-50 text-success-600" : "bg-gold-400 text-night-950",
                           )}
                         >
                           {cost}
@@ -119,7 +119,7 @@ export default function PricingPage() {
               </tbody>
             </table>
           </Reveal>
-          <p className="mx-auto mt-5 max-w-4xl text-sm leading-relaxed text-prussian-600">
+          <p className="mx-auto mt-5 max-w-4xl text-sm leading-relaxed text-night-600">
             These are the current prices. A record counts as new until you unlock it, and once unlocked it&apos;s free to
             open or download for as long as it stays in our database.
           </p>
@@ -149,12 +149,12 @@ export default function PricingPage() {
                 "Whole credits only, rounded down",
               ]}
             />
-            <h3 className="mt-9 font-semibold text-prussian-950">The shortcuts in the app</h3>
+            <h3 className="mt-9 font-semibold text-night-950">The shortcuts in the app</h3>
             <ul className="mt-3 grid max-w-md grid-cols-3 gap-2">
               {pricing.quickAmounts.map((amount) => (
-                <li key={amount} className="rounded-2xl border border-ice-200 bg-ice-50 px-3 py-2.5 sm:px-4">
-                  <span className="block font-semibold text-prussian-950">{formatINR(amount)}</span>
-                  <span className="block text-[0.8125rem] text-prussian-600">
+                <li key={amount} className="rounded-2xl border border-mist-200 bg-mist-50 px-3 py-2.5 sm:px-4">
+                  <span className="block font-semibold text-night-950">{formatINR(amount)}</span>
+                  <span className="block text-[0.8125rem] text-night-600">
                     {formatNumber(Math.floor(amount * pricing.creditsPerInr))} credits
                   </span>
                 </li>
@@ -162,7 +162,7 @@ export default function PricingPage() {
             </ul>
           </div>
           <Reveal delay={0.1} className="min-w-0">
-            <Stage tone="clay">
+            <Stage tone="gold">
               <Phone screen={screens.phoneRecharge} />
             </Stage>
             <SampleNote className="mt-4" />
@@ -184,10 +184,10 @@ export default function PricingPage() {
           <Stagger className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-3">
             {GOOD_TO_KNOW.map((g) => (
               <StaggerItem key={g.title}>
-                <div className="h-full rounded-3xl border border-ice-200 bg-white p-7">
+                <div className="h-full rounded-3xl border border-mist-200 bg-white p-7">
                   <SpotTile icon={g.icon} size="lg" tone={g.tone} />
-                  <h3 className="mt-5 font-display text-display-4 font-bold text-prussian-950">{g.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-prussian-600">{g.body}</p>
+                  <h3 className="mt-5 font-display text-display-4 font-bold text-night-950">{g.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-night-600">{g.body}</p>
                 </div>
               </StaggerItem>
             ))}

@@ -29,7 +29,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Security",
   description:
-    "How Vyomarg handles passwords, sign-ins, locked contact details and payments, and what it doesn't offer yet.",
+    "How Business Data handles passwords, sign-ins, locked contact details and payments, and what it doesn't offer yet.",
   path: "/security",
 });
 
@@ -41,49 +41,49 @@ export const metadata: Metadata = pageMetadata({
 const PROTECTIONS: { icon: SpotIcon; tone: SpotTone; title: string; body: string }[] = [
   {
     icon: SpotKey,
-    tone: "ice",
+    tone: "mist",
     title: "Passwords",
-    body: "We store a bcrypt hash of your password, not the password itself. Passwords must have 8 to 128 characters.",
+    body: "We never store your actual password, only a scrambled version of it (a bcrypt hash). In the app, passwords need 8 to 128 characters, with at least one letter and one number.",
   },
   {
     icon: SpotMail,
-    tone: "clay",
+    tone: "gold",
     title: "Password links",
     body: "Each emailed link works once. A link to set your password normally lasts 48 hours, and a reset link lasts 30 minutes. Asking for a new link cancels the old one.",
   },
   {
     icon: SpotLaptop,
-    tone: "peach",
+    tone: "blush",
     title: "Staying signed in",
-    body: "One token normally lasts 15 minutes, and the app keeps it only in memory. Another lasts 7 days and is replaced each time it's used. If an old one is used again after 30 seconds, all your 7-day tokens are cancelled.",
+    body: "You normally stay signed in for up to 7 days after you last use the app. If an old copy of your sign-in is used later, all your devices are signed out, normally within 15 minutes.",
   },
   {
     icon: SpotMask,
-    tone: "ice",
+    tone: "mist",
     title: "Locked records",
     body: "Our server masks phone numbers, contact names and street addresses before it sends a locked record. Masking is partial: some letters and digits, and often a website or email domain, stay visible.",
   },
   {
     icon: SpotRupee,
-    tone: "clay",
+    tone: "gold",
     title: "Payments",
-    body: "You enter payment details in Razorpay's checkout, so our app never handles your full card number or CVV. We add credits only after our server verifies Razorpay's signature.",
+    body: "You enter payment details in Razorpay's checkout, so our app never handles your full card number or CVV. We add credits only after our server checks that the payment confirmation came from Razorpay.",
   },
   {
     icon: SpotVault,
-    tone: "peach",
+    tone: "blush",
     title: "Admin tools",
     body: "Our server checks for the admin role before it allows admin actions, and new sign-ups get a standard account. Payment secrets and the email password saved in admin settings are encrypted.",
   },
   {
     icon: SpotAuditLog,
-    tone: "ice",
+    tone: "mist",
     title: "Activity records",
     body: "We record sign-ins, list imports, downloads and many admin changes, with the time of each. These records don't cover everything.",
   },
   {
     icon: SpotBrowser,
-    tone: "clay",
+    tone: "gold",
     title: "In your browser",
     body: "Other websites can't show the app or our API inside their own pages. Only the web addresses we list can use our API from a browser.",
   },
@@ -118,7 +118,7 @@ export default function SecurityPage() {
         lead="Here is what happens to your password, payments and locked contact details, and what we don't offer yet."
         primary={{ label: "Start free", href: "/signup" }}
         secondary={{ label: "What we don't offer", href: "#not-yet" }}
-        visual={<TileFan tiles={[{ icon: SpotKey, tone: "clay" }, { icon: SpotShield, tone: "white" }, { icon: SpotLock, tone: "peach" }]} />}
+        visual={<TileFan tiles={[{ icon: SpotKey, tone: "gold" }, { icon: SpotShield, tone: "white" }, { icon: SpotLock, tone: "blush" }]} />}
       />
 
       <section aria-labelledby="protect-heading" className="section-y bg-background">
@@ -135,10 +135,10 @@ export default function SecurityPage() {
           <Stagger className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
             {PROTECTIONS.map((p) => (
               <StaggerItem key={p.title}>
-                <div className="h-full rounded-3xl border border-ice-200 bg-white p-6">
+                <div className="h-full rounded-3xl border border-mist-200 bg-white p-6">
                   <SpotTile icon={p.icon} size="lg" tone={p.tone} />
-                  <h3 className="mt-5 font-display text-xl font-bold text-prussian-950">{p.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-prussian-600">{p.body}</p>
+                  <h3 className="mt-5 font-display text-xl font-bold text-night-950">{p.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-night-600">{p.body}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -146,7 +146,7 @@ export default function SecurityPage() {
         </div>
       </section>
 
-      <section id="not-yet" aria-labelledby="not-yet-heading" className="section-y bg-ice-100">
+      <section id="not-yet" aria-labelledby="not-yet-heading" className="section-y bg-mist-100">
         <div className="container-site">
           <SectionHeading
             id="not-yet-heading"
@@ -161,30 +161,30 @@ export default function SecurityPage() {
             }
           />
           <div className="mt-12 grid gap-4 sm:mt-14 lg:grid-cols-2">
-            <Reveal className="rounded-[2rem] border border-peach-200 bg-peach-50 p-7 sm:p-10">
-              <h3 className="font-display text-display-4 font-bold text-prussian-950">Not available today</h3>
+            <Reveal className="rounded-[2rem] border border-blush-200 bg-blush-50 p-7 sm:p-10">
+              <h3 className="font-display text-display-4 font-bold text-night-950">Not available today</h3>
               <ul className="mt-6 grid gap-4">
                 {NOT_YET.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[0.9875rem] leading-relaxed text-prussian-800">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-peach-200 text-peach-900">
+                  <li key={item} className="flex items-start gap-3 text-[0.9875rem] leading-relaxed text-night-800">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-blush-200 text-blush-900">
                       <Minus className="size-3.5" strokeWidth={3} aria-hidden />
                     </span>
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 border-t border-peach-200 pt-5 text-[0.9375rem] leading-relaxed text-prussian-700">
+              <p className="mt-6 border-t border-blush-200 pt-5 text-[0.9375rem] leading-relaxed text-night-700">
                 We don&apos;t claim any security certification.
               </p>
             </Reveal>
             <div className="grid gap-4">
-              <Reveal delay={0.08} className="rounded-[2rem] border border-ice-200 bg-white p-7 sm:p-10">
-                <h3 className="font-display text-display-4 font-bold text-prussian-950">What you can do</h3>
+              <Reveal delay={0.08} className="rounded-[2rem] border border-mist-200 bg-white p-7 sm:p-10">
+                <h3 className="font-display text-display-4 font-bold text-night-950">What you can do</h3>
                 <CheckList items={YOUR_PART} className="mt-6" />
               </Reveal>
-              <Reveal delay={0.12} className="rounded-[2rem] border border-ice-200 bg-white p-7 sm:p-10">
-                <h3 className="font-display text-display-4 font-bold text-prussian-950">Who can see your activity?</h3>
-                <p className="mt-3 leading-relaxed text-prussian-700">
+              <Reveal delay={0.12} className="rounded-[2rem] border border-mist-200 bg-white p-7 sm:p-10">
+                <h3 className="font-display text-display-4 font-bold text-night-950">Who can see your activity?</h3>
+                <p className="mt-3 leading-relaxed text-night-700">
                   Some things you do in the app can be seen by other customers, and some by our team. Our privacy policy
                   explains what each can see.
                 </p>

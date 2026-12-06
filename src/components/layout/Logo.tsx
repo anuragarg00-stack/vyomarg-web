@@ -1,29 +1,62 @@
 import Link from "next/link";
 
+import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-import { LOGO_GLIMPSES, LOGO_LETTERS, LOGO_RING, LOGO_VIEWBOX } from "./logo-paths";
+import { MARK, STACKED_WORD, WORD } from "./logo-paths";
 
-/**
- * The Vyomarg logo, drawn inline so it stays sharp at any size and takes the
- * text colour of whatever it sits on: white on the night-sky bands, Prussian
- * Blue on white. Always one colour, as supplied.
+/*
+ * The Business Data logo, drawn inline so it stays sharp at any size and takes
+ * the text colour of whatever it sits on: white on the night bands, Logo Purple
+ * or Midnight Violet on light ones. Always one colour, as supplied.
+ *
+ *   stacked     the supplied artwork: "bd" above "BUSINESS DATA"
+ *   horizontal  "bd" beside the words, for the header, where the stacked logo
+ *               would make the words too small to read
+ *   mark        "bd" alone, for the app icon and other small squares
  */
-export function VyomargLogo({ className, title = "Vyomarg" }: { className?: string; title?: string }) {
+
+/** The words beside the mark: 2.2 times their size in the artwork, centred on the bowls of b and d. */
+const SIDE = { scale: 2.2, gap: 170, bowlTop: 156 };
+const sideWordH = WORD.h * SIDE.scale;
+const sideWordY = (SIDE.bowlTop + MARK.h) / 2 - sideWordH / 2;
+const SIDE_W = MARK.w + SIDE.gap + WORD.w * SIDE.scale;
+
+export const LOGO_BOXES = {
+  stacked: { w: MARK.w, h: STACKED_WORD.y + WORD.h },
+  horizontal: { w: SIDE_W, h: MARK.h },
+  mark: { w: MARK.w, h: MARK.h },
+} as const;
+
+export type LogoVariant = keyof typeof LOGO_BOXES;
+
+export function BrandLogo({
+  variant = "stacked",
+  className,
+  title = siteConfig.name,
+}: {
+  variant?: LogoVariant;
+  className?: string;
+  /** The accessible name; pass "" when the logo sits inside a link that already has one. */
+  title?: string;
+}) {
+  const box = LOGO_BOXES[variant];
   return (
     <svg
-      viewBox={LOGO_VIEWBOX}
+      viewBox={`0 0 ${box.w} ${Math.ceil(box.h)}`}
       role={title ? "img" : undefined}
       aria-label={title || undefined}
       aria-hidden={title ? undefined : true}
       focusable="false"
       fill="currentColor"
       fillRule="evenodd"
-      className={cn("h-12 w-auto select-none", className)}
+      className={cn("h-12 w-auto shrink-0 select-none", className)}
     >
-      {[...LOGO_RING, ...LOGO_GLIMPSES, ...LOGO_LETTERS].map((d) => (
-        <path key={d.slice(0, 24)} d={d} />
-      ))}
+      <path d={MARK.d} />
+      {variant === "stacked" && <path d={WORD.d} transform={`translate(${STACKED_WORD.x} ${STACKED_WORD.y})`} />}
+      {variant === "horizontal" && (
+        <path d={WORD.d} transform={`translate(${MARK.w + SIDE.gap} ${sideWordY.toFixed(1)}) scale(${SIDE.scale})`} />
+      )}
     </svg>
   );
 }
@@ -33,13 +66,13 @@ export function LogoLink({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="Vyomarg home"
+      aria-label={`${siteConfig.name} home`}
       className={cn(
         "inline-flex shrink-0 items-center rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
         className,
       )}
     >
-      <VyomargLogo title="" className="h-11 lg:h-[3.25rem]" />
+      <BrandLogo variant="horizontal" title="" className="h-9 lg:h-10" />
     </Link>
   );
 }

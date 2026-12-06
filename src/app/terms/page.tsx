@@ -7,7 +7,7 @@ import { formatINR } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of service",
-  description: "The terms for using Vyomarg: accounts, credits, records and how you can use contact details.",
+  description: "The terms for using Business Data: accounts, credits, records and how you can use contact details.",
   path: "/terms",
   noindex: true,
 });
@@ -19,9 +19,9 @@ const sections: LegalSection[] = [
     heading: "About these terms",
     paragraphs: [
       legalName
-        ? `These terms are between you and ${legalName}, which runs Vyomarg.`
-        : "We will add the registered name of the business that runs Vyomarg before these terms are final.",
-      "By using Vyomarg, you agree to them.",
+        ? `These terms are between you and ${legalName}, which runs Business Data.`
+        : "We will add the registered name of the business that runs Business Data before these terms are final.",
+      "By using Business Data, you agree to them.",
     ],
   },
   {
@@ -80,13 +80,13 @@ const sections: LegalSection[] = [
       "Reselling, publishing or sharing our records with other people or businesses. You can use them within your own business.",
       "Trying to get around masking, credits or limits, or using automated tools to collect records.",
       "Trying to access another person's account or information.",
-      "Disrupting Vyomarg, or using it to break the law.",
+      "Disrupting Business Data, or using it to break the law.",
     ],
   },
   {
     heading: "Availability and blocked accounts",
     paragraphs: [
-      "We don't promise that Vyomarg will always be available. Features can change.",
+      "We don't promise that Business Data will always be available. Features can change.",
       "We can block an account that breaks these terms. Blocking doesn't remove its credits or unlocked records, but you can't sign in to use them while it is blocked.",
     ],
   },
