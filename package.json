@@ -2,11 +2,15 @@
   "name": "business-data-website",
   "version": "0.1.0",
   "private": true,
+<<<<<<< HEAD
+  "description": "Vyomarg website: growth agency for international clients (marketing, sales, websites and apps, AI).",
+=======
   "description": "Business Data marketing website. Separate from the console in ../waviator-bi-frontend.",
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
   "scripts": {
-    "dev": "next dev --port 3400",
+    "dev": "next dev --port 3500",
     "build": "next build",
-    "start": "next start --port 3400",
+    "start": "next start --port 3500",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check": "next typegen && tsc --noEmit && eslint"
@@ -18,7 +22,6 @@
     "@radix-ui/react-navigation-menu": "^1.2.14",
     "@radix-ui/react-separator": "^1.1.7",
     "@radix-ui/react-slot": "^1.2.3",
-    "@radix-ui/react-tabs": "^1.1.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.542.0",

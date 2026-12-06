@@ -10,15 +10,20 @@ import { cn } from "@/lib/utils";
 import { Eyebrow, EyebrowSpot } from "./primitives";
 
 /**
- * The night-sky hero for the main product pages. Add its route to
+ * The night-sky hero for the main pages. Add its route to
  * DARK_HERO_ROUTES in lib/site.ts so the header starts in its light colours.
+ *
+ * The planet's bright rim sits --rim above the bottom of the hero, and the
+ * content always ends a little above it (the bottom padding is --rim plus a
+ * gap), so the rim and the sunrise pass under the last row, never behind text,
+ * whatever the hero holds. Horizon draws its rim 4.6rem below the top of its box.
  */
 export function DarkHero({
   eyebrow,
   eyebrowIcon,
   title,
   lead,
-  primary = { label: "Start free", href: "/signup" },
+  primary = { label: "Book a Free Growth Audit", href: "/growth-audit" },
   secondary,
   children,
   className,
@@ -34,9 +39,18 @@ export function DarkHero({
   className?: string;
 }) {
   return (
-    <section className="bg-deep relative isolate overflow-hidden text-white">
+    <section className="bg-deep relative isolate overflow-hidden text-white [--rim:5rem] sm:[--rim:7rem] lg:[--rim:9rem]">
       <Starfield clear className="-z-20" />
+<<<<<<< HEAD
+      <div
+        className={cn(
+          "container-site relative pt-32 pb-[calc(var(--rim)_+_2rem)] text-center sm:pt-36 sm:pb-[calc(var(--rim)_+_3rem)] lg:pt-44",
+          className,
+        )}
+      >
+=======
       <div className={cn("container-site relative pt-32 pb-16 text-center sm:pt-36 sm:pb-24 lg:pt-44", className)}>
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         <Rise y={12}>
           <Eyebrow tone="dark" icon={eyebrowIcon && <EyebrowSpot icon={eyebrowIcon} />}>
             {eyebrow}
@@ -50,10 +64,17 @@ export function DarkHero({
         </Rise>
         <Rise delay={0.15}>
           <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            {/* A plain link to a place on this page moves keyboard focus there too. */}
             <Button asChild size="lg" variant="gold">
-              <Link href={primary.href}>
-                {primary.label} <ArrowRight aria-hidden />
-              </Link>
+              {primary.href.startsWith("#") ? (
+                <a href={primary.href}>
+                  {primary.label} <ArrowRight aria-hidden />
+                </a>
+              ) : (
+                <Link href={primary.href}>
+                  {primary.label} <ArrowRight aria-hidden />
+                </Link>
+              )}
             </Button>
             {/* A plain link to a place on this page moves keyboard focus there too. */}
             {secondary && (
@@ -74,7 +95,11 @@ export function DarkHero({
         )}
       </div>
       {/* Last, so the planet can't cover the screen before the content above arrives. Behind everything, after the stars. */}
+<<<<<<< HEAD
+      <Horizon className="-z-20 h-[calc(var(--rim)_+_4.6rem)]" />
+=======
       <Horizon className="-z-20 h-[18rem] sm:h-[24rem]" />
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
     </section>
   );
 }

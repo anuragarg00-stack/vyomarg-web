@@ -15,6 +15,9 @@ import { MARK, STACKED_WORD, WORD } from "./logo-paths";
  *               would make the words too small to read
  *   mark        "bd" alone, for the app icon and other small squares
  */
+<<<<<<< HEAD
+export function BrandLogo({ className, title = siteConfig.name }: { className?: string; title?: string }) {
+=======
 
 /** The words beside the mark: 2.2 times their size in the artwork, centred on the bowls of b and d. */
 const SIDE = { scale: 2.2, gap: 170, bowlTop: 156 };
@@ -41,6 +44,7 @@ export function BrandLogo({
   title?: string;
 }) {
   const box = LOGO_BOXES[variant];
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
   return (
     <svg
       viewBox={`0 0 ${box.w} ${Math.ceil(box.h)}`}
@@ -72,7 +76,13 @@ export function LogoLink({ className }: { className?: string }) {
         className,
       )}
     >
+<<<<<<< HEAD
+      {/* Smaller on phones, so the logo, the Book a call button and the menu
+          button share one row down to 320px wide. */}
+      <BrandLogo title="" className="h-8 sm:h-11 lg:h-[3.25rem]" />
+=======
       <BrandLogo variant="horizontal" title="" className="h-9 lg:h-10" />
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
     </Link>
   );
 }

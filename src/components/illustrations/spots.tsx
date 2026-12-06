@@ -61,17 +61,6 @@ function Lines({ x, y, widths, gap = 5, color = W, h = 2.5 }: { x: number; y: nu
   );
 }
 
-/** The rupee sign, drawn as strokes, centred near (x, y) for a coin of radius ~8. */
-function Rupee({ x, y, s = 1, color = W }: { x: number; y: number; s?: number; color?: string }) {
-  return (
-    <path
-      transform={`translate(${x} ${y}) scale(${s})`}
-      d="M-3.4-4.4h6.8M-3.4-1.6h6.8M-2-4.4a2.9 2.9 0 0 1 0 5.8h-1.4l5.2 4.4"
-      {...ln(color, 1.8 / s)}
-    />
-  );
-}
-
 function Check({ d, color = W, width = 3 }: { d: string; color?: string; width?: number }) {
   return <path d={d} {...ln(color, width)} />;
 }
@@ -89,41 +78,7 @@ export const SpotTeam: SpotIcon = ({ className }) => (
   </Svg>
 );
 
-export const SpotPerson: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="27" y="6" width="17" height="12" rx="4" fill={P} />
-    <rect x="31" y="10.8" width="9" height="2.4" rx="1.2" fill={D} />
-    <circle cx="22" cy="15" r="7" fill={D} {...cut} />
-    <path d="M7 43c0-8.8 6.7-15 15-15s15 6.2 15 15z" fill={D} {...cut} />
-    <path d="M17.5 29.5l4.5 6 4.5-6" {...ln(P, 2)} />
-    <rect x="18" y="34" width="8" height="7.5" rx="1.6" fill={R} {...cut} />
-    <rect x="20" y="36.5" width="4" height="1.6" rx=".8" fill={W} />
-  </Svg>
-);
-
 /* -------------------------------------------------------------- time & pay */
-
-export const SpotRupee: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <circle cx="29" cy="28" r="14" fill={P} />
-    <circle cx="21" cy="21" r="14" fill={R} {...cut} />
-    <Rupee x={21.6} y={21} s={1.55} />
-    <path d={sparkle(40, 9, 4.5)} fill={M} />
-  </Svg>
-);
-
-export const SpotReceipt: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <path
-      d="M9 8a2.5 2.5 0 0 1 2.5-2.5h18A2.5 2.5 0 0 1 32 8v33l-3.8-2.6-3.8 2.6-3.9-2.6-3.8 2.6-3.8-2.6L9 41z"
-      fill={D}
-    />
-    <Lines x={13} y={11.5} widths={[14, 9, 12]} />
-    <rect x="13" y="28" width="15" height="3.2" rx="1.6" fill={R} />
-    <circle cx="35" cy="33" r="8.5" fill={M} {...cut} />
-    <path d="M31.4 33l2.6 2.6 4.6-5" {...ln(D, 2.4)} />
-  </Svg>
-);
 
 export const SpotPin: SpotIcon = ({ className }) => (
   <Svg className={className}>
@@ -150,46 +105,6 @@ export const SpotChecklist: SpotIcon = ({ className }) => (
     <rect x="22" y="33.4" width="7" height="2.5" rx="1.25" fill={W} />
     <circle cx="38" cy="38" r="6.5" fill={R} {...cut} />
     <path d="M35.2 38l2 2 3.6-4" {...ln(W, 2)} />
-  </Svg>
-);
-
-export const SpotAuditLog: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="5" y="5" width="29" height="37" rx="3.5" fill={P} />
-    {[12, 19.5, 27].map((y, i) => (
-      <g key={y}>
-        <circle cx="10.5" cy={y + 1.2} r="2" fill={i === 0 ? R : D} />
-        <rect x="15" y={y} width={i === 2 ? 9 : 14} height="2.5" rx="1.25" fill={D} />
-      </g>
-    ))}
-    <circle cx="35" cy="34.5" r="9.5" fill={D} {...cut} />
-    <path d="M35 29.2v5.3l3.6 2.2" {...ln(W, 2.4)} />
-  </Svg>
-);
-
-export const SpotSheet: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="12" y="4" width="30" height="33" rx="3" fill={P} />
-    <rect x="5" y="9" width="30" height="34" rx="3" fill={D} {...cut} />
-    <rect x="9" y="13.5" width="22" height="4" rx="1.2" fill={R} />
-    {[9, 16.5, 24].map((x) =>
-      [20.5, 26.5, 32.5].map((y) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width="6.4" height="4" rx="1" fill={W} opacity={x === 9 ? 1 : 0.8} />
-      )),
-    )}
-    <circle cx="37" cy="37" r="8" fill={M} {...cut} />
-    <path d="M37 32.5v8M33.5 37.3l3.5 3.5 3.5-3.5" {...ln(D, 2.2)} />
-  </Svg>
-);
-
-export const SpotLedger: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="30" y="7.5" width="10" height="34" rx="2" fill={P} />
-    <rect x="8" y="4.5" width="28" height="39" rx="3.5" fill={D} {...cut} />
-    <rect x="14" y="11" width="16" height="9" rx="1.6" fill={W} />
-    <rect x="17" y="14.3" width="10" height="2.4" rx="1.2" fill={D} />
-    <rect x="8" y="30" width="28" height="3.4" fill={M} />
-    <path d="M26 43.5V36h6v7.5l-3-2.3z" fill={R} {...cut} />
   </Svg>
 );
 
@@ -230,24 +145,6 @@ export const SpotChart: SpotIcon = ({ className }) => (
   </Svg>
 );
 
-export const SpotPhone: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="9" y="4" width="21" height="40" rx="4.5" fill={D} />
-    <rect x="12" y="9" width="15" height="27" rx="1.8" fill={P} />
-    <rect x="16.5" y="5.8" width="6" height="1.6" rx=".8" fill={W} />
-    <circle cx="19.5" cy="40" r="1.7" fill={W} />
-    <Lines x={14.5} y={29} widths={[8]} color={D} />
-    <path
-      d="M27.5 13h12a4 4 0 0 1 4 4v5.5a4 4 0 0 1-4 4h-6l-5 5v-5h-1a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"
-      fill={R}
-      {...cut}
-    />
-    {[28.8, 33.3, 37.8].map((x) => (
-      <circle key={x} cx={x} cy="19.8" r="1.5" fill={W} />
-    ))}
-  </Svg>
-);
-
 export const SpotChat: SpotIcon = ({ className }) => (
   <Svg className={className}>
     <path d="M24 5h14a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-.5v5l-5.5-5H24a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z" fill={P} />
@@ -277,14 +174,6 @@ export const SpotMail: SpotIcon = ({ className }) => (
   </Svg>
 );
 
-export const SpotInbox: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="11" y="5" width="21" height="22" rx="2" fill={P} transform="rotate(-7 21 16)" />
-    <rect x="17" y="9" width="21" height="17" rx="2" fill={R} transform="rotate(6 27 17)" />
-    <path d="M5 24.5h12l2.5 4.5h9l2.5-4.5h12v14.5a3.5 3.5 0 0 1-3.5 3.5h-31A3.5 3.5 0 0 1 5 39z" fill={D} {...cut} />
-  </Svg>
-);
-
 /* ------------------------------------------------------------------ platform */
 
 export const SpotWorkflow: SpotIcon = ({ className }) => (
@@ -299,30 +188,6 @@ export const SpotWorkflow: SpotIcon = ({ className }) => (
   </Svg>
 );
 
-export const SpotDashboard: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="4" y="7" width="40" height="34" rx="4" fill={D} />
-    {[9, 13, 17].map((x) => (
-      <circle key={x} cx={x} cy="12" r="1.4" fill={W} />
-    ))}
-    <rect x="8" y="17" width="14" height="20" rx="2" fill={P} />
-    <rect x="11" y="28" width="3" height="6" rx="1" fill={D} />
-    <rect x="15.8" y="23" width="3" height="11" rx="1" fill={R} />
-    <rect x="25" y="17" width="15" height="7" rx="2" fill={W} />
-    <circle cx="32.5" cy="32.5" r="5.2" fill={M} />
-    <path d="M32.5 27.3a5.2 5.2 0 0 1 5.2 5.2h-5.2z" fill={R} />
-    <circle cx="32.5" cy="32.5" r="2" fill={D} />
-  </Svg>
-);
-
-export const SpotShield: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <path d="M24 3.5l17 6.4v12.3c0 10.4-7.3 18-17 21.8-9.7-3.8-17-11.4-17-21.8V9.9z" fill={D} />
-    <path d="M24 3.5l17 6.4v12.3c0 10.4-7.3 18-17 21.8z" fill={R} />
-    <path d="M16.5 23.5l5.2 5.2 9.8-10.4" {...ln(W, 3.4)} />
-  </Svg>
-);
-
 export const SpotPrivacy: SpotIcon = ({ className }) => (
   <Svg className={className}>
     <path d="M24 3.5l17 6.4v12.3c0 10.4-7.3 18-17 21.8-9.7-3.8-17-11.4-17-21.8V9.9z" fill={P} />
@@ -330,61 +195,6 @@ export const SpotPrivacy: SpotIcon = ({ className }) => (
     <path d="M14.5 33.5c0-5.6 4.3-9.6 9.5-9.6s9.5 4 9.5 9.6c-2.6 2.8-5.8 4.9-9.5 6.4-3.7-1.5-6.9-3.6-9.5-6.4z" fill={D} />
     <circle cx="38" cy="36.5" r="6.5" fill={R} {...cut} />
     <path d="M35.2 36.5l2 2 3.6-4" {...ln(W, 2)} />
-  </Svg>
-);
-
-export const SpotLock: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <path d="M14.5 21v-5.5a9.5 9.5 0 0 1 19 0V21" {...ln(P, 4.5)} />
-    <rect x="8" y="20" width="32" height="24" rx="4.5" fill={D} />
-    <circle cx="24" cy="29.5" r="3.4" fill={W} />
-    <rect x="22.6" y="30.5" width="2.8" height="7" rx="1.4" fill={W} />
-    <circle cx="39" cy="38.5" r="7" fill={R} {...cut} />
-    <circle cx="39" cy="36.2" r="2" fill={W} />
-    <path d="M35.6 42.2a3.4 3.4 0 0 1 6.8 0z" fill={W} />
-  </Svg>
-);
-
-export const SpotKey: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <g transform="rotate(-38 24 24)">
-      <rect x="19" y="21.5" width="27" height="5.5" rx="2.75" fill={D} />
-      <rect x="35" y="24" width="3.6" height="8.5" rx="1.2" fill={D} />
-      <rect x="40.5" y="24" width="3.6" height="6.5" rx="1.2" fill={D} />
-      <circle cx="13" cy="24.25" r="10" fill={D} {...cut} />
-      <circle cx="13" cy="24.25" r="5.2" fill={R} />
-      <circle cx="11.3" cy="24.25" r="2" fill={W} />
-    </g>
-    <path d={sparkle(40, 36, 4.5)} fill={M} />
-  </Svg>
-);
-
-export const SpotIdLock: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="3.5" y="8" width="35" height="25" rx="3.5" fill={P} />
-    <rect x="8" y="13" width="9.5" height="9.5" rx="1.6" fill={R} />
-    <Lines x={21} y={14} widths={[13, 9]} color={D} />
-    {[9.5, 13.8, 18.1, 22.4].map((x) => (
-      <circle key={x} cx={x} cy="28" r="1.5" fill={D} />
-    ))}
-    <path d="M30.5 31.5v-3.5a5 5 0 0 1 10 0v3.5" {...ln(B, 6.5)} />
-    <path d="M30.5 31.5v-3.5a5 5 0 0 1 10 0v3.5" {...ln(D, 2.8)} />
-    <rect x="27" y="30.5" width="17" height="13.5" rx="3" fill={D} {...cut} />
-    <circle cx="35.5" cy="36" r="1.9" fill={W} />
-    <rect x="34.7" y="36.4" width="1.6" height="3.6" rx=".8" fill={W} />
-  </Svg>
-);
-
-export const SpotVault: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="9.5" y="38" width="6" height="5.5" rx="1.4" fill={D} />
-    <rect x="32.5" y="38" width="6" height="5.5" rx="1.4" fill={D} />
-    <rect x="5" y="5" width="38" height="35" rx="4.5" fill={D} />
-    <rect x="9.5" y="9.5" width="29" height="26" rx="2.6" fill={P} />
-    <circle cx="23" cy="22.5" r="7.5" fill={R} />
-    <circle cx="23" cy="22.5" r="2.6" fill={W} />
-    <path d="M23 15v2.2M23 27.8V30M15.5 22.5h2.2M28.3 22.5h2.2" {...ln(W, 1.6)} />
-    <rect x="33" y="17" width="2.6" height="11" rx="1.3" fill={D} />
   </Svg>
 );
 
@@ -397,16 +207,6 @@ export const SpotLaptop: SpotIcon = ({ className }) => (
     <path d="M3.5 33h41l-1.8 5a2.4 2.4 0 0 1-2.3 1.6H7.6A2.4 2.4 0 0 1 5.3 38z" fill={D} {...cut} />
     <rect x="20" y="33" width="8" height="2" rx="1" fill={W} />
     <path d="M38 22.5l5.5 2.6-2.6 5.5-5.5-2.6z" fill={M} {...cut} />
-  </Svg>
-);
-
-export const SpotDatabase: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <path d="M8 10v27c0 3 7.2 5.5 16 5.5S40 40 40 37V10c0 3-7.2 5.5-16 5.5S8 13 8 10z" fill={D} />
-    <ellipse cx="24" cy="10" rx="16" ry="5.5" fill={P} />
-    <path d="M8 19.5c0 3 7.2 5.5 16 5.5s16-2.5 16-5.5M8 28.5c0 3 7.2 5.5 16 5.5s16-2.5 16-5.5" {...ln(B, 2)} />
-    <circle cx="13.5" cy="25.5" r="1.6" fill={R} />
-    <circle cx="13.5" cy="34.5" r="1.6" fill={M} />
   </Svg>
 );
 
@@ -461,24 +261,6 @@ export const SpotSearch: SpotIcon = ({ className }) => (
   </Svg>
 );
 
-/** Three sliders, each set somewhere different. */
-export const SpotFilter: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="12" y="4" width="32" height="32" rx="5" fill={P} />
-    <rect x="4" y="9" width="34" height="34" rx="5" fill={D} {...cut} />
-    {[
-      [17, 15.5, M],
-      [26, 27, R],
-      [35, 19, F],
-    ].map(([y, x, c]) => (
-      <g key={y as number}>
-        <rect x="10" y={(y as number) - 1.2} width="22" height="2.4" rx="1.2" fill={W} opacity=".8" />
-        <circle cx={x as number} cy={y as number} r="3.6" fill={c as string} stroke={D} strokeWidth="2" />
-      </g>
-    ))}
-  </Svg>
-);
-
 /** A 0–100 dial, reading high. */
 export const SpotGauge: SpotIcon = ({ className }) => (
   <Svg className={className}>
@@ -489,50 +271,6 @@ export const SpotGauge: SpotIcon = ({ className }) => (
     <circle cx="24" cy="34" r="5" fill={D} {...cut} />
     <circle cx="24" cy="34" r="1.7" fill={M} />
     <path d={sparkle(41.5, 8.5, 4.8)} fill={M} />
-  </Svg>
-);
-
-/** A contact opening up for one credit. */
-export const SpotUnlock: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <path d="M13 22v-7a8.5 8.5 0 0 1 16.4-3.2" {...ln(P, 4.6)} />
-    <rect x="6" y="20.5" width="30" height="23" rx="4.6" fill={D} />
-    <circle cx="19" cy="29.6" r="3.2" fill={W} />
-    <rect x="17.7" y="30.5" width="2.6" height="7" rx="1.3" fill={W} />
-    <circle cx="36.5" cy="19" r="8.5" fill={M} {...cut} />
-    <path d="M35 16.4l2.2-1.6v8.6" {...ln(D, 2.6)} />
-    <path d={sparkle(42, 37.5, 4)} fill={F} />
-  </Svg>
-);
-
-/** A number with its middle digits hidden. */
-export const SpotMask: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="9" y="6" width="33" height="20" rx="4.5" fill={P} transform="rotate(7 25 16)" />
-    <rect x="3.5" y="15" width="41" height="20" rx="5" fill={D} {...cut} />
-    <rect x="8.5" y="21" width="2.8" height="8" rx="1.4" fill={W} />
-    <rect x="13" y="21" width="2.8" height="8" rx="1.4" fill={W} />
-    {[20, 24.6, 29.2].map((x) => (
-      <circle key={x} cx={x} cy="25" r="1.6" fill={M} />
-    ))}
-    <rect x="33" y="21" width="2.8" height="8" rx="1.4" fill={W} />
-    <rect x="37.5" y="21" width="2.8" height="8" rx="1.4" fill={W} />
-    <circle cx="37" cy="38" r="6.4" fill={R} {...cut} />
-    <path d="M34.8 37.6v-1.2a2.2 2.2 0 0 1 4.4 0v1.2" {...ln(W, 1.6)} />
-    <rect x="33.8" y="37.2" width="6.4" height="4.2" rx="1.2" fill={W} />
-  </Svg>
-);
-
-/** A number someone has reported. */
-export const SpotFlag: SpotIcon = ({ className }) => (
-  <Svg className={className}>
-    <rect x="5" y="5" width="21" height="38" rx="4.5" fill={D} />
-    <rect x="8.3" y="10" width="14.4" height="24" rx="1.8" fill={P} />
-    <Lines x={11} y={14.5} widths={[9, 6, 9]} color={D} gap={5.4} h={2.4} />
-    <circle cx="15.5" cy="38.6" r="1.7" fill={W} />
-    <path d="M30 12v31" {...ln(B, 7)} />
-    <path d="M30 12v31" {...ln(D, 3)} />
-    <path d="M30.5 12.5c4-2.6 7.4 1.6 13 -.6v13c-5.6 2.2-9-2-13 .6z" fill={F} {...cut} />
   </Svg>
 );
 
@@ -621,40 +359,154 @@ export const SpotBrowser: SpotIcon = ({ className }) => (
   </Svg>
 );
 
-/** A loyalty reward. */
-export const SpotGift: SpotIcon = ({ className }) => (
+/* ------------------------------------------------------------ the agency */
+
+/** Digital marketing: a megaphone. */
+export const SpotMegaphone: SpotIcon = ({ className }) => (
   <Svg className={className}>
-    <path d="M24 15c-3-8-13-8-12-2 .6 2.6 6 3.2 12 2zM24 15c3-8 13-8 12-2-.6 2.6-6 3.2-12 2z" fill="none" stroke={F} strokeWidth="3" strokeLinejoin="round" />
-    <rect x="8" y="22" width="32" height="21.5" rx="3" fill={D} />
-    <rect x="5" y="14.5" width="38" height="10" rx="2.8" fill={R} {...cut} />
-    <rect x="20.5" y="14.5" width="7" height="29" fill={M} />
-    <path d={sparkle(42, 7.5, 4)} fill={M} />
+    <rect x="9.5" y="26" width="7" height="14" rx="2.5" fill={P} transform="rotate(-12 13 33)" />
+    <path d="M8 18.5h6.5L31 9.5v27l-16.5-9H8a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3z" fill={D} {...cut} />
+    <rect x="29" y="7.5" width="5" height="31" rx="2.5" fill={R} {...cut} />
+    <path d="M38 17.5c1.9 1.4 3 3.4 3 5.5s-1.1 4.1-3 5.5" {...ln(R, 3)} />
+    <path d="M41.5 12.5c3.2 2.6 5 6.4 5 10.5s-1.8 7.9-5 10.5" {...ln(P, 3)} />
+    <path d={sparkle(42, 41, 4.2)} fill={M} />
   </Svg>
 );
 
-/** Two copies becoming one. */
-export const SpotMerge: SpotIcon = ({ className }) => (
+/** Branding and creative: a palette. */
+export const SpotPalette: SpotIcon = ({ className }) => (
   <Svg className={className}>
-    <rect x="4" y="5" width="22" height="28" rx="3.5" fill={P} transform="rotate(-7 15 19)" />
-    <rect x="14" y="10" width="24" height="31" rx="3.5" fill={D} {...cut} />
-    <Lines x={18.5} y={16.5} widths={[14, 15, 9]} />
+    <path
+      d="M23 5C11.6 5 3.5 12.8 3.5 23S11.4 42 21.5 42c3 0 4.6-1.6 4.6-3.8 0-2.5-2.2-3.4-2.2-5.7 0-2.1 1.7-3.6 3.8-3.6H33c5.6 0 9.8-3.6 9.8-9.4C42.8 11.4 34.3 5 23 5z"
+      fill={P}
+    />
+    <circle cx="12.5" cy="21" r="3.6" fill={D} />
+    <circle cx="20" cy="12.8" r="3.6" fill={R} />
+    <circle cx="30.5" cy="13.5" r="3.6" fill={M} />
+    <circle cx="13.5" cy="31" r="3.6" fill={F} />
+    <path d="M30 43L44.5 28.5" {...ln(B, 8)} />
+    <path d="M30 43L44.5 28.5" {...ln(D, 4)} />
+    <path d="M41.6 31.4L44.5 28.5" {...ln(W, 4)} />
+  </Svg>
+);
+
+/** AI and automation: a chip with a spark in it. */
+export const SpotChip: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    {[17, 24, 31].map((v) => (
+      <g key={v}>
+        <path d={`M${v} 5v6M${v} 37v6M5 ${v}h6M37 ${v}h6`} {...ln(P, 3)} />
+      </g>
+    ))}
+    <rect x="10" y="10" width="28" height="28" rx="6" fill={D} />
+    <rect x="15.5" y="15.5" width="17" height="17" rx="3.5" fill={R} />
+    <path d={sparkle(24, 24, 6.2)} fill={W} />
+    <path d={sparkle(41, 8, 5)} fill={M} {...cut} />
+  </Svg>
+);
+
+/** Real estate: a house. */
+export const SpotHouse: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="M9 21.5v18a2.5 2.5 0 0 0 2.5 2.5h23a2.5 2.5 0 0 0 2.5-2.5v-18L23 9z" fill={P} />
+    <path d="M4.5 23L23 7.5 41.5 23" {...ln(D, 4)} />
+    <rect x="18.5" y="28" width="9" height="14" rx="1.5" fill={D} />
+    <rect x="12.5" y="24" width="6" height="6" rx="1.2" fill={W} />
+    <path d="M31 4.5v8" {...ln(D, 4)} />
+    <circle cx="38" cy="36" r="7.5" fill={R} {...cut} />
+    <circle cx="38" cy="34.6" r="2.4" fill={W} />
+    <path d="M38 37v4.5" {...ln(W, 2.2)} />
+  </Svg>
+);
+
+/** Healthcare clinics: a cross and a heartbeat. */
+export const SpotClinic: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    <rect x="4" y="10" width="31" height="32" rx="5" fill={P} />
+    <path d="M8.5 28h6l3-6.5 4.5 12 3.5-7.5h6" {...ln(D, 2.8)} />
+    <circle cx="35.5" cy="13" r="9" fill={R} {...cut} />
+    <path d="M35.5 8.5v9M31 13h9" {...ln(W, 3)} />
+    <path d={sparkle(40, 38, 4.5)} fill={M} />
+  </Svg>
+);
+
+/** Booking a call: a calendar with a time. */
+export const SpotCalendar: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    <rect x="4" y="9" width="34" height="32" rx="4" fill={P} />
+    <path d="M4 13a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v5H4z" fill={D} />
+    <path d="M12 5.5v7M30 5.5v7" {...ln(D, 3)} />
+    {[
+      [9, 23],
+      [16, 23],
+      [23, 23],
+      [9, 30],
+      [16, 30],
+    ].map(([x, y]) => (
+      <rect key={`${x}-${y}`} x={x} y={y} width="4.5" height="4" rx="1.2" fill={D} />
+    ))}
+    <rect x="23" y="29.5" width="6.5" height="5" rx="1.4" fill={R} />
     <circle cx="37" cy="36" r="8" fill={M} {...cut} />
-    <path d="M33.5 36l2.5 2.5 4.5-5" {...ln(D, 2.5)} />
-    <circle cx="9" cy="39" r="2.6" fill={F} />
+    <path d="M37 32v4.4l2.8 2" {...ln(D, 2.4)} />
   </Svg>
 );
 
-/** Messy rows put right. */
-export const SpotWand: SpotIcon = ({ className }) => (
+/** Ads that waste money: a falling line and coins. */
+export const SpotCoins: SpotIcon = ({ className }) => (
   <Svg className={className}>
-    <rect x="4" y="7" width="28" height="36" rx="4" fill={P} />
-    <Lines x={9} y={14} widths={[17, 12, 16, 9]} color={D} gap={6} />
-    <path d="M22 41L38.5 18" {...ln(B, 9)} />
-    <path d="M22 41L38.5 18" {...ln(D, 4.6)} />
-    <path d="M35.6 22L38.5 18" {...ln(W, 4.6)} />
-    <path d={sparkle(40, 10.5, 6.2)} fill={M} {...cut} />
-    <path d={sparkle(30, 7, 3)} fill={F} />
-    <path d={sparkle(43.5, 25, 2.8)} fill={R} />
+    <rect x="4" y="6" width="30" height="27" rx="4" fill={P} />
+    <path d="M9 12.5l7 7.5 5-4 7.5 8.5" {...ln(D, 3)} />
+    <path d="M28.8 18.5v6.2h-6.2" {...ln(D, 3)} />
+    <path d="M25 33.5v6c0 2 4.5 3.6 10 3.6s10-1.6 10-3.6v-6" fill={M} {...cut} />
+    <path d="M25 37c0 2 4.5 3.6 10 3.6S45 39 45 37" {...ln(D, 1.6)} />
+    <ellipse cx="35" cy="33.5" rx="10" ry="3.6" fill={M} stroke={D} strokeWidth="1.6" />
+    <circle cx="9" cy="40" r="2.6" fill={F} />
+  </Svg>
+);
+
+/** Sales training and the fractional head: a handshake made of two arcs. */
+export const SpotHandshake: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="M3 17l9-4 9 4-8 13-10-4z" fill={P} />
+    <path d="M45 17l-9-4-9 4 8 13 10-4z" fill={D} />
+    <path d="M14 26.5l7.5-8.5 6 3.5 6.5-3 2.5 6-9.5 10.5a3 3 0 0 1-4.3.2L14 26.5z" fill={R} {...cut} />
+    <path d="M20.5 30.5l4 4M24 27.5l4 4" {...ln(W, 2)} />
+    <path d={sparkle(24, 8, 4.6)} fill={M} />
+  </Svg>
+);
+
+/* --------------------------------------------------------- restored */
+
+export const SpotBook: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="M3.5 13v25a2 2 0 0 0 2 2H20a4 4 0 0 1 4 2.5 4 4 0 0 1 4-2.5h14.5a2 2 0 0 0 2-2V13z" fill={D} />
+    <path d="M7 9h11c3.3 0 6 2 6 4.5v24.5c0-1.7-2.7-3-6-3H7z" fill={P} />
+    <path d="M41 9H30c-3.3 0-6 2-6 4.5v24.5c0-1.7 2.7-3 6-3h11z" fill={W} />
+    <Lines x={10} y={15} widths={[10, 8, 10]} color={D} h={2.2} />
+    <Lines x={28.5} y={21} widths={[9, 7]} color={D} h={2.2} />
+    <path d="M34 9v10.5l2.8-2.2 2.8 2.2V9z" fill={R} />
+  </Svg>
+);
+
+export const SpotGrowth: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    <rect x="3.5" y="31" width="12" height="13" rx="2" fill={P} />
+    <rect x="18" y="23" width="12" height="21" rx="2" fill={R} />
+    <rect x="32.5" y="14.5" width="12" height="29.5" rx="2" fill={D} />
+    <path d="M36 14.5V3.5" {...ln(D, 2)} />
+    <path d="M36 3.8h8.5l-2.6 3.2 2.6 3.2H36z" fill={M} />
+    <path d={sparkle(9.5, 21, 3.6)} fill={M} />
+  </Svg>
+);
+
+export const SpotRecruit: SpotIcon = ({ className }) => (
+  <Svg className={className}>
+    <rect x="4" y="7" width="19" height="25" rx="3" fill={P} transform="rotate(-7 13 19)" />
+    <Lines x={8} y={13} widths={[9, 6]} color={D} gap={5} h={2.2} />
+    <circle cx="27" cy="17" r="6.5" fill={D} {...cut} />
+    <path d="M15 42c0-7.2 5.4-12.5 12-12.5S39 34.8 39 42z" fill={D} {...cut} />
+    <circle cx="37.5" cy="34.5" r="7" fill={R} {...cut} />
+    <path d="M37.5 31.3v6.4M34.3 34.5h6.4" {...ln(W, 2.2)} />
   </Svg>
 );
 

@@ -9,8 +9,13 @@ export type MenuItem = {
 };
 
 export type SiteMenus = {
-  product: MenuItem[];
-  features: MenuItem[];
+  services: MenuItem[];
   solutions: MenuItem[];
+  industries: MenuItem[];
   company: MenuItem[];
+  /** Each menu's overview page ("All services"), linked after its own pages. */
+  overviews: { services: MenuItem; solutions: MenuItem; industries: MenuItem };
+  /** Links that sit in the bar on their own: Our Work and Insights. */
+  top: MenuItem[];
+  book: MenuItem;
 };

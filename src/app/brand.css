@@ -1,4 +1,110 @@
 /* ═══════════════════════════════════════════════════════════════════════════
+<<<<<<< HEAD
+   Vyomarg: brand colours.
+
+   Everything that makes this site look like Vyomarg is in this file. The
+   components only use the role names below (night, brand, mist, gold, blush,
+   spark), so a different palette is a change to this file alone.
+
+     Prussian Blue    #050A30  night-950   the night sky, and text
+     Royal Blue       #366FE1  brand-500   buttons and links
+     Baby Blue Ice    #95B3EF  mist-400    lines, and text on dark
+     Alice Blue       #EDF2FC  mist-100    page tints and panels
+     Sunlit Clay      #E5B769  gold-400    the highlight: the main button on dark
+     Peach Fuzz       #FFD0BD  blush-200   warm panels
+     Hot Fuchsia      #FF324D  spark-500   the spark: small, one hit per view
+
+   Small white text on Hot Fuchsia is too faint (3.6:1): use spark-600 or darker.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── night: Prussian Blue #050A30 ────────────────────────────────── */
+  --color-night-25: #f7f8fb;
+  --color-night-50: #eef1f6;
+  --color-night-100: #dde2ec;
+  --color-night-200: #bdc5d7;
+  --color-night-300: #929fba;
+  --color-night-400: #5a6b8e;
+  --color-night-500: #485a82;
+  --color-night-600: #2e416d;
+  --color-night-700: #1e3261;
+  --color-night-800: #0f2152;
+  --color-night-900: #061542;
+  --color-night-950: #050a30;
+
+  /* ── brand: Royal Blue #366FE1 ───────────────────────────────────── */
+  --color-brand-25: #f7faff;
+  --color-brand-50: #edf3ff;
+  --color-brand-100: #d9e7ff;
+  --color-brand-200: #bbd3fe;
+  --color-brand-300: #93b9fe;
+  --color-brand-400: #5f95fe;
+  --color-brand-500: #366fe1;
+  --color-brand-600: #2159c9;
+  --color-brand-700: #1546aa;
+  --color-brand-800: #0c3589;
+  --color-brand-900: #052566;
+  --color-brand-950: #011342;
+
+  /* ── mist: Baby Blue Ice #95B3EF / Alice Blue #EDF2FC ────────────── */
+  --color-mist-25: #fafcff;
+  --color-mist-50: #f5f8fe;
+  --color-mist-100: #edf2fc;
+  --color-mist-200: #dde6f7;
+  --color-mist-300: #c2d3f4;
+  --color-mist-400: #95b3ef;
+  --color-mist-500: #7393d4;
+  --color-mist-600: #5a78b6;
+  --color-mist-700: #455f97;
+  --color-mist-800: #324876;
+  --color-mist-900: #203155;
+  --color-mist-950: #0d1931;
+
+  /* ── gold: Sunlit Clay #E5B769 ───────────────────────────────────── */
+  --color-gold-25: #fff9f1;
+  --color-gold-50: #fff3e0;
+  --color-gold-100: #fee8c5;
+  --color-gold-200: #fbd9a2;
+  --color-gold-300: #f3ca86;
+  --color-gold-400: #e5b769;
+  --color-gold-500: #d69d4d;
+  --color-gold-600: #b77d36;
+  --color-gold-700: #956029;
+  --color-gold-800: #734720;
+  --color-gold-900: #56341a;
+  --color-gold-950: #2f190a;
+
+  /* ── blush: Peach Fuzz #FFD0BD ───────────────────────────────────── */
+  --color-blush-25: #fffaf8;
+  --color-blush-50: #fff3ee;
+  --color-blush-100: #ffe7dd;
+  --color-blush-200: #ffd0bd;
+  --color-blush-300: #feba9f;
+  --color-blush-400: #f59c79;
+  --color-blush-500: #e07c56;
+  --color-blush-600: #bc5f3d;
+  --color-blush-700: #98492e;
+  --color-blush-800: #753722;
+  --color-blush-900: #57291a;
+  --color-blush-950: #2f140b;
+
+  /* ── spark: Hot Fuchsia #FF324D ──────────────────────────────────── */
+  --color-spark-25: #fff8f8;
+  --color-spark-50: #fff1f0;
+  --color-spark-100: #ffe3e2;
+  --color-spark-200: #ffccca;
+  --color-spark-300: #feadac;
+  --color-spark-400: #fd8182;
+  --color-spark-500: #ff324d;
+  --color-spark-600: #d90f38;
+  --color-spark-700: #b1052b;
+  --color-spark-800: #8a001e;
+  --color-spark-900: #620013;
+  --color-spark-950: #390006;
+
+  --color-sky-high: #071250; /* the top of the sky, a shade lighter */
+  --color-sky-glow: #1546aa; /* the light overhead */
+=======
    Business Data: brand colours.
 
    Everything that makes this site look like Business Data is in this file. The
@@ -109,4 +215,5 @@
   --color-sky-glow: #5b37a8; /* the light overhead */
 
   /* The browser's own bar on phones (layout.tsx reads siteConfig.themeColor). */
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 }

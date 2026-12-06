@@ -9,11 +9,13 @@ import { useShown } from "./useShown";
 /** Fades and lifts its children into place the first time they scroll into view. */
 export function Reveal({
   children,
+  id,
   className,
   delay = 0,
   y = 24,
 }: {
   children: React.ReactNode;
+  id?: string;
   className?: string;
   /** In seconds. */
   delay?: number;
@@ -24,6 +26,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
+      id={id}
       data-reveal=""
       className={className}
       style={{ "--delay": `${delay}s`, "--rise": `${y}px` } as React.CSSProperties}
@@ -40,12 +43,14 @@ export function Reveal({
  */
 export function Rise({
   children,
+  id,
   className,
   delay = 0,
   y = 16,
   fade = true,
 }: {
   children: React.ReactNode;
+  id?: string;
   className?: string;
   delay?: number;
   y?: number;
@@ -53,6 +58,7 @@ export function Rise({
 }) {
   return (
     <div
+      id={id}
       className={cn(fade ? "animate-rise" : "animate-lift", className)}
       style={{ "--delay": `${delay}s`, "--rise": `${y}px` } as React.CSSProperties}
     >

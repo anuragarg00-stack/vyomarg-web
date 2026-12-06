@@ -14,6 +14,17 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+<<<<<<< HEAD
+/** "A", "A and B", "A, B and C". */
+export function listText(items: readonly string[], conjunction: "and" | "or" = "and"): string {
+  if (items.length < 2) return items.join("");
+  return `${items.slice(0, -1).join(", ")} ${conjunction} ${items.at(-1)}`;
+}
+
+/** An ISO date as "6 December 2026". */
+export function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+=======
 /** A number grouped the Indian way, with up to two decimals: 1234567 → "12,34,567", 0.5 → "0.5". */
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(value);
@@ -28,4 +39,5 @@ export function formatINR(value: number): string {
 /** "1 credit" or "2 credits". */
 export function credits(n: number): string {
   return `${formatNumber(n)} credit${n === 1 ? "" : "s"}`;
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 }

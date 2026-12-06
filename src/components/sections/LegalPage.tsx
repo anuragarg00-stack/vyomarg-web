@@ -2,8 +2,24 @@ import { TriangleAlert } from "lucide-react";
 import Link from "next/link";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { bookingProvider, siteConfig } from "@/lib/site";
 
-export type LegalSection = { heading: string; paragraphs?: React.ReactNode[]; list?: React.ReactNode[]; after?: React.ReactNode };
+/**
+ * The companies behind the booking calendars (general calls and the Free
+ * Growth Audit), each named once: ["Calendly"], say. Empty when no calendar
+ * is set up.
+ */
+export const calendarProviders: string[] = [
+  ...new Set([siteConfig.bookingUrl, siteConfig.auditBookingUrl].filter(Boolean).map((url) => bookingProvider(url))),
+];
+
+export type LegalSection = {
+  heading: string;
+  paragraphs?: React.ReactNode[];
+  list?: React.ReactNode[];
+  /** Text after the list: one paragraph, or an array of paragraphs. */
+  after?: React.ReactNode;
+};
 
 /** A link inside legal text. */
 export function LegalLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -42,7 +58,7 @@ export function LegalPage({
             <TriangleAlert aria-hidden />
             <AlertTitle>Draft, awaiting legal review</AlertTitle>
             <AlertDescription>
-              This page describes how the product works today. It is not yet a final legal document.
+              This page describes how this website and our services work today. It is not yet a final legal document.
             </AlertDescription>
           </Alert>
         )}
@@ -62,7 +78,11 @@ export function LegalPage({
                 ))}
               </ul>
             )}
-            {s.after && <p className={paragraph}>{s.after}</p>}
+            {(Array.isArray(s.after) ? s.after : s.after ? [s.after] : []).map((p, i) => (
+              <p key={`after-${i}`} className={paragraph}>
+                {p}
+              </p>
+            ))}
           </section>
         ))}
       </div>

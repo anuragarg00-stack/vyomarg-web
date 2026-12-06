@@ -22,7 +22,7 @@ export function PageHero({
   eyebrowIcon,
   title,
   lead,
-  primary = { label: "Start free", href: "/signup" },
+  primary = { label: "Book a call", href: "/book" },
   secondary,
   layout = "center",
   tone = "mist",
@@ -57,22 +57,37 @@ export function PageHero({
       </Rise>
       {lead && (
         <Rise delay={0.1}>
+<<<<<<< HEAD
+          <p className={cn("mt-6 text-lead text-night-600", centred && "mx-auto max-w-2xl text-balance")}>{lead}</p>
+=======
           <p className={cn("mt-6 text-lead text-night-600", centred && "mx-auto max-w-2xl")}>{lead}</p>
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         </Rise>
       )}
       {(primary || secondary) && (
         <Rise delay={0.15}>
           <div className={cn("mt-9 flex flex-col gap-3 sm:flex-row sm:items-center", centred && "justify-center")}>
+            {/* A plain link to a place on this page moves keyboard focus there too. */}
             {primary && (
               <Button asChild size="lg">
-                <Link href={primary.href}>
-                  {primary.label} <ArrowRight aria-hidden />
-                </Link>
+                {primary.href.startsWith("#") ? (
+                  <a href={primary.href}>
+                    {primary.label} <ArrowRight aria-hidden />
+                  </a>
+                ) : (
+                  <Link href={primary.href}>
+                    {primary.label} <ArrowRight aria-hidden />
+                  </Link>
+                )}
               </Button>
             )}
             {secondary && (
               <Button asChild size="lg" variant="outline">
-                <Link href={secondary.href}>{secondary.label}</Link>
+                {secondary.href.startsWith("#") ? (
+                  <a href={secondary.href}>{secondary.label}</a>
+                ) : (
+                  <Link href={secondary.href}>{secondary.label}</Link>
+                )}
               </Button>
             )}
           </div>

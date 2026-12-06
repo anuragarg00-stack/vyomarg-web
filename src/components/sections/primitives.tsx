@@ -25,7 +25,11 @@ export function Eyebrow({
   return (
     <span
       className={cn(
+<<<<<<< HEAD
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-semibold text-balance",
+=======
         "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-semibold",
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         tone === "light" && "bg-brand-100 text-brand-800",
         tone === "gold" && "bg-gold-100 text-gold-900",
         tone === "blush" && "bg-blush-100 text-blush-900",
@@ -84,7 +88,11 @@ export function SectionHeading({
       <Tag id={id} className={cn("font-display text-display-2 font-bold", dark ? "text-white" : "text-night-950")}>
         {title}
       </Tag>
+<<<<<<< HEAD
+      {lead && <p className={cn("text-lead", align === "center" && "text-balance", dark ? "text-white/75" : "text-night-600")}>{lead}</p>}
+=======
       {lead && <p className={cn("text-lead", dark ? "text-white/75" : "text-night-600")}>{lead}</p>}
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
     </Reveal>
   );
 }
@@ -146,6 +154,8 @@ export function ArrowLink({
     </Link>
   );
 }
+<<<<<<< HEAD
+=======
 
 const PANEL_TONE = {
   mist: "bg-mist-100 border-mist-200",
@@ -181,3 +191,4 @@ export function SampleNote({ tone = "light", className }: { tone?: "light" | "da
     </p>
   );
 }
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830

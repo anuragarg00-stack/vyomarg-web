@@ -1,73 +1,158 @@
 import type { SpotIcon, SpotTone } from "@/components/illustrations/spots";
-import type { Scores } from "@/lib/demo/recommend";
-
-import type { CropName, ScreenName } from "./screens";
-
-/** The picture beside a block of text, rendered by components/product/Visual.tsx. */
-export type Visual =
-  /** A whole screen in a window. */
-  | { kind: "screen"; name: ScreenName }
-  /** A readable close-up of one part of a screen. */
-  | { kind: "crop"; name: CropName }
-  /** A locked record beside an unlocked one. */
-  | { kind: "before-after" }
-  /** The columns of an export, as a small sheet. */
-  | { kind: "export-sheet" }
-  /** The sample companies that score highest on `sort`, with all four scores. */
-  | { kind: "score-table"; sort: keyof Scores };
 
 /** A heading whose last words are emphasised. HeadlineText draws it. */
 export type Headline = { text: string; emph: string };
 
 export type Faq = { q: string; a: string };
 
-export type Block = {
-  eyebrow: string;
-  title: string;
-  body: string;
-  points: string[];
-  visual: Visual;
-};
+/** A short titled paragraph: a card, a step or a list item with a body. */
+export type Point = { title: string; body: string };
 
-export type Highlight = { icon: SpotIcon; title: string; body: string };
+export type Tone = Exclude<SpotTone, "white">;
 
-export type Feature = {
-  slug: string;
+export type ServiceSlug =
+  | "lead-generation"
+  | "digital-marketing"
+  | "branding-creative"
+  | "sales-growth"
+  | "web-app-development"
+  | "ai-automation"
+  | "dedicated-teams";
+
+export type SolutionSlug =
+  | "more-leads"
+  | "stalled-sales"
+  | "website-conversion"
+  | "ad-spend"
+  | "build-software"
+  | "use-ai"
+  | "team-without-hiring";
+
+export type IndustrySlug =
+  | "saas-tech"
+  | "ecommerce-d2c"
+  | "professional-services"
+  | "real-estate"
+  | "healthcare-clinics"
+  | "manufacturing-b2b";
+
+export type PackageSlug =
+  | "growth-audit"
+  | "lead-engine"
+  | "growth-marketing"
+  | "website-launch"
+  | "mvp"
+  | "ai-starter"
+  | "dedicated-team";
+
+/** One service pillar: its page at /services/[slug]. */
+export type Service = {
+  slug: ServiceSlug;
+  /** "Lead Generation": menus, cards and the page's eyebrow. */
   name: string;
-  /** The name as it reads in the middle of a sentence. */
+  /** "lead generation": the name in the middle of a sentence. */
   inText: string;
-  /** One line, for menus and cards. */
+  /** One line for menus and cards: the outcome, not the activity. */
   short: string;
   icon: SpotIcon;
-  tone: Exclude<SpotTone, "white">;
+  tone: Tone;
   headline: Headline;
+  /** The hero's lead paragraph: one or two sentences. */
   intro: string;
-  hero: Visual;
-  whatIs: { title: string; body: string[] };
-  blocks: Block[];
-  highlights: Highlight[];
+  /** The problem it solves, in the client's terms. */
+  problem: { title: string; body: string[] };
+  /** What's included: one entry per sub-service in the plan, in its order. */
+  included: Point[];
+  /** Discover, Plan, Build or Launch, Optimise: tailored to this service. */
+  process: Point[];
+  /** Platforms named in the plan for this service. null when the plan names none. */
+  tools: { intro: string; items: string[] } | null;
+  /** What the client receives and keeps. */
+  deliverables: string[];
+  timeline: { title: string; body: string };
+  /** The packages shown in the page's price section, in order: at least one. */
+  packages: [PackageSlug, ...PackageSlug[]];
   faqs: Faq[];
-  related: string[];
+  /** Pain points this service answers. */
+  solutions: SolutionSlug[];
   seoTitle: string;
   seoDescription: string;
 };
 
+/** One pain point: its page at /solutions/[slug]. */
 export type Solution = {
-  slug: string;
-  /** "ERP and software vendors": who it is for. */
+  slug: SolutionSlug;
+  /** The client's words, as in the plan: "I'm not getting enough leads". */
+  quote: string;
+  /** "Not enough leads": menus and cards. */
   name: string;
   short: string;
   icon: SpotIcon;
+  tone: Tone;
   headline: Headline;
   intro: string;
-  /** How this audience would set up the Leads screen. */
-  recipe: { label: string; value: string }[];
-  hero: Visual;
-  problems: Highlight[];
-  blocks: (Block & { feature: string })[];
-  /** Something this audience should know before relying on the data. */
-  note: { title: string; body: string };
-  features: string[];
+  problem: { title: string; body: string[] };
+  /** Why it happens: three or four causes. */
+  causes: Point[];
+  /** How Vyomarg fixes it: three or four steps, each tied to a service. */
+  approach: (Point & { service: ServiceSlug })[];
+  package: PackageSlug;
+  faqs: Faq[];
   seoTitle: string;
   seoDescription: string;
+};
+
+/** One industry: its page at /industries/[slug]. */
+export type Industry = {
+  slug: IndustrySlug;
+  name: string;
+  inText: string;
+  short: string;
+  icon: SpotIcon;
+  tone: Tone;
+  headline: Headline;
+  intro: string;
+  /** What makes growth hard in this sector: three points. */
+  challenges: Point[];
+  /** Where we help: three or four, each tied to a service. */
+  help: (Point & { service: ServiceSlug })[];
+  solutions: SolutionSlug[];
+  faqs: Faq[];
+  seoTitle: string;
+  seoDescription: string;
+};
+
+/** A package. Its starting price, if any, is set in site.ts. */
+export type Package = {
+  slug: PackageSlug;
+  name: string;
+  /** The plan's one-line description. */
+  summary: string;
+  billing: "free" | "monthly" | "project";
+  /** Only where the plan gives one ("4–6 weeks"). */
+  timeline: string | null;
+  includes: string[];
+  bestFor: string;
+  service: ServiceSlug | null;
+  icon: SpotIcon;
+  tone: Tone;
+};
+
+/** An Insights article at /insights/[slug]. */
+export type Article = {
+  slug: string;
+  title: string;
+  /** The browser-tab and search title, when the headline is too long for one (under 50 characters). */
+  seoTitle?: string;
+  description: string;
+  category: string;
+  /** Reading time, in minutes. */
+  minutes: number;
+  /** ISO date. */
+  published: string;
+  intro: string;
+  sections: { heading: string; paragraphs: string[]; list?: string[] }[];
+  /** The one thing to remember, shown in a box at the end. */
+  takeaway: string;
+  service: ServiceSlug;
 };

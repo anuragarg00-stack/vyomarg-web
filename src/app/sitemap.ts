@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 
-import { features } from "@/lib/content/features";
+import { industries } from "@/lib/content/industries";
+import { insights } from "@/lib/content/insights";
+import { services } from "@/lib/content/services";
 import { solutions } from "@/lib/content/solutions";
 import { siteConfig } from "@/lib/site";
 
@@ -8,16 +10,22 @@ import { siteConfig } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
-    "/product",
-    ...features.map((f) => `/features/${f.slug}`),
+    "/services",
+    ...services.map((s) => `/services/${s.slug}`),
+    "/solutions",
     ...solutions.map((s) => `/solutions/${s.slug}`),
-    "/pricing",
-    "/data",
-    "/security",
-    "/faq",
+    "/industries",
+    ...industries.map((i) => `/industries/${i.slug}`),
+    "/work",
     "/about",
+    "/how-we-work",
+    "/packages",
+    "/growth-audit",
+    "/book",
+    "/faq",
     "/contact",
-    "/signup",
+    "/insights",
+    ...insights.map((a) => `/insights/${a.slug}`),
   ];
   return paths.map((path) => ({ url: path === "/" ? siteConfig.url : `${siteConfig.url}${path}` }));
 }

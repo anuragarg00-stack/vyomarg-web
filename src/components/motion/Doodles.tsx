@@ -66,9 +66,10 @@ export function HandNote({
 }
 
 /**
- * The phrase a heading leans on: italic, like the logo, in the accent colour.
- * Short phrases get the swoosh whole; for a long one, pass `underline={false}`
- * and wrap just its last words in <Swoosh> so the line can still wrap.
+ * The phrase a heading leans on: italic, like the logo, in the accent colour,
+ * with the swoosh under it. The phrase wraps like any other words, and each
+ * line it takes gets its own swoosh. To swoosh only part of it, pass
+ * `underline={false}` and wrap those words in <Swoosh>.
  */
 export function Emph({
   children,
@@ -82,6 +83,9 @@ export function Emph({
   className?: string;
 }) {
   return (
+<<<<<<< HEAD
+    <em className={cn("italic", tone === "dark" ? "text-gold-400" : "text-brand-600", className)}>
+=======
     <em
       className={cn(
         "italic [--swoosh:var(--color-spark-500)]",
@@ -89,42 +93,41 @@ export function Emph({
         className,
       )}
     >
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       {underline ? <Swoosh>{children}</Swoosh> : children}
     </em>
   );
 }
 
-/** The ring swoosh, drawn left to right. Keep the words short: they do not wrap. */
+/**
+ * The ring swoosh under some words, drawn left to right as they scroll into
+ * view. It is the words' own background (swoosh-under in globals.css), so it
+ * follows them onto a second line. Without JavaScript, with reduced motion and
+ * on paper it is simply there.
+ */
 export function Swoosh({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useShown<HTMLSpanElement>(0.12);
   return (
-    <span ref={ref} data-swoosh="" className={cn("relative inline-block whitespace-nowrap", className)}>
+    <span ref={ref} data-swoosh="" className={cn("swoosh-under", className)}>
       {children}
-      <span aria-hidden className="swoosh-line absolute -right-[0.18em] -bottom-[0.17em] -left-[0.06em] h-[0.2em]" />
     </span>
   );
 }
 
-/** The longest phrase that fits on one line of a headline on a 320px phone. */
-const ONE_LINE = 15;
-
-/**
- * A headline from the content files. Only as many of its last words as fit on
- * one line get the swoosh, so a longer phrase can wrap on a phone.
- */
-export function HeadlineText({ text, emph }: { text: string; emph: string }) {
-  const words = emph.split(" ");
-  let from = words.length - 1;
-  while (from > 0 && words.slice(from - 1).join(" ").length <= ONE_LINE) from -= 1;
-  const before = words.slice(0, from).join(" ");
+/** A headline from the content files: plain words, then the emphasised phrase with its swoosh. */
+export function HeadlineText({ text, emph, tone = "light" }: { text: string; emph: string; tone?: "light" | "dark" }) {
   return (
     <>
       {/* The space stays inside the text: on its own, screen readers can lose it. */}
       {`${text} `}
+<<<<<<< HEAD
+      <Emph tone={tone}>{emph}</Emph>
+=======
       <Emph underline={false}>
         {before && `${before} `}
         <Swoosh>{words.slice(from).join(" ")}</Swoosh>
       </Emph>
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
     </>
   );
 }

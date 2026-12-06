@@ -169,6 +169,10 @@ export function OrbitRing({ className }: { className?: string }) {
  *
  * The sun sits exactly on the limb. The planet is a circle of radius 125.4rem,
  * so 31.5rem right of centre its edge has dropped 4.02rem and slopes 14.5°.
+ *
+ * The bright rim is 4.6rem below the top of this box, so a box of height h puts
+ * the rim h − 4.6rem above the section's bottom. Keep text above the rim: its
+ * glow and the sun's streak run through anything behind them (see DarkHero).
  */
 export function Horizon({ className }: { className?: string }) {
   const sun = "absolute top-[8.62rem] left-[calc(50%+31.5rem)] -translate-x-1/2 -translate-y-1/2 rotate-[14.5deg]";

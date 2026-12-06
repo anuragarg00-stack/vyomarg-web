@@ -1,24 +1,75 @@
 "use client";
 
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
+import Link from "next/link";
 import * as React from "react";
 import { flushSync } from "react-dom";
 
-import { sendMessage, type ContactInput } from "@/app/actions/contact";
+import { sendMessage, type ContactInput, type FormKind } from "@/app/actions/contact";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { checkCompany, checkEmail, checkMessage, checkName, MESSAGE_LIMIT } from "@/lib/validation";
+import { checkCompany, checkEmail, checkMessage, checkName, checkSite, MESSAGE_LIMIT } from "@/lib/validation";
 
+<<<<<<< HEAD
+import { Field, SelectField } from "./Field";
+=======
 import { Field } from "./Field";
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 import { useHydrated } from "./useHydrated";
 
-const EMPTY: ContactInput = { name: "", email: "", company: "", message: "", website: "" };
-const CHECKS = { name: checkName, email: checkEmail, company: checkCompany, message: checkMessage };
+type Values = Omit<ContactInput, "kind">;
+const EMPTY: Values = { name: "", email: "", company: "", site: "", topic: "", message: "", hp_ref: "" };
+const CHECKS = {
+  name: checkName,
+  email: checkEmail,
+  company: checkCompany,
+  site: checkSite,
+  topic: () => undefined,
+  message: checkMessage,
+};
 type FieldName = keyof typeof CHECKS;
 type Errors = Partial<Record<FieldName, string>>;
 
-export function ContactForm({ className }: { className?: string }) {
+/** The words that change with the kind of form. */
+const COPY: Record<FormKind, { message: string; hint: string; submit: string; done: string; doneBody: string; again: string }> = {
+  message: {
+    message: "Message",
+    hint: "Please don't include passwords or card details.",
+    submit: "Send message",
+    done: "Your message is on its way",
+    doneBody: "Thank you. We've received your message.",
+    again: "Send another message",
+  },
+  call: {
+    message: "What would you like to talk about?",
+    hint: "A few lines is plenty: what you sell, who to, and what you'd like to change. Please don't include passwords or card details.",
+    submit: "Request a call",
+    done: "Your request is on its way",
+    doneBody: "Thank you. We'll be in touch to agree a time that suits your time zone.",
+    again: "Send another request",
+  },
+  audit: {
+    message: "What would you like us to look at?",
+    hint: "For example: not enough leads, ads that cost too much, or a website that doesn't convert. Please don't include passwords or card details.",
+    submit: "Request my free audit",
+    done: "Your audit request is on its way",
+    doneBody: "Thank you. We'll be in touch to agree a time for your Free Growth Audit call.",
+    again: "Send another request",
+  },
+};
+
+export function ContactForm({
+  kind = "message",
+  topics = [],
+  className,
+}: {
+  kind?: FormKind;
+  /** Choices for "What would you like help with?". Leave out to hide the question. */
+  topics?: string[];
+  className?: string;
+}) {
+  const copy = COPY[kind];
   const [values, setValues] = React.useState(EMPTY);
   const [errors, setErrors] = React.useState<Errors>({});
   const [problem, setProblem] = React.useState<string | null>(null);
@@ -43,7 +94,7 @@ export function ContactForm({ className }: { className?: string }) {
     name,
     value: values[name],
     error: errors[name],
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       const { value } = e.target;
       setValues((v) => ({ ...v, [name]: value }));
       if (errors[name]) setErrors((x) => ({ ...x, [name]: CHECKS[name](value) }));
@@ -75,7 +126,7 @@ export function ContactForm({ className }: { className?: string }) {
     sending.current = true;
     setBusy(true);
     try {
-      const result = await sendMessage(values);
+      const result = await sendMessage({ ...values, kind });
       if (result.ok) {
         setSent({ printed: Boolean(result.printed) });
         setValues(EMPTY);
@@ -98,12 +149,16 @@ export function ContactForm({ className }: { className?: string }) {
           <CircleCheck className="size-6" aria-hidden />
         </span>
         <h2 ref={doneRef} tabIndex={-1} className="font-display text-display-4 font-bold text-night-950 outline-none">
+<<<<<<< HEAD
+          {sent.printed ? "Test message received" : copy.done}
+=======
           {sent.printed ? "Test message received" : "Your message is on its way"}
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         </h2>
         <p className="text-night-600">
           {sent.printed
             ? "You're in development mode without a webhook, so the message was printed in the terminal and not sent."
-            : "Thank you. If you need an answer, we'll reply to the email address you gave."}
+            : copy.doneBody}
         </p>
         <Button
           variant="outline"
@@ -113,7 +168,11 @@ export function ContactForm({ className }: { className?: string }) {
             formRef.current?.querySelector<HTMLInputElement>('[name="name"]')?.focus();
           }}
         >
+<<<<<<< HEAD
+          {copy.again}
+=======
           Send another message
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         </Button>
       </div>
     );
@@ -134,30 +193,53 @@ export function ContactForm({ className }: { className?: string }) {
         </Alert>
       )}
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" autoComplete="name" maxLength={255} {...field("name")} />
-        <Field label="Email" type="email" inputMode="email" autoComplete="email" maxLength={254} {...field("email")} />
+        <Field label="Your name" required autoComplete="name" maxLength={255} {...field("name")} />
+        <Field label="Email" required type="email" inputMode="email" autoComplete="email" maxLength={254} {...field("email")} />
       </div>
-      <Field label="Company" optional autoComplete="organization" maxLength={255} {...field("company")} />
+      <div className={cn("grid gap-5", kind !== "message" && "sm:grid-cols-2")}>
+        <Field label="Company" optional autoComplete="organization" maxLength={255} {...field("company")} />
+        {kind !== "message" && (
+          <Field
+            label="Your website"
+            optional
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            placeholder="yourcompany.com"
+            maxLength={255}
+            {...field("site")}
+          />
+        )}
+      </div>
+      {topics.length > 0 && (
+        <SelectField label="What would you like help with?" optional options={topics} {...field("topic")} />
+      )}
       <Field
-        label="Message"
+        label={copy.message}
+        required
         multiline
-        rows={6}
+        rows={kind === "message" ? 6 : 5}
         maxLength={MESSAGE_LIMIT}
-        hint="Please don't include passwords or card details."
+        hint={copy.hint}
         {...field("message")}
       />
-      {/* Hidden from people and assistive technology; bots fill it in. */}
+      {/*
+        Hidden from people and assistive technology; bots fill it in. Its name
+        and label match nothing a browser autofills, so a real visitor's
+        message isn't mistaken for spam.
+      */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
-          Website
+          Leave this empty
           <input
-            name="website"
+            name="hp_ref"
+            type="text"
             tabIndex={-1}
             autoComplete="off"
-            value={values.website}
+            value={values.hp_ref}
             onChange={(e) => {
               const { value } = e.target;
-              setValues((v) => ({ ...v, website: value }));
+              setValues((v) => ({ ...v, hp_ref: value }));
             }}
           />
         </label>
@@ -165,6 +247,16 @@ export function ContactForm({ className }: { className?: string }) {
       <noscript>
         <p className="text-sm text-night-600">This form needs JavaScript. Turn it on in your browser, then reload the page.</p>
       </noscript>
+<<<<<<< HEAD
+      <p className="text-sm leading-relaxed text-night-600">
+        We&apos;ll use these details to reply to you. Our{" "}
+        <Link href="/privacy" className="font-medium text-brand-700 underline underline-offset-4 hover:text-brand-600">
+          privacy policy
+        </Link>{" "}
+        explains how we handle them.
+      </p>
+=======
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       {/* aria-disabled, not disabled, while sending, so the keyboard focus stays on the button. */}
       <Button
         type="submit"
@@ -174,7 +266,7 @@ export function ContactForm({ className }: { className?: string }) {
         className="w-full aria-disabled:pointer-events-none aria-disabled:opacity-50 sm:w-fit"
       >
         {busy ? <LoaderCircle className="animate-spin" aria-hidden /> : null}
-        {busy ? "Sending…" : "Send message"}
+        {busy ? "Sending…" : copy.submit}
         {!busy && <ArrowRight aria-hidden />}
       </Button>
     </form>

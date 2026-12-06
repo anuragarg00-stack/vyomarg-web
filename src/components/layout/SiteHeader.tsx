@@ -1,5 +1,14 @@
 import { SpotTile } from "@/components/illustrations/spots";
-import { companyLinks, featureLinks, productLinks, solutionLinks, type NavLink } from "@/lib/content/nav";
+import {
+  bookLink,
+  companyLinks,
+  industryLinks,
+  overviewLinks,
+  serviceLinks,
+  solutionLinks,
+  topLinks,
+  type NavLink,
+} from "@/lib/content/nav";
 
 import { HeaderBar } from "./HeaderBar";
 import type { MenuItem } from "./nav-types";
@@ -16,10 +25,17 @@ export function SiteHeader() {
   return (
     <HeaderBar
       menus={{
-        product: productLinks.map(toItem),
-        features: featureLinks.map(toItem),
+        services: serviceLinks.map(toItem),
         solutions: solutionLinks.map(toItem),
+        industries: industryLinks.map(toItem),
         company: companyLinks.map(toItem),
+        overviews: {
+          services: toItem(overviewLinks.services),
+          solutions: toItem(overviewLinks.solutions),
+          industries: toItem(overviewLinks.industries),
+        },
+        top: topLinks.map(toItem),
+        book: toItem(bookLink),
       }}
     />
   );

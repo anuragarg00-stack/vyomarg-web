@@ -10,7 +10,11 @@ export const shareImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
+<<<<<<< HEAD
+  alt: "Vyomarg. We help businesses get more leads, more sales and better technology, from marketing to apps to AI.",
+=======
   alt: "Business Data. Find the companies that are worth calling. Search for free, and pay only for the records you unlock. The screen shows sample data.",
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 };
 
 /** Title, description, canonical URL, Open Graph and X card for one page. */

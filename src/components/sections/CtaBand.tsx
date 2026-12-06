@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 
 /** A rounded night-sky panel with one clear next step. */
 export function CtaBand({
-  title = "Start with a free search",
-  lead = "Create a free account, search the records and compare their scores. You pay only for the records you unlock.",
-  primary = { label: "Start free", href: "/signup" },
-  secondary = { label: "See pricing", href: "/pricing" },
+  title = "Not sure where to start?",
+  lead = "Book a Free Growth Audit. We look at how you win customers today and suggest the first step.",
+  primary = { label: "Book a Free Growth Audit", href: "/growth-audit" },
+  secondary = { label: "Book a call", href: "/book" },
 }: {
   title?: string;
   lead?: string;
@@ -25,7 +25,7 @@ export function CtaBand({
             <div aria-hidden className="bg-glow pointer-events-none absolute inset-0 -z-10" />
             <Starfield quiet className="-z-10" />
             <h2 className="mx-auto max-w-3xl font-display text-display-2 font-bold">{title}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lead text-white/80">{lead}</p>
+            <p className="mx-auto mt-4 max-w-xl text-lead text-balance text-white/80">{lead}</p>
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <Button asChild size="lg" variant="gold">
                 <Link href={primary.href}>

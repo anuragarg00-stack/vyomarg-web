@@ -1,27 +1,26 @@
-import {
-  SpotBrowser,
-  SpotChecklist,
-  SpotCompass,
-  SpotFactory,
-  SpotFilter,
-  SpotGift,
-  SpotMask,
-  SpotPin,
-  SpotQuestion,
-  SpotSearch,
-  SpotStore,
-  SpotTarget,
-  SpotTeam,
-  SpotWorkflow,
-} from "@/components/illustrations/spots";
+import type { Solution, SolutionSlug } from "./types";
 
-import type { Solution } from "./types";
+import moreLeads from "./solutions/more-leads";
+import stalledSales from "./solutions/stalled-sales";
+import websiteConversion from "./solutions/website-conversion";
+import adSpend from "./solutions/ad-spend";
+import buildSoftware from "./solutions/build-software";
+import useAi from "./solutions/use-ai";
+import teamWithoutHiring from "./solutions/team-without-hiring";
 
-/*
- * One page for each kind of seller. They describe how to use filters and scores
- * that exist; they don't promise what the companies found will need or buy.
- */
+/** Every pain point, in the plan's order. */
+export const solutions: Solution[] = [moreLeads, stalledSales, websiteConversion, adSpend, buildSoftware, useAi, teamWithoutHiring];
 
+<<<<<<< HEAD
+export function getSolution(slug: string): Solution | undefined {
+  return solutions.find((item) => item.slug === slug);
+}
+
+export function solutionBySlug(slug: SolutionSlug): Solution {
+  const found = getSolution(slug);
+  if (!found) throw new Error(`No solution called ${slug}`);
+  return found;
+=======
 export const solutions: Solution[] = [
   {
     slug: "erp-software",
@@ -359,4 +358,5 @@ export const solutions: Solution[] = [
 
 export function solutionBySlug(slug: string): Solution | undefined {
   return solutions.find((s) => s.slug === slug);
+>>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 }
