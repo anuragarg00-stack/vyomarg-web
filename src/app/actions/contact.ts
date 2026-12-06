@@ -41,10 +41,7 @@ const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 5;
 /** For all senders together, because a sender can make up a new address for each message. */
 const MAX_FOR_EVERYONE = 60;
-<<<<<<< HEAD
 /** Sending times per sender, keyed "ip:…" or "email:…". */
-=======
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 const recent = new Map<string, number[]>();
 /** Sending times of every message, for the overall limit. */
 let everyone: number[] = [];
@@ -65,21 +62,7 @@ function forgetOld(now: number) {
 // server stop while this waits.
 setInterval(() => forgetOld(Date.now()), WINDOW_MS).unref();
 
-/** Drops sending times older than the window, and any address left with none. */
-function forgetOld(now: number) {
-  for (const [key, times] of recent) {
-    const fresh = times.filter((t) => now - t <= WINDOW_MS);
-    if (fresh.length > 0) recent.set(key, fresh);
-    else recent.delete(key);
-  }
-}
-
-// The privacy policy says addresses are kept for a short time, so don't wait for
-// the next message to remove them. unref() lets the server stop while this waits.
-setInterval(() => forgetOld(Date.now()), WINDOW_MS).unref();
-
 /**
-<<<<<<< HEAD
  * A light brake on repeat sending: 5 messages in 10 minutes from one IP address
  * and, separately, for one email address, and 60 from everyone together. It
  * lives in this server's memory (one instance's, on a host that runs several),
@@ -139,24 +122,6 @@ function senderAddress(h: Headers): string {
   return clean(h.get("x-real-ip")) || "unknown";
 }
 
-=======
- * A light brake on repeat sending. It lives in this server's memory and trusts
- * the address the proxy reports, so it slows down abuse rather than stopping it.
- * The overall limit also keeps the list of addresses small. Returns the message
- * to show when a limit is reached, or nothing when the message can go.
- */
-function overLimit(key: string): string | undefined {
-  const now = Date.now();
-  forgetOld(now);
-  let total = 0;
-  for (const times of recent.values()) total += times.length;
-  if (total >= MAX_FOR_EVERYONE) return "We've had a lot of messages in the last few minutes. Please try again in 10 minutes.";
-  const times = recent.get(key) ?? [];
-  if (times.length >= MAX_PER_WINDOW) return "You've sent several messages. Wait a few minutes, then try again.";
-  recent.set(key, [...times, now]);
-}
-
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 /** Slack reads <…> as alerts and links, so send these characters as plain text. */
 const plain = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 /** Line breaks in a name could make it look like extra lines of the message. */
@@ -193,19 +158,12 @@ export async function sendMessage(input: ContactInput): Promise<ContactResult> {
     return { ok: false, message: "Check the highlighted fields, then try again.", fieldErrors };
   }
 
-<<<<<<< HEAD
   const address = senderAddress(await headers());
   const limited = overLimit([`ip:${address}`, `email:${email.toLowerCase()}`]);
   if (limited) return { ok: false, message: limited };
 
   if (possibleSpam) console.warn("[contact form] the hidden spam-check field was filled in, so this message is marked as possible spam.");
   const heading = `${possibleSpam ? "Possible spam: " : ""}${HEADING[kind]} from the ${siteConfig.name} website`;
-=======
-  // An IP address is at most 45 characters. Longer values are made up.
-  const address = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim().slice(0, 45) || "unknown";
-  const limited = overLimit(address);
-  if (limited) return { ok: false, message: limited };
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 
   const url = process.env.CONTACT_WEBHOOK_URL;
   if (!url) {
@@ -222,7 +180,6 @@ export async function sendMessage(input: ContactInput): Promise<ContactResult> {
       headers: { "Content-Type": "application/json" },
       // `text` is what Slack and Teams show; the rest, unchanged, is for other tools.
       body: JSON.stringify({
-<<<<<<< HEAD
         text: [
           heading,
           ...(possibleSpam ? ["(The form's hidden spam-check field was filled in. People don't normally see it, but a browser can fill it in by mistake.)"] : []),
@@ -234,9 +191,6 @@ export async function sendMessage(input: ContactInput): Promise<ContactResult> {
         ].join("\n"),
         kind,
         possibleSpam,
-=======
-        text: `New message from the ${siteConfig.name} website\nFrom: ${oneLine(name)} (${plain(email)})${company ? `, ${oneLine(company)}` : ""}\n\n${plain(message)}`,
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         name,
         email,
         company,

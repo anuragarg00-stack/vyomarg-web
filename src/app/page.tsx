@@ -43,7 +43,6 @@ export default function HomePage() {
 
   return (
     <>
-<<<<<<< HEAD
       <DarkHero
         eyebrow="Marketing, sales, websites, apps and AI"
         eyebrowIcon={SpotRocket}
@@ -118,35 +117,6 @@ export default function HomePage() {
           </Stagger>
           <div className="mt-10 flex justify-center">
             <ArrowLink href="/solutions">See all solutions</ArrowLink>
-=======
-      <Hero />
-      <FactStrip />
-      <TryIt />
-      <PathRoute />
-      <FeatureTabs />
-      <RecordSection className="bg-background" />
-      <ScoresBand />
-      <AudienceCards />
-      <PricingTeaser />
-      <StraightAnswers className="bg-mist-100" />
-
-      <section aria-labelledby="faq-heading" className="section-y bg-white">
-        <div className="container-site grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <SectionHeading
-              id="faq-heading"
-              align="left"
-              title={
-                <>
-                  Questions <Emph>people ask</Emph>
-                </>
-              }
-              lead="Short, honest answers. You'll find more on the FAQ page."
-            />
-            <ArrowLink href="/faq" className="mt-6">
-              Read all the questions
-            </ArrowLink>
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
           </div>
         </div>
       </section>

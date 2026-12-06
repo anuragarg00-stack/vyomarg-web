@@ -7,10 +7,7 @@ import { footerColumns, legalLinks } from "@/lib/content/nav";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 import { cn, listText } from "@/lib/utils";
 
-<<<<<<< HEAD
 import { CookieSettingsButton } from "./Consent";
-=======
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 import { BrandLogo } from "./Logo";
 
 const SOCIAL = [
@@ -57,11 +54,7 @@ export function SiteFooter() {
       <div className="container-site relative pt-16 pb-10 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_3fr]">
           <div className="max-w-xs">
-<<<<<<< HEAD
             <BrandLogo className="h-14" />
-=======
-            <BrandLogo variant="horizontal" className="h-11" />
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-white/75">
               We help businesses get more leads, more sales and better technology, from marketing to apps to AI.
             </p>
@@ -71,21 +64,13 @@ export function SiteFooter() {
                 {details.map(({ icon: Icon, text, href }) => (
                   <li key={href} className="flex items-center gap-2">
                     <Icon className="size-4 shrink-0 text-gold-400" aria-hidden />
-<<<<<<< HEAD
                     <a className={linkClass} href={href} {...(href.startsWith("https:") && { target: "_blank", rel: "noopener noreferrer" })}>
-=======
-                    <a className={linkClass} href={href}>
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
                       {text}
                     </a>
                   </li>
                 ))}
                 {contact.address && (
-<<<<<<< HEAD
                   <li className="flex items-start gap-2 py-1.5 text-[0.9375rem] text-white/75">
-=======
-                  <li className="flex items-start gap-2 text-[0.9375rem] text-white/75">
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
                     <MapPin className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden />
                     <span>{contact.address}</span>
                   </li>
@@ -103,7 +88,6 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {footerColumns.map((col) => (
               <div key={col.title}>
-<<<<<<< HEAD
                 {/* A column with an overview page ("All services") links its title there. */}
                 <p className="text-sm font-semibold text-gold-300">
                   {col.href ? (
@@ -119,10 +103,6 @@ export function SiteFooter() {
                   )}
                 </p>
                 <ul className="mt-1 grid gap-1">
-=======
-                <p className="text-sm font-semibold text-gold-300">{col.title}</p>
-                <ul className="mt-4 grid gap-3">
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
                   {/* Not fetched in advance: the footer links to nearly every page,
                       and most visitors open none of them from here. */}
                   {col.links.map((link) => (
@@ -161,11 +141,7 @@ export function SiteFooter() {
           <p className="font-display text-display-4 font-bold sm:text-[1.75rem]">
             Ready to talk about growth?{" "}
             <Link
-<<<<<<< HEAD
               href="/book"
-=======
-              href="/signup"
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
               className="group inline-flex items-center gap-2 rounded-md text-gold-300 outline-none hover:text-gold-200 focus-visible:ring-[3px] focus-visible:ring-white/40"
             >
               Book a call

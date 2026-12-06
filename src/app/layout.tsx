@@ -4,10 +4,7 @@ import { Caveat, Mona_Sans } from "next/font/google";
 import { Consent } from "@/components/layout/Consent";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-<<<<<<< HEAD
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-=======
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 import { PauseOffscreen } from "@/components/motion/PauseOffscreen";
 import { shareImage } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -53,7 +50,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/bd-mark.svg", type: "image/svg+xml" },
+      { url: "/brand/vyomarg-mark.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
@@ -107,13 +104,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
-<<<<<<< HEAD
         <WhatsAppButton />
         {siteConfig.analyticsId && (
           <Consent analyticsId={siteConfig.analyticsId} calendar={Boolean(siteConfig.bookingUrl || siteConfig.auditBookingUrl)} />
         )}
-=======
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         <PauseOffscreen />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </body>

@@ -57,11 +57,7 @@ export function PageHero({
       </Rise>
       {lead && (
         <Rise delay={0.1}>
-<<<<<<< HEAD
           <p className={cn("mt-6 text-lead text-night-600", centred && "mx-auto max-w-2xl text-balance")}>{lead}</p>
-=======
-          <p className={cn("mt-6 text-lead text-night-600", centred && "mx-auto max-w-2xl")}>{lead}</p>
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         </Rise>
       )}
       {(primary || secondary) && (

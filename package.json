@@ -1,12 +1,8 @@
 {
-  "name": "business-data-website",
+  "name": "vyomarg-website",
   "version": "0.1.0",
   "private": true,
-<<<<<<< HEAD
   "description": "Vyomarg website: growth agency for international clients (marketing, sales, websites and apps, AI).",
-=======
-  "description": "Business Data marketing website. Separate from the console in ../waviator-bi-frontend.",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
   "scripts": {
     "dev": "next dev --port 3500",
     "build": "next build",

@@ -81,17 +81,10 @@ export function HeaderBar({ menus }: { menus: SiteMenus }) {
       >
         <div
           className={cn(
-<<<<<<< HEAD
             "relative flex h-16 items-center gap-2 rounded-2xl border px-4 transition-[background-color,box-shadow,border-color] duration-300 sm:gap-3 sm:px-5 lg:h-[4.75rem] lg:gap-4 xl:gap-6",
             // Nearly opaque: any more of the night sky showing through turns
             // the bar a muddy grey-blue beside the pure white menu panels.
             floating ? "border-mist-200/80 bg-white/95 shadow-card backdrop-blur-md" : "border-transparent bg-transparent",
-=======
-            "relative flex h-16 items-center gap-3 rounded-2xl border px-4 transition-[background-color,box-shadow,border-color] duration-300 sm:px-5 lg:h-[4.75rem] lg:gap-6",
-            floating
-              ? "border-mist-200/80 bg-white/95 shadow-card backdrop-blur-md supports-[backdrop-filter]:bg-white/85"
-              : "border-transparent bg-transparent",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
           )}
         >
           <LogoLink className={cn("transition-colors duration-300", onDark ? "text-white" : "text-night-950")} />
@@ -167,18 +160,12 @@ export function HeaderBar({ menus }: { menus: SiteMenus }) {
 }
 
 function triggerTone(onDark: boolean) {
-<<<<<<< HEAD
   return cn(
     "px-3 xl:px-4",
     onDark
       ? "text-white/90 hover:bg-white/10 hover:text-white focus-visible:bg-white/10 data-[state=open]:bg-white/10 data-[active]:text-white"
       : "text-night-800 hover:bg-mist-100 hover:text-night-950 focus-visible:bg-mist-100 data-[state=open]:bg-mist-100 data-[state=open]:text-night-950 data-[active]:text-brand-700",
   );
-=======
-  return onDark
-    ? "text-white/90 hover:bg-white/10 hover:text-white focus-visible:bg-white/10 data-[state=open]:bg-white/10 data-[active]:text-white"
-    : "text-night-800 hover:bg-mist-100 hover:text-night-950 focus-visible:bg-mist-100 data-[state=open]:bg-mist-100 data-[state=open]:text-night-950 data-[active]:text-brand-700";
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 }
 
 function Menu({
@@ -233,13 +220,9 @@ function MenuLinks({ items, pathname, className }: { items: MenuItem[]; pathname
               </span>
               <span className="min-w-0">
                 <span className="block text-[0.9375rem] font-semibold text-night-950">{item.title}</span>
-<<<<<<< HEAD
                 {item.description && (
                   <span className="mt-0.5 block text-[0.8125rem] leading-snug text-night-500">{item.description}</span>
                 )}
-=======
-                <span className="mt-0.5 block text-[0.8125rem] leading-snug text-night-500">{item.description}</span>
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
               </span>
             </Link>
           </NavigationMenuLink>
@@ -249,7 +232,6 @@ function MenuLinks({ items, pathname, className }: { items: MenuItem[]; pathname
   );
 }
 
-<<<<<<< HEAD
 /** The menu's overview page, after its own links, lined up with their pictures. */
 function OverviewLink({ item, pathname }: { item: MenuItem; pathname: string }) {
   return (
@@ -272,12 +254,6 @@ function OverviewLink({ item, pathname }: { item: MenuItem; pathname: string }) 
  * Links beside a small night-sky card with one next step. Wide enough that the
  * panel starts left of its button, so the pointer can move straight down to
  * the lower links without leaving the menu.
-=======
-/**
- * A column of links beside a small night-sky card with one next step. Wide
- * enough that the panel starts left of its button, so the pointer can move
- * straight down to the lower links without leaving the menu.
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
  */
 function WithPromo({
   promo,
@@ -287,11 +263,7 @@ function WithPromo({
   children: React.ReactNode;
 }) {
   return (
-<<<<<<< HEAD
     <div className="grid w-[min(60rem,calc(100vw-3rem))] grid-cols-[1fr_15rem] gap-3 p-3">
-=======
-    <div className="grid w-[min(48rem,calc(100vw-3rem))] grid-cols-[1fr_15rem] gap-3 p-3">
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       {children}
       <div className="bg-deep relative isolate flex flex-col justify-end overflow-hidden rounded-2xl p-5 text-white">
         <div aria-hidden className="bg-glow pointer-events-none absolute inset-0 -z-10 opacity-90" />

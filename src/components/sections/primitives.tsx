@@ -25,11 +25,7 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-<<<<<<< HEAD
         "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-semibold text-balance",
-=======
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-semibold",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         tone === "light" && "bg-brand-100 text-brand-800",
         tone === "gold" && "bg-gold-100 text-gold-900",
         tone === "blush" && "bg-blush-100 text-blush-900",
@@ -88,11 +84,7 @@ export function SectionHeading({
       <Tag id={id} className={cn("font-display text-display-2 font-bold", dark ? "text-white" : "text-night-950")}>
         {title}
       </Tag>
-<<<<<<< HEAD
       {lead && <p className={cn("text-lead", align === "center" && "text-balance", dark ? "text-white/75" : "text-night-600")}>{lead}</p>}
-=======
-      {lead && <p className={cn("text-lead", dark ? "text-white/75" : "text-night-600")}>{lead}</p>}
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
     </Reveal>
   );
 }
@@ -154,41 +146,3 @@ export function ArrowLink({
     </Link>
   );
 }
-<<<<<<< HEAD
-=======
-
-const PANEL_TONE = {
-  mist: "bg-mist-100 border-mist-200",
-  gold: "bg-gold-50 border-gold-100",
-  blush: "bg-blush-50 border-blush-100",
-  white: "bg-white border-mist-200",
-} as const;
-
-export type PanelTone = keyof typeof PANEL_TONE;
-
-/** A soft tinted panel that holds a product picture. */
-export function Stage({
-  tone = "mist",
-  children,
-  className,
-}: {
-  tone?: PanelTone;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={cn("relative overflow-hidden rounded-[2rem] border p-4 sm:p-8 lg:p-10", PANEL_TONE[tone], className)}>
-      {children}
-    </div>
-  );
-}
-
-/** Goes with every picture of the product. */
-export function SampleNote({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
-  return (
-    <p className={cn("text-xs", tone === "dark" ? "text-white/70" : "text-night-500", className)}>
-      Pictures show invented companies and sample figures.
-    </p>
-  );
-}
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830

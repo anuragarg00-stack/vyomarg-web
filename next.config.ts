@@ -3,21 +3,14 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 
 // Stop the build when an address setting is mistyped. Without the https://, the
-<<<<<<< HEAD
 // browser treats it as a page on this website.
 for (const name of ["NEXT_PUBLIC_SITE_URL", "NEXT_PUBLIC_BOOKING_URL", "NEXT_PUBLIC_AUDIT_BOOKING_URL"]) {
-=======
-// browser treats it as a page on this website: sign-ups would post here, and
-// "Sign in" would lead to a missing page.
-for (const name of ["NEXT_PUBLIC_SITE_URL", "NEXT_PUBLIC_APP_URL", "NEXT_PUBLIC_API_BASE_URL"]) {
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
   const value = process.env[name];
   if (value && !/^https?:\/\/[^/]/.test(value)) {
     throw new Error(`${name} must start with https://, or http:// for local work.`);
   }
 }
 
-<<<<<<< HEAD
 // A warning, not an error, so that a local production build can still be
 // checked before the address is known. The config loads once per build
 // worker, and the workers inherit this flag, so the warning prints once.
@@ -28,8 +21,6 @@ if (!isDev && !process.env.NEXT_PUBLIC_SITE_URL && !process.env.VY_SITE_URL_WARN
   );
 }
 
-=======
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 /** The origin of a URL setting, or nothing when it is blank or malformed. */
 function originOf(value: string | undefined): string[] {
   if (!value) return [];

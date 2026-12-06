@@ -13,11 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Questions and answers",
   description:
-<<<<<<< HEAD
     "Straight answers on working with Vyomarg: engagement models, pricing and payment, contracts and IP, our process, time zones and the Free Growth Audit.",
-=======
-    "Straight answers about Business Data: what's free, where the records come from, how scores and credits work, and what the product doesn't do.",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
   path: "/faq",
 });
 
@@ -34,13 +30,8 @@ export default function FaqPage() {
             Ask us <Emph>the hard ones</Emph>
           </>
         }
-<<<<<<< HEAD
         lead="How we work, how pricing works, who owns what, and how we fit around your time zone."
         primary={{ label: "Book a call", href: "/book" }}
-=======
-        lead="Here is how Business Data works, what it costs, and what it can't do."
-        primary={{ label: "Start free", href: "/signup" }}
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         secondary={{ label: "Contact us", href: "/contact" }}
         visual={<TileFan tiles={[{ icon: SpotChat, tone: "mist" }, { icon: SpotQuestion, tone: "blush" }, { icon: SpotTelescope, tone: "gold" }]} />}
       />

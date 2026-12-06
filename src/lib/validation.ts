@@ -6,11 +6,7 @@
 type Check = (value: string) => string | undefined;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-<<<<<<< HEAD
 /** Common slips: stray symbols, and dots at either end, beside the @ or in a row. */
-=======
-/** Slips the API's email check rejects: stray symbols, and dots at either end, beside the @ or in a row. */
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 const EMAIL_SLIP = /[,;:<>()[\]\\"]|\.\.|^\.|\.@|@\.|\.$/;
 
 export const checkName: Check = (v) => {
@@ -25,15 +21,6 @@ export const checkEmail: Check = (v) => {
   if (!value) return "Enter your email address.";
   if (value.length > 254 || !EMAIL.test(value)) return "Enter a full email address, like name@company.com.";
   if (EMAIL_SLIP.test(value)) return "Check for a small mistake, such as an extra dot or comma.";
-<<<<<<< HEAD
-=======
-};
-
-/** Optional. */
-export const checkPhone: Check = (v) => {
-  const value = v.trim();
-  if (value && !/^[\d+\-\s()]{6,40}$/.test(value)) return "Use 6 to 40 digits. Spaces, +, - and brackets are fine.";
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 };
 
 /** Optional. */

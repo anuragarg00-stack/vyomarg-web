@@ -11,11 +11,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { checkCompany, checkEmail, checkMessage, checkName, checkSite, MESSAGE_LIMIT } from "@/lib/validation";
 
-<<<<<<< HEAD
 import { Field, SelectField } from "./Field";
-=======
-import { Field } from "./Field";
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 import { useHydrated } from "./useHydrated";
 
 type Values = Omit<ContactInput, "kind">;
@@ -149,11 +145,7 @@ export function ContactForm({
           <CircleCheck className="size-6" aria-hidden />
         </span>
         <h2 ref={doneRef} tabIndex={-1} className="font-display text-display-4 font-bold text-night-950 outline-none">
-<<<<<<< HEAD
           {sent.printed ? "Test message received" : copy.done}
-=======
-          {sent.printed ? "Test message received" : "Your message is on its way"}
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         </h2>
         <p className="text-night-600">
           {sent.printed
@@ -168,11 +160,7 @@ export function ContactForm({
             formRef.current?.querySelector<HTMLInputElement>('[name="name"]')?.focus();
           }}
         >
-<<<<<<< HEAD
           {copy.again}
-=======
-          Send another message
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         </Button>
       </div>
     );
@@ -247,7 +235,6 @@ export function ContactForm({
       <noscript>
         <p className="text-sm text-night-600">This form needs JavaScript. Turn it on in your browser, then reload the page.</p>
       </noscript>
-<<<<<<< HEAD
       <p className="text-sm leading-relaxed text-night-600">
         We&apos;ll use these details to reply to you. Our{" "}
         <Link href="/privacy" className="font-medium text-brand-700 underline underline-offset-4 hover:text-brand-600">
@@ -255,8 +242,6 @@ export function ContactForm({
         </Link>{" "}
         explains how we handle them.
       </p>
-=======
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       {/* aria-disabled, not disabled, while sending, so the keyboard focus stays on the button. */}
       <Button
         type="submit"

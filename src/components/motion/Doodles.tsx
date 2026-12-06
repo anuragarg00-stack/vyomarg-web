@@ -83,17 +83,7 @@ export function Emph({
   className?: string;
 }) {
   return (
-<<<<<<< HEAD
     <em className={cn("italic", tone === "dark" ? "text-gold-400" : "text-brand-600", className)}>
-=======
-    <em
-      className={cn(
-        "italic [--swoosh:var(--color-spark-500)]",
-        tone === "dark" ? "text-gold-400" : "text-brand-600",
-        className,
-      )}
-    >
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       {underline ? <Swoosh>{children}</Swoosh> : children}
     </em>
   );
@@ -120,14 +110,7 @@ export function HeadlineText({ text, emph, tone = "light" }: { text: string; emp
     <>
       {/* The space stays inside the text: on its own, screen readers can lose it. */}
       {`${text} `}
-<<<<<<< HEAD
       <Emph tone={tone}>{emph}</Emph>
-=======
-      <Emph underline={false}>
-        {before && `${before} `}
-        <Swoosh>{words.slice(from).join(" ")}</Swoosh>
-      </Emph>
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
     </>
   );
 }

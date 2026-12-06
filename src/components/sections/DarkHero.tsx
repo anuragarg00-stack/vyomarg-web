@@ -41,16 +41,12 @@ export function DarkHero({
   return (
     <section className="bg-deep relative isolate overflow-hidden text-white [--rim:5rem] sm:[--rim:7rem] lg:[--rim:9rem]">
       <Starfield clear className="-z-20" />
-<<<<<<< HEAD
       <div
         className={cn(
           "container-site relative pt-32 pb-[calc(var(--rim)_+_2rem)] text-center sm:pt-36 sm:pb-[calc(var(--rim)_+_3rem)] lg:pt-44",
           className,
         )}
       >
-=======
-      <div className={cn("container-site relative pt-32 pb-16 text-center sm:pt-36 sm:pb-24 lg:pt-44", className)}>
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
         <Rise y={12}>
           <Eyebrow tone="dark" icon={eyebrowIcon && <EyebrowSpot icon={eyebrowIcon} />}>
             {eyebrow}
@@ -95,11 +91,7 @@ export function DarkHero({
         )}
       </div>
       {/* Last, so the planet can't cover the screen before the content above arrives. Behind everything, after the stars. */}
-<<<<<<< HEAD
       <Horizon className="-z-20 h-[calc(var(--rim)_+_4.6rem)]" />
-=======
-      <Horizon className="-z-20 h-[18rem] sm:h-[24rem]" />
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
     </section>
   );
 }

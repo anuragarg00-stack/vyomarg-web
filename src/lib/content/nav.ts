@@ -45,17 +45,11 @@ export const overviewLinks = {
 } as const satisfies Record<string, NavLink>;
 
 export const companyLinks: NavLink[] = [
-<<<<<<< HEAD
   { title: "About us", href: "/about", description: "Who we are, and what our name means.", icon: SpotOrbit },
   { title: "How we work", href: "/how-we-work", description: "Our process, time zones, reporting and contracts.", icon: SpotCompass },
   { title: "Packages", href: "/packages", description: "Starting points for each kind of work.", icon: SpotCoins },
   { title: "FAQ", href: "/faq", description: "Straight answers before you book a call.", icon: SpotQuestion },
   { title: "Contact", href: "/contact", description: "Send us a message.", icon: SpotChat },
-=======
-  { title: "FAQ", href: "/faq", description: "Straight answers to common questions.", icon: SpotQuestion },
-  { title: "About", href: "/about", description: "Our name, and how we think about leads.", icon: SpotOrbit },
-  { title: "Contact", href: "/contact", description: "Ask us about Business Data.", icon: SpotMail },
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 ];
 
 /** Links that sit in the bar on their own, between the menus. */

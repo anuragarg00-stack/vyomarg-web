@@ -12,13 +12,8 @@ export const faqGroups: FaqGroup[] = [
     title: "Working together",
     items: [
       {
-<<<<<<< HEAD
         q: "What does Vyomarg do?",
         a: "We help businesses get more leads, more sales and better technology, from marketing to apps to AI. That covers lead generation, digital marketing, branding and creative work, sales growth, websites and apps, and AI and automation, plus dedicated teams if you need people every month.",
-=======
-        q: "What is Business Data?",
-        a: "A web app for finding companies to sell to. You search and filter company records, use four scores to choose who to call, and spend credits to reveal the contact details on the records you want.",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       },
       {
         q: "How can we work with you?",
@@ -43,13 +38,8 @@ export const faqGroups: FaqGroup[] = [
     title: "Pricing and payment",
     items: [
       {
-<<<<<<< HEAD
         q: "How much do your services cost?",
         a: `It depends on the work, so every engagement gets a written proposal with its price before anything starts. ${currencyNote()}`,
-=======
-        q: "What can I see before I pay?",
-        a: "A company's name and type, its industry, city and state where we have them, all four scores and the recommendation. You can also see how many phone numbers are on file. Contact details are partly masked, but you can still spot a placeholder such as “N/A” that was saved as a phone number.",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       },
       {
         q: "Is the Free Growth Audit really free?",
@@ -60,28 +50,11 @@ export const faqGroups: FaqGroup[] = [
         a: "A fixed project has a set price for the agreed work. A monthly retainer or a dedicated team is billed each month. Your written proposal sets out exactly what's included.",
       },
       {
-<<<<<<< HEAD
         q: "How do we pay you?",
         a:
           siteConfig.payments.length > 0
             ? `You can pay by ${listText(siteConfig.payments, "or")}. Your written proposal sets out the details.`
             : "We accept international payments. Your written proposal sets out the ways you can pay.",
-=======
-        q: "How often is the data updated?",
-        a: "Records change when our team imports company lists. There is no live feed and no fixed schedule. “Last updated” is usually the date we last imported the record or changed its main details, not the date someone checked the company's details.",
-      },
-      {
-        q: "Can the same company appear more than once?",
-        a: "Yes. If the company name, city, contact name or email is different, it is a separate record and is unlocked separately.",
-      },
-      {
-        q: "Is the “Owner” always the business owner?",
-        a: "Not always. Owner is the app's label for the contact name in the imported list, so it can be someone else at the company.",
-      },
-      {
-        q: "Am I the only one who can unlock a record?",
-        a: "No. Records aren't exclusive, so other customers can unlock them too.",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       },
     ],
   },
@@ -106,17 +79,8 @@ export const faqGroups: FaqGroup[] = [
         a: "We handle your data, and your customers' data, only as agreed in writing before work starts. We don't put your records into AI tools without your approval.",
       },
       {
-<<<<<<< HEAD
         q: "How do you keep cold email within the rules?",
         a: "We run cold email outreach in line with GDPR, the data protection law in the EU and UK, and CAN-\u2060SPAM, the US law on commercial email. Every email has a clear way to opt out, and we stop emailing anyone who does.",
-=======
-        q: "Do credits expire?",
-        a: "No. If the price per record changes, though, the credits you already have may unlock more or fewer records than before.",
-      },
-      {
-        q: "Do I get a credit back if a number is wrong?",
-        a: "No. Reporting a problem helps our data team, but it doesn't return any credits.",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       },
     ],
   },
@@ -125,13 +89,8 @@ export const faqGroups: FaqGroup[] = [
     title: "Process and timelines",
     items: [
       {
-<<<<<<< HEAD
         q: "What's your process?",
         a: "Four stages: Discover, Plan, Build or Launch, and Optimise. We learn how your business works, agree a plan with you, build or launch the work, then improve it based on what we see.",
-=======
-        q: "Can I call, message or track leads in Business Data?",
-        a: "Not at the moment. Copy a number to call it from your phone, or export the records and import the file into your CRM. Business Data doesn't include calling, WhatsApp, reminders or a sales pipeline.",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
       },
       {
         q: "How long does a project take?",
@@ -181,7 +140,6 @@ function pick(...questions: string[]): Faq[] {
   });
 }
 
-<<<<<<< HEAD
 /** The six questions shown on the home page. */
 export const homeFaqs: Faq[] = pick(
   "How can we work with you?",
@@ -190,15 +148,6 @@ export const homeFaqs: Faq[] = pick(
   "Who owns the work you do for us?",
   "Will your working hours overlap with ours?",
   "How will you keep us updated?",
-=======
-export const homeFaqs = pick(
-  "Is it free to try?",
-  "What can I see before I pay?",
-  "Have the contacts been verified?",
-  "Do I pay again to open the same record?",
-  "Do you use AI to score companies?",
-  "Can I call, message or track leads in Business Data?",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 );
 
 /** One group's questions, by its id. */

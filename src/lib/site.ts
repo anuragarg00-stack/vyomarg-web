@@ -7,11 +7,7 @@
  * details: fill a value in and it appears.
  */
 
-<<<<<<< HEAD
 import type { PackageSlug } from "@/lib/content/types";
-=======
-import { credits, formatNumber } from "./utils";
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 
 const trimSlash = (value: string) => value.replace(/\/+$/, "");
 
@@ -69,15 +65,9 @@ type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-<<<<<<< HEAD
   name: "Vyomarg",
   themeColor: "#050a30",
   title: "Vyomarg | More leads, more sales and better technology",
-=======
-  name: "Business Data",
-  themeColor: "#130b2e",
-  title: "Business Data | Find the companies worth calling",
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
   description:
     "We help businesses get more leads, more sales and better technology, from marketing to apps to AI. One team, on hours overlapping the US, UK and Australia.",
   /** This website's public address: canonical URLs, sitemap, Open Graph. */
@@ -115,54 +105,9 @@ export const siteConfig: SiteConfig = {
 /** Routes whose hero is the night sky, so the header starts in its light-on-dark state. */
 export const DARK_HERO_ROUTES = new Set(["/", "/services", "/book", "/growth-audit"]);
 
-<<<<<<< HEAD
 /** The scheduling link for a kind of booking: the audit has its own when set. */
 export function bookingUrlFor(kind: "call" | "audit"): string {
   return kind === "audit" ? siteConfig.auditBookingUrl : siteConfig.bookingUrl;
-=======
-/**
- * Prices, as the backend ships them (app/core/config.py). The Super Admin can
- * change these under Admin → Credit Settings, and the console always charges
- * its own live values. If they change there, change them here too. Then change
- * `PRICE` at the top of tools/screens/mock-api.mjs, take all the product pictures
- * again, update the numbers in their alt text in src/lib/content/screens.ts, and
- * remake public/og.png.
- *
- * Not `as const`: the site must still build when viewing and downloading cost
- * different amounts, or when a rate isn't a whole number.
- */
-export const pricing = {
-  creditsPerInr: 1,
-  creditsPerView: 1,
-  creditsPerDownload: 1,
-  minRechargeInr: 100,
-  maxRechargeInr: 500_000,
-  /** The shortcut amounts on the console's Add Credits page, in rupees. */
-  quickAmounts: [100, 500, 1000, 2500, 5000, 10_000],
-};
-
-/** True when viewing and downloading a new record cost the same. */
-export const samePrice = pricing.creditsPerView === pricing.creditsPerDownload;
-
-/** The price of one new record: "1 credit", or "1 to 2 credits" if viewing and downloading differ. */
-export function recordPriceText(): string {
-  const low = Math.min(pricing.creditsPerView, pricing.creditsPerDownload);
-  const high = Math.max(pricing.creditsPerView, pricing.creditsPerDownload);
-  return samePrice ? credits(low) : `${formatNumber(low)} to ${credits(high)}`;
-}
-
-/**
- * The credits needed to unlock this many new records. The app reveals one record
- * at a time, so unlocking many at once means downloading them.
- */
-export function recordCredits(records: number): number {
-  return records * pricing.creditsPerDownload;
-}
-
-/** The whole-rupee amount to add for this many new records. */
-export function recordCost(records: number): number {
-  return Math.ceil(recordCredits(records) / pricing.creditsPerInr);
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 }
 
 /**

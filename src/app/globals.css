@@ -86,10 +86,6 @@
   /* "Mona Sans" is the family name next/font gives the font in layout.tsx. It
      must come first, or headings would stay in the heading fallback. */
   --font-display: "Mona Sans", "Mona Heading Fallback", var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-<<<<<<< HEAD
-=======
-  --font-ui: var(--font-outfit), var(--font-mona), ui-sans-serif, system-ui, sans-serif;
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
   --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
   /* Handwritten notes beside headings (Doodles.tsx). Never for body copy. */
   --font-hand: var(--font-caveat), "Segoe Script", cursive;
@@ -299,7 +295,6 @@
     radial-gradient(64% 62% at 18% 102%, color-mix(in srgb, var(--color-brand-500) 72%, transparent) 0%, transparent 72%);
 }
 /* The swoosh under a heading's key phrase: full at one end, drawn out to a
-<<<<<<< HEAD
    point. It is the phrase's own background, so when the phrase wraps, each
    line gets its own swoosh, stretched to that line's width. A background image
    can't read a CSS variable, so the colour is written in: spark-500 from
@@ -320,14 +315,6 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-=======
-   point. It stretches to any width; its colour comes from --swoosh. */
-@utility swoosh-line {
-  background-color: var(--swoosh, var(--color-spark-500));
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M1 12.6C2 6 22 1.4 74 1.2C118 1 164 3.6 200 8.6C160 5.6 116 5 78 5.8C40 6.6 18 9 9 14.4C5 16.6 .4 16 1 12.6Z'/%3E%3C/svg%3E");
-  mask-repeat: no-repeat;
-  mask-size: 100% 100%;
->>>>>>> fa7e0a3d602883a7bfe9c7240993bdd25d028830
 }
 @utility mask-fade-x {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
